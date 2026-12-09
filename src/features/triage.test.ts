@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { clearDone, getThread, setRemind, toggleDone, togglePin } from './threads';
+import { clearDone, getThread, reopen, setRemind, toggleDone, togglePin } from './threads';
 import { dueCount, isDone, isDue, matchesFocus, remindOptions, tagsInUse } from './triage';
 import { importFromText, serializeBackup, exportAll } from './backup';
 import type { ThreadMeta } from '../types';
@@ -137,5 +137,24 @@ describe('list filter', () => {
 
     expect(tagsInUse(store)).toEqual(['work', 'home']);
     expect(tagsInUse({})).toEqual([]);
+  });
+});
+
+describe('reopen', () => {
+  it('takes the mark off and does nothing when called again', async () => {
+    await toggleDone('r', 5);
+    await reopen('r');
+    await reopen('r');
+
+    expect(await getThread('r')).toBeNull();
+  });
+
+  it('keeps other data on the thread', async () => {
+    await togglePin('r');
+    await toggleDone('r', 5);
+    await reopen('r');
+
+    expect((await getThread('r'))?.pinned).toBe(true);
+    expect((await getThread('r'))?.doneAt).toBeUndefined();
   });
 });

@@ -189,6 +189,17 @@ export function toggleDone(
   );
 }
 
+/** Take the handled mark off, only if it is on. Safe to call twice. */
+export async function reopen(id: string): Promise<ThreadMeta | null> {
+  const current = (await getThreads())[id];
+  if (!current?.doneAt) return current ?? null;
+  return mutate(id, (meta) => {
+    meta.doneAt = undefined;
+    meta.doneSeen = undefined;
+    return meta;
+  });
+}
+
 /** Set a reminder time, or clear it with null. A reminder brings a handled conversation back. */
 export function setRemind(
   id: string,

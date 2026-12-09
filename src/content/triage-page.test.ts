@@ -275,3 +275,42 @@ describe('done survives a reload of the saved list', () => {
     expect(row.querySelector('.gcp-tb-done')?.classList.contains('gcp-active')).toBe(true);
   });
 });
+
+/** Home lists a conversation twice: an icon-only row (no name) and a full row, with different times. */
+function mountRail(id: string, time: number): HTMLElement {
+  const row = document.createElement('span');
+  row.setAttribute('role', 'listitem');
+  row.setAttribute('data-group-id', `space/${id}`);
+  row.setAttribute('data-display-timestamp', String(time));
+  document.body.appendChild(row);
+  decorateItem(row);
+  return row;
+}
+
+describe('a conversation listed twice', () => {
+  it('stays handled when only the icon-only row has another time', async () => {
+    await setThreads({ 'space/a': meta({ threadId: 'space/a', doneAt: 1, doneSeen: 100 }) });
+    await initInject();
+    mountRail('a', 55);
+    const full = mountRow('a', 'Alpha', 100);
+
+    updateRows(getThreadCache(), DEFAULT_SETTINGS);
+
+    expect(full.classList.contains('gcp-done')).toBe(true);
+    expect((await getThread('space/a'))?.doneAt).toBe(1);
+  });
+
+  it('reopens once, and never marks it handled again, when the full row changes', async () => {
+    await setThreads({ 'space/a': meta({ threadId: 'space/a', doneAt: 1, doneSeen: 100 }) });
+    await initInject();
+    mountRail('a', 100);
+    mountRow('a', 'Alpha', 250);
+
+    updateRows(getThreadCache(), DEFAULT_SETTINGS);
+    updateRows(getThreadCache(), DEFAULT_SETTINGS);
+    await vi.waitFor(async () => expect(await getThread('space/a')).toBeNull());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(await getThread('space/a')).toBeNull();
+  });
+});

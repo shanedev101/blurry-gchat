@@ -8,7 +8,7 @@ import { isDone, isDue } from '../features/triage';
 import { t } from '../i18n';
 import type { ThreadMeta, ThreadStore } from '../types';
 import { focusThread, getThreadCache } from './inject';
-import { rowTime } from './rows';
+import { canonicalRows, rowTime } from './rows';
 
 const ID = 'gcp-switcher';
 
@@ -23,12 +23,8 @@ interface Entry {
 
 /** Conversations in the list now. */
 function currentEntries(store: ThreadStore): Entry[] {
-  const seen = new Set<string>();
   const out: Entry[] = [];
-  document.querySelectorAll<HTMLElement>('[data-gcp-thread-id]').forEach((row) => {
-    const id = row.getAttribute('data-gcp-thread-id') as string;
-    if (seen.has(id)) return;
-    seen.add(id);
+  canonicalRows().forEach((row, id) => {
     const name = row.querySelector('[data-gcp-el="name"]')?.textContent?.trim() ?? '';
     out.push({ id, name, meta: store[id], time: rowTime(row) });
   });

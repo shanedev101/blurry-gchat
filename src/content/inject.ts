@@ -20,7 +20,7 @@ import { getThreads, onKeyChanged, STORAGE_KEYS } from '../core/storage';
 import { addTag, removeTag, setAlias, toggleDone, togglePin } from '../features/threads';
 import { isDone, isDue } from '../features/triage';
 import { closeRemindMenu, openRemindMenu } from './remindMenu';
-import { rowTime } from './rows';
+import { threadTime } from './rows';
 import type { ThreadMeta, ThreadStore } from '../types';
 
 const TOOLBAR_CLASS = 'gcp-tb';
@@ -188,7 +188,7 @@ function onToolbarClick(event: Event, item: HTMLElement): void {
 
   if (target.classList.contains('gcp-tb-pin')) void togglePin(threadId, title);
   else if (target.classList.contains('gcp-tb-done'))
-    void toggleDone(threadId, rowTime(item), title);
+    void toggleDone(threadId, threadTime(item), title);
   else if (target.classList.contains('gcp-tb-remind')) openRemindMenu(item, threadId, title);
   else if (target.classList.contains('gcp-tb-tag')) openEditor(item, 'tag', threadId);
   else if (target.classList.contains('gcp-tb-alias')) openEditor(item, 'alias', threadId);
@@ -341,7 +341,7 @@ function applyBadges(item: HTMLElement, meta: ThreadMeta | undefined): void {
     badges.appendChild(badge);
   };
   if (meta.pinned) state('gcp-badge-pin', t('tool.pin'));
-  if (isDone(meta, rowTime(item))) state('gcp-badge-done', t('badge.done'));
+  if (isDone(meta, threadTime(item))) state('gcp-badge-done', t('badge.done'));
   if (isDue(meta, Date.now())) state('gcp-badge-due', t('badge.due'));
   else if (meta.remindAt)
     state('gcp-badge-pin', t('badge.remind', { time: formatTime(meta.remindAt) }));
@@ -376,7 +376,7 @@ function formatTime(at: number): string {
 /** Reflect pinned/tagged on the toolbar buttons for visual feedback. */
 function applyToolbarState(item: HTMLElement, meta: ThreadMeta | undefined): void {
   item.querySelector('.gcp-tb-pin')?.classList.toggle('gcp-active', Boolean(meta?.pinned));
-  item.querySelector('.gcp-tb-done')?.classList.toggle('gcp-active', isDone(meta, rowTime(item)));
+  item.querySelector('.gcp-tb-done')?.classList.toggle('gcp-active', isDone(meta, threadTime(item)));
   item.querySelector('.gcp-tb-remind')?.classList.toggle('gcp-active', Boolean(meta?.remindAt));
   // Tag's only other feedback (the badges row) can be clipped by Google's
   // fixed-height rows, so light up the tag button whenever tags exist.
