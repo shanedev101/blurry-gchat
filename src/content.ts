@@ -22,11 +22,10 @@ import { startTagger } from './content/tagger';
 import type { GCPSettings } from './types';
 
 let settings: GCPSettings = migrateSettings(undefined);
-let sharing = false;
 let away = false;
 let started = false;
 
-const shown = (): GCPSettings => effectiveSettings(settings, { sharing, away });
+const shown = (): GCPSettings => effectiveSettings(settings, { away });
 
 function refresh(): void {
   if (!started) return;
@@ -75,12 +74,6 @@ function checkFocus(): void {
 }
 window.addEventListener('blur', checkFocus);
 window.addEventListener('focus', checkFocus);
-
-chrome.runtime.onMessage.addListener((msg) => {
-  if (msg?.type !== 'GCP_SCREEN_SHARE') return;
-  sharing = Boolean(msg.active);
-  refresh();
-});
 
 document.addEventListener(
   'keydown',

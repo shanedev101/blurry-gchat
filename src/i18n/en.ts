@@ -32,8 +32,6 @@ export const en = {
   'row.hover.desc': 'Point at a blurred item to read it',
   'row.leave': 'Cover when you leave',
   'row.leave.desc': 'While the Chat window is not focused',
-  'row.share': 'Cover on tab capture',
-  'row.share.desc': 'Does not detect Meet or Zoom sharing',
   'row.panic': 'Blur whole page',
   'row.panic.desc': 'Everything at once',
   'slider.blur': 'Blur strength',

@@ -35,7 +35,7 @@ function buildPrivacyDom(): void {
     document.body.appendChild(group);
   }
 
-  for (const id of ['hoverReveal', 'autoShareProtect', 'panic']) {
+  for (const id of ['hoverReveal', 'panic']) {
     const row = document.createElement('div');
     row.id = `row-${id}`;
     const input = document.createElement('input');

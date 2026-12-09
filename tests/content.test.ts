@@ -2,17 +2,13 @@ import { describe, it, expect, vi } from 'vitest';
 import { STORAGE_KEYS, getSettings, setSettings, DEFAULT_SETTINGS } from '../src/core/storage';
 
 describe('content script', () => {
-  it('covers while sharing and never saves the temporary values', async () => {
-    const listeners: ((msg: unknown) => void)[] = [];
-    chrome.runtime.onMessage.addListener = (fn) => void listeners.push(fn as never);
-    await setSettings({ ...DEFAULT_SETTINGS, autoShareProtect: true });
+  it('covers in meeting mode and never saves the temporary values', async () => {
+    await setSettings({ ...DEFAULT_SETTINGS, meeting: true });
 
     await import('../src/content');
     await vi.waitFor(() =>
       expect(document.documentElement.hasAttribute('data-gcp-ready')).toBe(true)
     );
-
-    listeners.forEach((fn) => fn({ type: 'GCP_SCREEN_SHARE', active: true }));
     expect(document.body.classList.contains('gcp-chat-blur')).toBe(true);
 
     document.dispatchEvent(
@@ -23,7 +19,7 @@ describe('content script', () => {
     expect(stored.chatMode).toBe('off');
     expect(STORAGE_KEYS.settings).toBe('gcp-settings');
 
-    listeners.forEach((fn) => fn({ type: 'GCP_SCREEN_SHARE', active: false }));
-    expect(document.body.classList.contains('gcp-chat-blur')).toBe(false);
+    await setSettings({ ...stored, meeting: false, panic: false });
+    await vi.waitFor(() => expect(document.body.classList.contains('gcp-chat-blur')).toBe(false));
   });
 });

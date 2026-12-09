@@ -34,8 +34,6 @@ export const vi: Record<Key, string> = {
   'row.hover.desc': 'Trỏ vào chỗ mờ để đọc',
   'row.leave': 'Che khi rời đi',
   'row.leave.desc': 'Khi không đứng ở cửa sổ Chat',
-  'row.share': 'Che khi tab bị ghi hình',
-  'row.share.desc': 'Không nhận ra chia sẻ qua Meet, Zoom',
   'row.panic': 'Làm mờ cả trang',
   'row.panic.desc': 'Mọi thứ cùng lúc',
   'slider.blur': 'Độ nhoè',

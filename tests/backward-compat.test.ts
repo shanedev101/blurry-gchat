@@ -13,6 +13,7 @@ import {
   getLayout,
   getSettings,
   getThreads,
+  migrateSettings,
 } from '../src/core/storage';
 import { importFromText } from '../src/features/backup';
 
@@ -109,5 +110,14 @@ describe('importing a legacy/partial backup', () => {
     expect(settings.blurIntensity).toBe(3); // defaulted
     expect(threads.r1.alias).toBe('Lead');
     expect(threads.r1.pinned).toBe(false); // repaired
+  });
+});
+
+describe('settings from before 2.0.0', () => {
+  it('ignores the removed tab capture option and keeps the rest', () => {
+    const settings = migrateSettings({ namesMode: 'hide', autoShareProtect: true });
+
+    expect(settings.namesMode).toBe('hide');
+    expect('autoShareProtect' in settings).toBe(false);
   });
 });

@@ -1,6 +1,6 @@
 {
   "name": "shroudly",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Blur or hide names, messages and photos in Google Chat.",
   "type": "module",
   "scripts": {

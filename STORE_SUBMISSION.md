@@ -44,9 +44,6 @@ One button covers everything and turns hover reveal off. Press it before you sha
 🚪 Cover when you leave
 Optionally cover everything while the Google Chat window is not focused.
 
-📡 Tab capture guard
-Covers the page when Chrome reports that an extension is capturing the tab.
-
 🌐 Vietnamese and English
 
 😱 Panic Mode (Instant Blur)
@@ -88,7 +85,6 @@ When filling out the **Privacy Practices** tab in the console, copy and paste th
 | :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Single Purpose**                               | `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`                                          |
 | **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                                      |
-| **Permission: `tabCapture`**                     | `Required to detect when Chrome reports that this tab is being captured by an extension, and then cover the page. It does not record or read the capture.`               |
 | **Permission: `alarms`**                         | `Required to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct. It does not wake the browser for anything else.` |
 | **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                               |
 | **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`                              |
@@ -97,15 +93,11 @@ When filling out the **Privacy Practices** tab in the console, copy and paste th
 
 ## 🎨 5. Graphical Assets Checklist
 
-Ensure your graphic design assets meet these exact requirements before uploading:
+All images are made from the code, so they can be rebuilt after a change: `npm run build`, then `node studio/brand/kit.mjs` (icons and SVG) and `node studio/brand/store.mjs` (store images). They live in `studio/brand/kit-v2.0/`.
 
-1. **Extension Icon**:
-   - File: `icons/icon128.png` (Included in your bundle).
-   - Size: `128x128` pixels.
-2. **Screenshots (Minimum 1, Recommended 2-4)**:
-   - Size: `1280x800` or `640x400` pixels.
-   - Format: PNG or JPEG.
-   - _Tip: Take a screenshot of Google Chat with names and messages beautifully blurred to demonstrate the extension._
-3. **Promotional Tile (Optional but recommended for premium store feel)**:
-   - Size: `440x280` pixels.
-   - _Tip: Design a neat card showing the Shroudly shield logo with dark modern glassmorphism styling._
+1. **Extension Icon**: `icons/icon128.png` (128x128). Smaller sizes `icon16.png`, `icon32.png` and `icon48.png` use a cut with a wider gap so the veil stays visible.
+2. **Screenshots** (1280x800, three per language): `studio/brand/kit-v2.0/store/<vi|en>/screenshot-1.png` to `screenshot-3.png`. They show the real panel next to a made-up chat page, so no real name or message appears.
+3. **Small promo tile** (440x280): `store/<vi|en>/promo-tile.png`.
+4. **Marquee** (1400x560): `store/<vi|en>/marquee.png`.
+
+Upload the `en` set as the default listing and the `vi` set under the Vietnamese listing.

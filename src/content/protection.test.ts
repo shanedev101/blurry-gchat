@@ -15,10 +15,10 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('effectiveSettings', () => {
-  const user = { ...DEFAULT_SETTINGS, namesMode: 'hide' as const, autoShareProtect: true };
+  const user = { ...DEFAULT_SETTINGS, namesMode: 'hide' as const };
 
-  it('covers everything while sharing without weakening a hide', () => {
-    const shown = effectiveSettings(user, { sharing: true });
+  it('covers everything in meeting mode without weakening a hide', () => {
+    const shown = effectiveSettings({ ...user, meeting: true });
 
     expect(shown.namesMode).toBe('hide');
     expect(shown.chatMode).toBe('blur');
@@ -26,9 +26,9 @@ describe('effectiveSettings', () => {
     expect(user.chatMode).toBe('off');
   });
 
-  it('changes nothing when not sharing or when the option is off', () => {
-    expect(effectiveSettings(user, { sharing: false })).toBe(user);
-    expect(effectiveSettings(DEFAULT_SETTINGS, { sharing: true })).toBe(DEFAULT_SETTINGS);
+  it('changes nothing when no cover is on', () => {
+    expect(effectiveSettings(user)).toBe(user);
+    expect(effectiveSettings(DEFAULT_SETTINGS, { away: true })).toBe(DEFAULT_SETTINGS);
   });
 });
 

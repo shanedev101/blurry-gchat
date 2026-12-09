@@ -49,7 +49,6 @@ export function initPrivacy(): void {
 
   const TOGGLE: Record<string, HTMLInputElement | null> = {
     hoverReveal: $('hoverReveal') as HTMLInputElement | null,
-    autoShareProtect: $('autoShareProtect') as HTMLInputElement | null,
     coverOnLeave: $('coverOnLeave') as HTMLInputElement | null,
     panic: $('panic') as HTMLInputElement | null,
   };
@@ -97,7 +96,6 @@ export function initPrivacy(): void {
 
     const rowMap = [
       { id: 'row-hoverReveal', val: s.hoverReveal },
-      { id: 'row-autoShareProtect', val: s.autoShareProtect },
       { id: 'row-coverOnLeave', val: s.coverOnLeave },
       { id: 'row-panic', val: s.panic },
     ];
@@ -114,7 +112,6 @@ export function initPrivacy(): void {
     setSegActive(SEG.chatAvatarsMode, s.chatAvatarsMode);
 
     if (TOGGLE.hoverReveal) TOGGLE.hoverReveal.checked = s.hoverReveal;
-    if (TOGGLE.autoShareProtect) TOGGLE.autoShareProtect.checked = s.autoShareProtect;
     if (TOGGLE.coverOnLeave) TOGGLE.coverOnLeave.checked = s.coverOnLeave;
     if (TOGGLE.panic) TOGGLE.panic.checked = s.panic;
 
@@ -148,7 +145,6 @@ export function initPrivacy(): void {
       chatMode: getSegVal(SEG.chatMode),
       chatAvatarsMode: getSegVal(SEG.chatAvatarsMode),
       hoverReveal: TOGGLE.hoverReveal?.checked ?? DEFAULT_SETTINGS.hoverReveal,
-      autoShareProtect: TOGGLE.autoShareProtect?.checked ?? DEFAULT_SETTINGS.autoShareProtect,
       coverOnLeave: TOGGLE.coverOnLeave?.checked ?? current.coverOnLeave,
       panic: TOGGLE.panic?.checked ?? DEFAULT_SETTINGS.panic,
       blurIntensity: Number(SLIDER.blurIntensity?.value ?? DEFAULT_SETTINGS.blurIntensity),

@@ -18,7 +18,6 @@
 - **👁️ Hover Reveal**: Temporarily un-blurs hidden/obscured components simply by hovering your cursor over them.
 - **🎥 Meeting mode**: One button covers everything and turns hover reveal off. Press it before you share your screen in Meet, Zoom or Teams.
 - **🚪 Cover when you leave**: Optionally covers everything while the Chat window is not focused.
-- **📡 Tab capture guard**: Covers the page when Chrome reports that an extension is capturing the tab. Chrome does not report sharing from Meet or Zoom, so use meeting mode for those.
 - **🌐 Vietnamese and English**: Follows your browser language, with a switch in the panel.
 - **😱 Panic Mode**: Instant overall full-window blur trigger with a rapid keyboard shortcut.
 - **🔌 Master Switch**: One toggle disables every privacy effect instantly (with a confirm step) without losing your saved configuration.
@@ -140,7 +139,7 @@ This extension requests certain browser permissions to function. Google reviews 
 
 - **Single Purpose**: `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`
 - **`storage` permission**: `Used to save user configuration and privacy preferences locally on their device.`
-- **`tabCapture` permission**: `Used exclusively to detect screen sharing status and automatically trigger protective privacy shields to prevent accidental data leaks.`
+- **`alarms` permission**: `Used to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct.`
 - **`sidePanel` permission**: `Used to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`
 - **Host permission `https://chat.google.com/*`**: `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`
 - **Data Collection Declaration**: Check **No, I am not collecting or using user data** (since all logic and settings are computed offline on the client side).

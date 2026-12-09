@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Shroudly",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "__MSG_appDescription__",
   "default_locale": "en",
   "icons": {
@@ -9,7 +9,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage", "tabCapture", "sidePanel", "alarms"],
+  "permissions": ["storage", "sidePanel", "alarms"],
   "host_permissions": ["https://chat.google.com/*"],
   "side_panel": {
     "default_path": "popup.html"

@@ -35,7 +35,6 @@ export const DEFAULT_SETTINGS: GCPSettings = {
   chatMode: 'off',
   chatAvatarsMode: 'off',
   hoverReveal: true,
-  autoShareProtect: false,
   meeting: false,
   coverOnLeave: false,
   focus: '',
