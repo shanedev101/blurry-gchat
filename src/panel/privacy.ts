@@ -20,6 +20,7 @@ import {
   setSettings,
   STORAGE_KEYS,
 } from '../core/storage';
+import { t } from '../i18n';
 
 /** Debounced write window for slider drags, so storage is not hammered per pixel. */
 const SLIDER_DEBOUNCE_MS = 150;
@@ -49,6 +50,7 @@ export function initPrivacy(): void {
   const TOGGLE: Record<string, HTMLInputElement | null> = {
     hoverReveal: $('hoverReveal') as HTMLInputElement | null,
     autoShareProtect: $('autoShareProtect') as HTMLInputElement | null,
+    coverOnLeave: $('coverOnLeave') as HTMLInputElement | null,
     panic: $('panic') as HTMLInputElement | null,
   };
 
@@ -60,11 +62,9 @@ export function initPrivacy(): void {
   const blurVal = $('blurVal');
   const opacityVal = $('opacityVal');
   const saveStatus = $('save-status');
-  const globalDot = $('global-dot');
 
-  // The master `enabled` flag is owned by power.ts but lives in the same
-  // settings object, so we track it here to avoid clobbering it on save.
-  let masterEnabled = DEFAULT_SETTINGS.enabled;
+  // Fields owned by other controls (power, meeting) live in the same object.
+  let current: GCPSettings = { ...DEFAULT_SETTINGS };
 
   // --- SEG GROUP HELPERS ---
 
@@ -95,26 +95,17 @@ export function initPrivacy(): void {
     if (blurVal) blurVal.textContent = `${s.blurIntensity}px`;
     if (opacityVal) opacityVal.textContent = `${s.opacity}%`;
 
-    const anyPrivacy =
-      s.namesMode !== 'off' ||
-      s.previewMode !== 'off' ||
-      s.avatarsMode !== 'off' ||
-      s.chatNamesMode !== 'off' ||
-      s.chatMode !== 'off' ||
-      s.chatAvatarsMode !== 'off' ||
-      s.panic;
-    globalDot?.classList.toggle('off', !anyPrivacy);
-
     const rowMap = [
       { id: 'row-hoverReveal', val: s.hoverReveal },
       { id: 'row-autoShareProtect', val: s.autoShareProtect },
+      { id: 'row-coverOnLeave', val: s.coverOnLeave },
       { id: 'row-panic', val: s.panic },
     ];
     rowMap.forEach(({ id, val }) => $(id)?.classList.toggle('active', !!val));
   };
 
   const applyToUI = (s: GCPSettings): void => {
-    masterEnabled = s.enabled;
+    current = s;
     setSegActive(SEG.namesMode, s.namesMode);
     setSegActive(SEG.previewMode, s.previewMode);
     setSegActive(SEG.avatarsMode, s.avatarsMode);
@@ -124,6 +115,7 @@ export function initPrivacy(): void {
 
     if (TOGGLE.hoverReveal) TOGGLE.hoverReveal.checked = s.hoverReveal;
     if (TOGGLE.autoShareProtect) TOGGLE.autoShareProtect.checked = s.autoShareProtect;
+    if (TOGGLE.coverOnLeave) TOGGLE.coverOnLeave.checked = s.coverOnLeave;
     if (TOGGLE.panic) TOGGLE.panic.checked = s.panic;
 
     if (SLIDER.blurIntensity) SLIDER.blurIntensity.value = String(s.blurIntensity);
@@ -148,7 +140,7 @@ export function initPrivacy(): void {
 
   const save = (): void => {
     const s: GCPSettings = {
-      enabled: masterEnabled,
+      ...current,
       namesMode: getSegVal(SEG.namesMode),
       previewMode: getSegVal(SEG.previewMode),
       avatarsMode: getSegVal(SEG.avatarsMode),
@@ -157,20 +149,22 @@ export function initPrivacy(): void {
       chatAvatarsMode: getSegVal(SEG.chatAvatarsMode),
       hoverReveal: TOGGLE.hoverReveal?.checked ?? DEFAULT_SETTINGS.hoverReveal,
       autoShareProtect: TOGGLE.autoShareProtect?.checked ?? DEFAULT_SETTINGS.autoShareProtect,
+      coverOnLeave: TOGGLE.coverOnLeave?.checked ?? current.coverOnLeave,
       panic: TOGGLE.panic?.checked ?? DEFAULT_SETTINGS.panic,
       blurIntensity: Number(SLIDER.blurIntensity?.value ?? DEFAULT_SETTINGS.blurIntensity),
       opacity: Number(SLIDER.opacity?.value ?? DEFAULT_SETTINGS.opacity),
     };
 
+    current = s;
     void setSettings(s);
     syncUI(s);
 
     if (saveStatus) {
-      saveStatus.textContent = 'saved ✓';
+      saveStatus.textContent = t('status.saved');
       saveStatus.classList.add('saved');
       if (saveTimer) clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
-        saveStatus.textContent = 'ready';
+        saveStatus.textContent = '';
         saveStatus.classList.remove('saved');
       }, SAVED_STATUS_MS);
     }

@@ -13,6 +13,7 @@
  * content) so this file stays pure ASCII for the content-script build.
  */
 
+import { t } from '../i18n';
 import { getThreadId } from '../core/chat';
 import { tagColor } from '../core/tagColor';
 import { getThreads, onKeyChanged, STORAGE_KEYS } from '../core/storage';
@@ -133,24 +134,23 @@ function ensureToolbar(item: HTMLElement): void {
 
   const toolbar = document.createElement('div');
   toolbar.className = TOOLBAR_CLASS;
-  toolbar.appendChild(makeButton('gcp-tb-pin', 'PIN', 'Pin to top of Thread Manager'));
-  toolbar.appendChild(makeButton('gcp-tb-tag', 'TAG', 'Add tag'));
-  toolbar.appendChild(makeButton('gcp-tb-alias', 'ALIAS', 'Set alias'));
+  toolbar.appendChild(makeButton('gcp-tb-pin', t('tool.pin')));
+  toolbar.appendChild(makeButton('gcp-tb-tag', t('tool.tag')));
+  toolbar.appendChild(makeButton('gcp-tb-alias', t('tool.alias')));
   toolbar.addEventListener('click', (event) => onToolbarClick(event, item));
   item.appendChild(toolbar);
 }
 
 /**
- * Create one toolbar button with a crisp text label (clearer than an icon and
- * on-brand with the terminal/mono aesthetic).
+ * Create one toolbar button with a text label (clearer than an icon).
  */
-function makeButton(actionClass: string, label: string, aria: string): HTMLButtonElement {
+function makeButton(actionClass: string, label: string): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = `gcp-tb-btn ${actionClass}`;
   button.textContent = label;
-  button.setAttribute('aria-label', aria);
-  button.title = aria;
+  button.setAttribute('aria-label', label);
+  button.title = label;
   return button;
 }
 
@@ -183,7 +183,7 @@ function openEditor(item: HTMLElement, kind: 'alias' | 'tag', threadId: string):
   const input = document.createElement('input');
   input.type = 'text';
   input.className = EDIT_CLASS;
-  input.placeholder = kind === 'alias' ? 'Alias (empty to clear)' : 'New tag';
+  input.placeholder = t(kind === 'alias' ? 'tool.aliasHint' : 'tool.tagHint');
   if (kind === 'alias') input.value = cache[threadId]?.alias ?? '';
 
   // Guard against double removal: committing removes the input, which fires its

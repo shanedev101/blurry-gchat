@@ -59,7 +59,7 @@ describe('initPower disabling', () => {
     });
     expect(modal().hasAttribute('hidden')).toBe(true);
     expect(document.body.classList.contains('panel-disabled')).toBe(true);
-    expect(document.getElementById('master-label')?.textContent).toBe('OFF');
+    expect(document.getElementById('master-label')?.textContent).toBe('Off');
   });
 
   it('keeps the extension enabled when the user cancels', async () => {

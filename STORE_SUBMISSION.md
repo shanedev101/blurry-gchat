@@ -23,9 +23,9 @@ This kit contains all the exact copy, descriptions, and permission justification
 ## 📝 2. Detailed Store Description (English - Recommended for Global Reach)
 
 ```text
-Shield your screen space and conversations dynamically! Shroudly is a premium, open-source privacy extension designed to protect sensitive workspace details on Google Chat from shoulder-surfing, accidental screen-sharing leaks, and video recordings.
+Shroudly is an open-source privacy extension that blurs or hides names, messages and photos in Google Chat, so people next to you or on a shared screen cannot read them.
 
-Whether you are working in a bustling coffee shop, sharing your window on a Zoom call, or recording a software demo, Shroudly gives you granular, independent control over what is visible.
+In a coffee shop, on a call or while recording a demo, you choose what stays visible.
 
 ✨ KEY FEATURES:
 
@@ -38,8 +38,16 @@ Independently manage privacy states across the Sidebar and Active Chat windows:
 👁️ Hover to Reveal
 Need a quick peak? Simply hover your mouse cursor over any blurred or hidden element to temporarily un-obfuscate it instantly.
 
-📡 Screen Share Guard (Auto-Protect)
-Total peace of mind! The extension automatically applies maximum blur protection the moment your browser detects active tab capturing/sharing. Once screen sharing ends, your custom layout settings are instantly restored.
+🎥 Meeting mode
+One button covers everything and turns hover reveal off. Press it before you share your screen in Meet, Zoom or Teams, and press it again when you are done. Chrome does not tell extensions when you share from a meeting app, so Shroudly does not guess: you decide when to cover.
+
+🚪 Cover when you leave
+Optionally cover everything while the Google Chat window is not focused.
+
+📡 Tab capture guard
+Covers the page when Chrome reports that an extension is capturing the tab.
+
+🌐 Vietnamese and English
 
 😱 Panic Mode (Instant Blur)
 Trigger a full-screen obfuscation instantly with a rapid hotkey combination: [Cmd/Ctrl] + [Shift] + [P] when someone unexpectedly approaches your desk.
@@ -55,9 +63,9 @@ One toggle instantly disables every privacy effect (confirmation required) witho
 
 🔒 100% PRIVATE & SECURITY FIRST
 - Runs entirely locally inside your browser sandbox.
-- ZERO external server connections.
+- ZERO external server connections. Fonts are packaged in the extension.
 - ZERO data collection, tracking, or telemetry.
-- Permissive open-source MIT licensed codebase.
+- Open-source codebase under the Apache License 2.0.
 
 ⌨️ KEYBOARD SHORTCUTS REFERENCE:
 - Cmd/Ctrl + Shift + L: Cycle Names Privacy states (Off -> Blur -> Hide)
@@ -70,13 +78,13 @@ One toggle instantly disables every privacy effect (confirmation required) witho
 
 When filling out the **Privacy Practices** tab in the console, copy and paste these exact explanations:
 
-| Field                        | Copy to Paste                                                                                                                                 |
-| :--------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Single Purpose**             | `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`               |
-| **Permission: `storage`**      | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`           |
-| **Permission: `tabCapture`**   | `Required to automatically detect active browser tab capturing and dynamically apply maximum blur protection during screen-sharing sessions.` |
-| **Permission: `sidePanel`**    | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                    |
-| **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.` |
+| Field                                            | Copy to Paste                                                                                                                                              |
+| :----------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Single Purpose**                               | `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`                            |
+| **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                        |
+| **Permission: `tabCapture`**                     | `Required to detect when Chrome reports that this tab is being captured by an extension, and then cover the page. It does not record or read the capture.` |
+| **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                 |
+| **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`                |
 
 ---
 

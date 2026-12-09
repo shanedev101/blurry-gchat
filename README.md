@@ -1,9 +1,9 @@
 # <img src="icons/icon128.png" width="38" height="38" align="center" style="vertical-align:middle" /> Shroudly
 
-> **Protect your screen space and messages dynamically.** Keep sensitive conversation names, previews, and avatars safe from shoulder-surfing, accidental screen-sharing leaks, and recordings in Google Chat.
+> **Protect your screen space and messages dynamically.** Keep sensitive conversation names, previews, and avatars safe from shoulder-surfing in Google Chat, and cover everything before you share your screen.
 
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-blue.svg?style=flat-square)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
 [![Vite](https://img.shields.io/badge/Bundler-Vite-646CFF.svg?style=flat-square)](#)
 [![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6.svg?style=flat-square)](#)
 
@@ -16,7 +16,10 @@
   - 💬 **Messages**: Obfuscates sidebar last message previews and live chat texts.
   - 📷 **Avatars**: Shields profile pictures, group icons, and initials.
 - **👁️ Hover Reveal**: Temporarily un-blurs hidden/obscured components simply by hovering your cursor over them.
-- **📡 Screen Share Guard**: Fully automated real-time blurring the moment your browser detects active tab capture.
+- **🎥 Meeting mode**: One button covers everything and turns hover reveal off. Press it before you share your screen in Meet, Zoom or Teams.
+- **🚪 Cover when you leave**: Optionally covers everything while the Chat window is not focused.
+- **📡 Tab capture guard**: Covers the page when Chrome reports that an extension is capturing the tab. Chrome does not report sharing from Meet or Zoom, so use meeting mode for those.
+- **🌐 Vietnamese and English**: Follows your browser language, with a switch in the panel.
 - **😱 Panic Mode**: Instant overall full-window blur trigger with a rapid keyboard shortcut.
 - **🔌 Master Switch**: One toggle disables every privacy effect instantly (with a confirm step) without losing your saved configuration.
 - **🧵 Thread Manager**: Pin, tag, and alias any conversation from the sidebar, then find it again with instant search across pins, tags, and aliases.
@@ -70,7 +73,16 @@ npm run dev
 4. Browse to this project directory and select the **`dist`** folder.
 5. Go to [Google Chat](https://chat.google.com) and click the **Shroudly** icon in your toolbar to open the operator control panel!
 
-### 5. Code Linting & Formatting
+### 5. Tests
+
+```bash
+npm test            # unit tests
+npm run test:e2e    # builds, then loads the extension in Chromium (run `npx playwright install chromium` once)
+```
+
+Before a release, also go through [tests/MANUAL.md](tests/MANUAL.md) on the real Google Chat.
+
+### 6. Code Linting & Formatting
 
 To analyze code for quality issues and automatically format all source files:
 
@@ -82,7 +94,7 @@ npm run lint
 npm run format
 ```
 
-### 6. Production Compiling & Packaging
+### 7. Production Compiling & Packaging
 
 To build the fully optimized release and package it into a zip file:
 
@@ -134,4 +146,4 @@ This extension requests certain browser permissions to function. Google reviews 
 
 ## 📄 License
 
-This project is open-source and licensed under the permissive [MIT License](LICENSE).
+Licensed under the [Apache License 2.0](LICENSE). You may use, change and share the code; keep the copyright and the [NOTICE](NOTICE) file, and say which files you changed. The name "Shroudly" and its logo are not covered: a fork must use its own.

@@ -60,7 +60,7 @@ describe('initBackup export', () => {
 
     // Assert
     await vi.waitFor(() => {
-      expect(document.getElementById('backup-status')?.textContent).toBe('exported ✓');
+      expect(document.getElementById('backup-status')?.textContent).toBe('Backup saved.');
     });
     expect(URL.createObjectURL).toHaveBeenCalled();
   });
@@ -84,7 +84,7 @@ describe('initBackup import', () => {
 
     // Assert
     await vi.waitFor(async () => {
-      expect(document.getElementById('backup-status')?.textContent).toBe('imported ✓');
+      expect(document.getElementById('backup-status')?.textContent).toBe('Backup restored.');
       expect((await getSettings()).opacity).toBe(80);
     });
   });
@@ -100,7 +100,7 @@ describe('initBackup import', () => {
 
     // Assert
     await vi.waitFor(() => {
-      expect(document.getElementById('backup-status')?.textContent).toContain('import failed');
+      expect(document.getElementById('backup-status')?.textContent).toContain('Could not import');
     });
   });
 

@@ -14,6 +14,7 @@ import type { ThreadMeta } from '../types';
 import { listThreads, removeTag } from '../features/threads';
 import { onKeyChanged, STORAGE_KEYS } from '../core/storage';
 import { tagColor } from '../core/tagColor';
+import { t, type Key } from '../i18n';
 
 /** How many entries the "Recent" group shows. */
 const RECENT_LIMIT = 12;
@@ -123,10 +124,10 @@ export async function initUnflow(root: ParentNode = document): Promise<void> {
 
 // --- RENDERING ---
 
-const GROUP_LABELS: Array<{ key: keyof ThreadGroups; label: string }> = [
-  { key: 'pinned', label: '// pinned' },
-  { key: 'tagged', label: '// tagged' },
-  { key: 'recent', label: '// recent' },
+const GROUP_LABELS: Array<{ key: keyof ThreadGroups; label: Key }> = [
+  { key: 'pinned', label: 'threads.pinned' },
+  { key: 'tagged', label: 'threads.tagged' },
+  { key: 'recent', label: 'threads.recent' },
 ];
 
 /** Render all non-empty groups into the container, replacing prior content. */
@@ -135,7 +136,7 @@ function renderGroups(container: HTMLElement, groups: ThreadGroups): void {
   for (const { key, label } of GROUP_LABELS) {
     const items = groups[key];
     if (items.length === 0) continue;
-    container.appendChild(renderGroup(label, items));
+    container.appendChild(renderGroup(t(label), items));
   }
 }
 
@@ -172,7 +173,7 @@ function renderRow(meta: ThreadMeta): HTMLElement {
       const chip = document.createElement('span');
       chip.className = 'unflow-chip';
       chip.textContent = tag;
-      chip.title = `Tag: ${tag} - click to remove`;
+      chip.title = t('threads.removeTag', { tag });
       const { bg, fg } = tagColor(tag);
       chip.style.background = bg;
       chip.style.color = fg;

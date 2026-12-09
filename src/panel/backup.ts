@@ -15,6 +15,7 @@ import {
   resetAll,
   serializeBackup,
 } from '../features/backup';
+import { t } from '../i18n';
 
 /**
  * Wire the backup controls.
@@ -38,9 +39,9 @@ export function initBackup(root: ParentNode = document): void {
     try {
       const json = serializeBackup(await exportAll());
       downloadJson(json, backupFilename());
-      setStatus('exported ✓');
+      setStatus(t('backup.exported'));
     } catch {
-      setStatus('export failed', false);
+      setStatus(t('backup.exportFailed'), false);
     }
   });
 
@@ -58,9 +59,9 @@ export function initBackup(root: ParentNode = document): void {
     resetModal?.setAttribute('hidden', '');
     try {
       await resetAll();
-      setStatus('all data cleared ✓');
+      setStatus(t('backup.cleared'));
     } catch {
-      setStatus('clear failed', false);
+      setStatus(t('backup.clearFailed'), false);
     }
   });
 
@@ -68,15 +69,15 @@ export function initBackup(root: ParentNode = document): void {
     const file = fileInput.files?.[0];
     if (!file) return;
     // Import overwrites current state, so confirm before proceeding.
-    if (!confirm('Import will overwrite current settings, layout, and threads. Continue?')) {
+    if (!confirm(t('backup.confirmImport'))) {
       fileInput.value = '';
       return;
     }
     try {
       await importFromText(await file.text());
-      setStatus('imported ✓');
+      setStatus(t('backup.imported'));
     } catch (error) {
-      setStatus(`import failed: ${(error as Error).message}`, false);
+      setStatus(t('backup.importFailed', { reason: (error as Error).message }), false);
     } finally {
       fileInput.value = '';
     }

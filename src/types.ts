@@ -24,6 +24,10 @@ export interface GCPSettings {
   chatAvatarsMode: PrivacyMode;
   hoverReveal: boolean;
   autoShareProtect: boolean;
+  /** Meeting mode: everything covered and no hover reveal until switched off. */
+  meeting: boolean;
+  /** Cover everything while the Chat window is not focused. */
+  coverOnLeave: boolean;
   panic: boolean;
   blurIntensity: number;
   opacity: number;

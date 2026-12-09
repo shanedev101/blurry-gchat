@@ -1,0 +1,221 @@
+/* Side panel layout. Colours, type, space and shape come from saduo-tokens.css. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 280px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  font-weight: var(--fw-semibold);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  padding: var(--space-100) var(--space-200);
+}
+
+.logo {
+  border-radius: var(--radius-sm);
+}
+
+.hinfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.htitle {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+}
+
+.hsub {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.master {
+  display: flex;
+  align-items: center;
+  gap: var(--space-075);
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: var(--fw-medium);
+}
+
+.meeting {
+  padding: 0 var(--space-200) var(--space-200);
+}
+
+.meeting-btn {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--primary-bg);
+  border-radius: var(--radius-sm);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.meeting-btn:hover {
+  background: var(--primary-hover);
+}
+
+.meeting-btn:active {
+  transform: translateY(1px);
+}
+
+.meeting-btn[aria-pressed='true'] {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.meeting-note {
+  margin-top: var(--space-050);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+body.panel-disabled #panel-sections {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.panel-section {
+  margin: 0 var(--space-100) var(--space-100);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.panel-section.dragging {
+  opacity: 0.45;
+}
+
+.panel-section.drag-over {
+  border-color: var(--focus);
+}
+
+.psec-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-075);
+  min-height: 44px;
+  padding: var(--space-075) var(--space-100);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Grip and chevron are drawn with borders so no icon font or emoji is needed. */
+.psec-drag {
+  width: 10px;
+  height: 8px;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  cursor: grab;
+}
+
+.psec-title {
+  flex: 1;
+  font-size: var(--fs-small);
+}
+
+.psec-chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-050);
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.panel-section.collapsed .psec-chevron {
+  transform: rotate(-45deg);
+}
+
+.panel-section.collapsed .psec-body {
+  display: none;
+}
+
+.group {
+  padding: var(--space-100);
+  border-top: 1px solid var(--line);
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-050);
+}
+
+.group-head h3 {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-075);
+  padding: var(--space-075) var(--space-200) var(--space-200);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.fstatus {
+  flex: 1;
+  color: var(--ok);
+  text-align: right;
+}
+
+.lang {
+  display: flex;
+  gap: var(--space-025);
+}
+
+.lang button {
+  min-width: 32px;
+  min-height: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed='true'] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-text);
+}

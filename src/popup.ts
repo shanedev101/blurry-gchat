@@ -1,20 +1,38 @@
-/**
- * Side panel entry point.
- *
- * Composes the panel from its feature modules. The script tag is at the end of
- * <body>, so the DOM is ready by the time this module runs.
- */
+/** Side panel entry: sets the language, then starts each part of the panel. */
 
+import { loadLang, modKey, saveLang, translateDom, type Lang } from './i18n';
+import { initBackup } from './panel/backup';
+import { initHelp } from './panel/help';
 import { initLayout } from './panel/layout';
+import { initMeeting } from './panel/meeting';
 import { initPower } from './panel/power';
 import { initPrivacy } from './panel/privacy';
 import { initUnflow } from './panel/unflow';
-import { initBackup } from './panel/backup';
-import { initHelp } from './panel/help';
 
-initPower();
-void initLayout();
-initPrivacy();
-void initUnflow();
-initBackup();
-initHelp();
+async function start(): Promise<void> {
+  const lang = await loadLang();
+  document.documentElement.lang = lang;
+  translateDom();
+  document.querySelectorAll('[data-mod]').forEach((el) => (el.textContent = modKey()));
+
+  const version = document.getElementById('version');
+  if (version) version.textContent = `v${chrome.runtime.getManifest().version}`;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+    button.addEventListener('click', async () => {
+      await saveLang(button.dataset.lang as Lang);
+      location.reload();
+    });
+  });
+
+  initPower();
+  initMeeting();
+  void initLayout();
+  initPrivacy();
+  void initUnflow();
+  initBackup();
+  initHelp();
+}
+
+void start();

@@ -36,3 +36,11 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Browser Tests
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - name: Audit Shipped Dependencies
+        run: npm audit --omit=dev

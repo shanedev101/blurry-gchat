@@ -8,6 +8,7 @@
  * changes elsewhere.
  */
 
+import { t } from '../i18n';
 import { getSettings, onKeyChanged, setSettings, STORAGE_KEYS } from '../core/storage';
 
 /**
@@ -26,7 +27,7 @@ export function initPower(root: ParentNode = document): void {
 
   const reflect = (enabled: boolean): void => {
     toggle.checked = enabled;
-    if (label) label.textContent = enabled ? 'ON' : 'OFF';
+    if (label) label.textContent = t(enabled ? 'power.on' : 'power.off');
     document.body.classList.toggle('panel-disabled', !enabled);
   };
 

@@ -107,7 +107,7 @@ describe('initUnflow', () => {
     const labels = Array.from(document.querySelectorAll('.unflow-glabel')).map(
       (e) => e.textContent
     );
-    expect(labels).toContain('// pinned');
+    expect(labels).toContain('Pinned');
     expect(document.querySelector('.unflow-name')?.textContent).toBe('Boss');
   });
 

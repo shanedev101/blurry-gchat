@@ -2,1118 +2,269 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Shroudly Settings</title>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      :root {
-        --green: #00ff88;
-        --green-glow: rgba(0, 255, 136, 0.12);
-        --red: #ff4444;
-        --red-glow: rgba(255, 68, 68, 0.12);
-        --amber: #ffaa00;
-        --bg: #0a0a0a;
-        --surface: #111;
-        --border: #1e1e1e;
-        --border-hi: #2e2e2e;
-        --text: #ddd;
-        --muted: #555;
-        --dim: #2a2a2a;
-      }
-
-      body {
-        width: 100%;
-        min-width: 280px;
-        background: var(--bg);
-        font-family: 'JetBrains Mono', monospace;
-        color: var(--text);
-        overflow-x: hidden;
-      }
-
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background: repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 2px,
-          rgba(0, 0, 0, 0.06) 2px,
-          rgba(0, 0, 0, 0.06) 4px
-        );
-        pointer-events: none;
-        z-index: 999;
-      }
-
-      /* -- HEADER -- */
-      .header {
-        padding: 12px 14px 10px;
-        border-bottom: 1px solid var(--border);
-        background: var(--surface);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      /* Use the real extension icon so the panel header matches the toolbar/store icon. */
-      .logo {
-        width: 26px;
-        height: 26px;
-        display: block;
-        object-fit: contain;
-        flex-shrink: 0;
-        border-radius: 5px;
-      }
-      .hinfo {
-        margin-left: 8px;
-        flex: 1;
-      }
-      .htitle {
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--green);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-      .hsub {
-        font-size: 8px;
-        color: var(--muted);
-        letter-spacing: 0.06em;
-        margin-top: 1px;
-      }
-      .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--green);
-        animation: pulse 2s infinite;
-      }
-      .dot.off {
-        background: var(--dim);
-        animation: none;
-      }
-
-      /* -- MASTER ON/OFF SWITCH -- */
-      .master {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-left: 10px;
-        cursor: pointer;
-      }
-      .master-label {
-        font-size: 8px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        color: var(--green);
-      }
-      body.panel-disabled .master-label {
-        color: var(--muted);
-      }
-      /* Dim and lock the controls while the extension is off (the switch stays live). */
-      body.panel-disabled #panel-sections {
-        opacity: 0.4;
-        pointer-events: none;
-        filter: grayscale(0.4);
-      }
-
-      /* -- CONFIRM MODAL -- */
-      .modal-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 200;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 18px;
-        background: rgba(0, 0, 0, 0.62);
-      }
-      .modal-overlay[hidden] {
-        display: none;
-      }
-      .modal {
-        width: 100%;
-        max-width: 260px;
-        background: var(--surface);
-        border: 1px solid var(--border-hi);
-        border-radius: 10px;
-        padding: 14px;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      }
-      .modal-title {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        color: var(--red);
-        margin-bottom: 7px;
-      }
-      .modal-text {
-        font-size: 9px;
-        line-height: 1.5;
-        color: var(--text);
-        margin-bottom: 12px;
-      }
-      .modal-actions {
-        display: flex;
-        gap: 8px;
-        justify-content: flex-end;
-      }
-      .modal-btn {
-        font-family: inherit;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        padding: 6px 12px;
-        border-radius: 5px;
-        cursor: pointer;
-        background: transparent;
-        border: 1px solid var(--border-hi);
-        color: var(--text);
-        transition:
-          background 0.1s,
-          border-color 0.1s;
-      }
-      .modal-cancel:hover {
-        border-color: var(--muted);
-        background: rgba(255, 255, 255, 0.04);
-      }
-      .modal-confirm {
-        color: var(--red);
-        border-color: rgba(255, 68, 68, 0.4);
-        background: var(--red-glow);
-      }
-      .modal-confirm:hover {
-        border-color: var(--red);
-        background: rgba(255, 68, 68, 0.18);
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.4;
-          transform: scale(0.8);
-        }
-      }
-
-      /* -- SECTION -- */
-      .section {
-        border-bottom: 1px solid var(--border);
-      }
-      .sec-label {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 7px 14px 5px;
-        font-size: 8px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #666;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-      }
-
-      /* -- SEG ROW (3-state) -- */
-      .seg-row {
-        display: flex;
-        align-items: center;
-        padding: 9px 14px;
-        gap: 10px;
-        border-bottom: 1px solid var(--border);
-      }
-      .seg-row:last-child {
-        border-bottom: none;
-      }
-      .row-icon {
-        font-size: 13px;
-        width: 16px;
-        text-align: center;
-        color: var(--muted);
-        flex-shrink: 0;
-      }
-      .row-info {
-        flex: 1;
-        min-width: 0;
-      }
-      .row-label {
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-      }
-      .row-desc {
-        font-size: 8px;
-        color: var(--muted);
-        margin-top: 1px;
-        letter-spacing: 0.03em;
-      }
-
-      .seg-group {
-        display: flex;
-        border: 1px solid var(--border-hi);
-        flex-shrink: 0;
-      }
-      .seg {
-        font-family: inherit;
-        font-size: 8px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        padding: 4px 7px;
-        background: none;
-        border: none;
-        color: var(--muted);
-        cursor: pointer;
-        border-right: 1px solid var(--border-hi);
-        transition:
-          background 0.1s,
-          color 0.1s;
-      }
-      .seg:last-child {
-        border-right: none;
-      }
-      .seg:hover {
-        background: rgba(255, 255, 255, 0.03);
-        color: var(--text);
-      }
-      .seg.active-blur {
-        background: var(--green-glow);
-        color: var(--green);
-      }
-      .seg.active-hide {
-        background: rgba(255, 170, 0, 0.1);
-        color: var(--amber);
-      }
-      .seg.active-off {
-        background: var(--red-glow);
-        color: var(--red);
-      }
-
-      /* -- TOGGLE ROW -- */
-      .toggle-row {
-        display: flex;
-        align-items: center;
-        padding: 9px 14px;
-        gap: 10px;
-        cursor: pointer;
-        border-bottom: 1px solid var(--border);
-        transition: background 0.1s;
-      }
-      .toggle-row:last-child {
-        border-bottom: none;
-      }
-      .toggle-row:hover {
-        background: rgba(255, 255, 255, 0.02);
-      }
-      .toggle-row.active {
-        background: var(--green-glow);
-      }
-      .toggle-row.active .row-label {
-        color: var(--green);
-      }
-      .toggle-row.danger.active {
-        background: var(--red-glow);
-      }
-      .toggle-row.danger.active .row-label {
-        color: var(--red);
-      }
-
-      .switch {
-        position: relative;
-        width: 30px;
-        height: 16px;
-        flex-shrink: 0;
-      }
-      .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-        position: absolute;
-      }
-      .track {
-        position: absolute;
-        inset: 0;
-        background: var(--dim);
-        border: 1px solid var(--border-hi);
-        cursor: pointer;
-        transition: all 0.15s;
-      }
-      .track::after {
-        content: '';
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        left: 2px;
-        top: 2px;
-        background: var(--muted);
-        transition: all 0.15s;
-      }
-      input:checked + .track {
-        background: var(--green-glow);
-        border-color: var(--green);
-      }
-      input:checked + .track::after {
-        transform: translateX(14px);
-        background: var(--green);
-        box-shadow: 0 0 5px var(--green);
-      }
-      .danger-sw input:checked + .track {
-        background: var(--red-glow);
-        border-color: var(--red);
-      }
-      .danger-sw input:checked + .track::after {
-        background: var(--red);
-        box-shadow: 0 0 5px var(--red);
-      }
-
-      /* -- SLIDER ROW -- */
-      .slider-row {
-        padding: 9px 14px 11px;
-        border-bottom: 1px solid var(--border);
-      }
-      .slider-row:last-child {
-        border-bottom: none;
-      }
-      .slider-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 7px;
-      }
-      .slider-label {
-        font-size: 9px;
-        font-weight: 600;
-        color: var(--text);
-        letter-spacing: 0.04em;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .slider-label span {
-        color: var(--muted);
-        font-size: 11px;
-      }
-      .slider-val {
-        font-size: 9px;
-        color: var(--green);
-        font-weight: 700;
-      }
-      input[type='range'] {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 100%;
-        height: 2px;
-        background: var(--border-hi);
-        outline: none;
-        cursor: pointer;
-      }
-      input[type='range']::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        width: 11px;
-        height: 11px;
-        background: var(--green);
-        box-shadow: 0 0 5px var(--green);
-        cursor: pointer;
-      }
-
-      /* -- HOTKEYS -- */
-      .hotkeys {
-        padding: 9px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-      }
-      .hk-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .hk-label {
-        font-size: 8px;
-        color: var(--muted);
-      }
-      .hk-keys {
-        display: flex;
-        gap: 2px;
-        align-items: center;
-      }
-      kbd {
-        font-family: inherit;
-        font-size: 7px;
-        background: var(--surface);
-        border: 1px solid var(--border-hi);
-        padding: 2px 4px;
-        color: var(--muted);
-      }
-      .sep {
-        font-size: 7px;
-        color: var(--dim);
-      }
-
-      /* -- FOOTER -- */
-      .footer {
-        padding: 7px 14px;
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .fver {
-        font-size: 7px;
-        color: var(--dim);
-        letter-spacing: 0.1em;
-      }
-      .fstatus {
-        font-size: 8px;
-        color: var(--muted);
-        transition: color 0.2s;
-      }
-      .fstatus.saved {
-        color: var(--green);
-      }
-
-      /* -- PANEL SECTION (collapsible / draggable wrapper) -- */
-      .panel-section {
-        border-bottom: 1px solid var(--border);
-      }
-      .psec-head {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 14px;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-        cursor: pointer;
-        user-select: none;
-      }
-      .psec-head:hover {
-        background: rgba(255, 255, 255, 0.03);
-      }
-      .psec-drag {
-        color: var(--muted);
-        font-size: 11px;
-        cursor: grab;
-        line-height: 1;
-      }
-      .psec-head:active .psec-drag {
-        cursor: grabbing;
-      }
-      .psec-title {
-        flex: 1;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--green);
-      }
-      .psec-chevron {
-        color: var(--muted);
-        font-size: 9px;
-        transition: transform 0.15s;
-      }
-      .panel-section.collapsed .psec-chevron {
-        transform: rotate(-90deg);
-      }
-      .panel-section.collapsed .psec-body {
-        display: none;
-      }
-      .panel-section.dragging {
-        opacity: 0.45;
-      }
-      .panel-section.drag-over {
-        box-shadow:
-          inset 0 2px 0 var(--green),
-          0 0 8px var(--green-glow);
-      }
-
-      /* -- UNFLOW PLACEHOLDER (real markup lands in Phase 8) -- */
-      .psec-empty {
-        padding: 12px 14px;
-        font-size: 8px;
-        color: var(--muted);
-        letter-spacing: 0.06em;
-      }
-
-      /* -- BACKUP -- */
-      .backup {
-        padding: 10px 12px 12px;
-      }
-      .backup-actions {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 8px;
-      }
-      .backup-btn {
-        flex: 1;
-        font-family: inherit;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        color: var(--green);
-        background: var(--green-glow);
-        border: 1px solid rgba(0, 255, 136, 0.3);
-        padding: 7px 0;
-        cursor: pointer;
-        transition:
-          background 0.1s,
-          border-color 0.1s;
-      }
-      .backup-btn:hover {
-        background: rgba(0, 255, 136, 0.18);
-        border-color: var(--green);
-      }
-      .backup-reset {
-        width: 100%;
-        margin-top: 8px;
-        color: var(--red);
-        background: var(--red-glow);
-        border-color: rgba(255, 68, 68, 0.35);
-      }
-      .backup-reset:hover {
-        background: rgba(255, 68, 68, 0.18);
-        border-color: var(--red);
-      }
-      .backup-status {
-        font-size: 8px;
-        color: var(--muted);
-        letter-spacing: 0.04em;
-        transition: color 0.2s;
-      }
-      .backup-status.saved {
-        color: var(--green);
-      }
-      .backup-status.err {
-        color: var(--red);
-      }
-
-      /* -- THREAD MANAGER (Unflow) -- */
-      .unflow {
-        padding: 9px 12px 11px;
-      }
-      .unflow-search {
-        width: 100%;
-        font-family: inherit;
-        font-size: 9px;
-        letter-spacing: 0.04em;
-        color: var(--text);
-        background: var(--bg);
-        border: 1px solid var(--border-hi);
-        padding: 6px 8px;
-        outline: none;
-        margin-bottom: 9px;
-      }
-      .unflow-search:focus {
-        border-color: var(--green);
-      }
-      .unflow-search::placeholder {
-        color: var(--muted);
-      }
-      .unflow-group {
-        margin-bottom: 9px;
-      }
-      .unflow-glabel {
-        font-size: 8px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #666;
-        margin-bottom: 4px;
-      }
-      .unflow-row {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        width: 100%;
-        text-align: left;
-        font-family: inherit;
-        background: none;
-        border: 1px solid transparent;
-        color: var(--text);
-        padding: 5px 6px;
-        cursor: pointer;
-        transition:
-          background 0.1s,
-          border-color 0.1s;
-      }
-      .unflow-row:hover {
-        background: rgba(255, 255, 255, 0.03);
-        border-color: var(--border-hi);
-      }
-      .unflow-name {
-        flex: 1;
-        min-width: 0;
-        font-size: 10px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .unflow-chips {
-        display: flex;
-        gap: 3px;
-        flex-shrink: 0;
-      }
-      .unflow-chip {
-        font-size: 7px;
-        letter-spacing: 0.04em;
-        color: var(--green);
-        background: var(--green-glow);
-        border: 1px solid rgba(0, 255, 136, 0.25);
-        border-radius: 8px;
-        padding: 1px 5px;
-        cursor: pointer;
-      }
-      .unflow-chip:hover {
-        filter: brightness(0.92);
-      }
-      .unflow-chip:hover::after {
-        content: '\00d7';
-        margin-left: 3px;
-        font-weight: 700;
-      }
-      .unflow-empty {
-        font-size: 8px;
-        color: var(--muted);
-        letter-spacing: 0.06em;
-      }
-
-      /* -- SECTION HELP (monochrome info dot + popover that unfolds from it) -- */
-      .help-anchor {
-        position: relative;
-        display: inline-flex;
-        flex-shrink: 0;
-      }
-      .help-btn {
-        width: 14px;
-        height: 14px;
-        padding: 0;
-        border-radius: 50%;
-        border: 1px solid var(--border-hi);
-        background: transparent;
-        color: var(--muted);
-        font-family: inherit;
-        font-size: 9px;
-        font-weight: 700;
-        line-height: 1;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition:
-          color 0.12s,
-          border-color 0.12s,
-          background 0.12s;
-      }
-      .help-btn:hover,
-      .help-btn[aria-expanded='true'] {
-        color: var(--text);
-        border-color: var(--muted);
-        background: rgba(255, 255, 255, 0.05);
-      }
-      .help-pop {
-        position: absolute;
-        top: calc(100% + 6px);
-        right: 0;
-        z-index: 50;
-        width: 222px;
-        padding: 10px 11px;
-        background: var(--surface);
-        border: 1px solid var(--border-hi);
-        border-radius: 8px;
-        box-shadow:
-          0 10px 26px rgba(0, 0, 0, 0.55),
-          0 0 0 1px var(--green-glow);
-        transform-origin: top right;
-        transform: scale(0.9) translateY(-4px);
-        opacity: 0;
-        pointer-events: none;
-        transition:
-          transform 0.14s ease,
-          opacity 0.14s ease;
-        text-transform: none;
-        letter-spacing: normal;
-      }
-      .help-pop.open {
-        transform: scale(1) translateY(0);
-        opacity: 1;
-        pointer-events: auto;
-      }
-      .help-pop-title {
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--green);
-        margin-bottom: 6px;
-      }
-      .help-pop p {
-        font-size: 9px;
-        line-height: 1.5;
-        color: var(--text);
-        margin: 0 0 6px;
-      }
-      .help-pop p:last-child {
-        margin-bottom: 0;
-      }
-      .help-pop .hp-off {
-        color: var(--red);
-        font-weight: 700;
-      }
-      .help-pop .hp-blur {
-        color: var(--green);
-        font-weight: 700;
-      }
-      .help-pop .hp-hide {
-        color: var(--amber);
-        font-weight: 700;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shroudly</title>
+    <link rel="stylesheet" href="src/brand/saduo-fonts.css" />
+    <link rel="stylesheet" href="src/brand/saduo-tokens.css" />
+    <link rel="stylesheet" href="src/ui/panel.css" />
+    <link rel="stylesheet" href="src/ui/controls.css" />
   </head>
   <body>
-    <div class="header">
-      <!-- The real extension icon, so the panel header matches the toolbar/store
-           icon. Vite resolves this at build time and emits it to the dist root. -->
-      <img class="logo" src="icons/icon128.png" alt="Shroudly icon" width="26" height="26" />
+    <header class="header">
+      <img class="logo" src="icons/icon128.png" alt="" width="32" height="32" />
       <div class="hinfo">
-        <div class="htitle">Shroudly</div>
-        <div class="hsub">operator panel v1.0</div>
+        <h1 class="htitle">Shroudly</h1>
+        <p class="hsub" data-i18n="app.subtitle"></p>
       </div>
-      <div class="dot" id="global-dot"></div>
-      <label class="master" for="master-toggle" title="Enable / disable Shroudly">
-        <span class="master-label" id="master-label">ON</span>
+      <label class="master" for="master-toggle" data-i18n-title="power.title">
+        <span class="master-label" id="master-label"></span>
         <span class="switch">
           <input type="checkbox" id="master-toggle" checked />
           <span class="track"></span>
         </span>
       </label>
+    </header>
+
+    <div class="meeting">
+      <button class="meeting-btn" id="meeting-toggle" type="button" aria-pressed="false"></button>
+      <p class="meeting-note" id="meeting-note" role="status"></p>
     </div>
 
-    <div id="panel-sections">
-      <!-- PRIVACY SHIELD: all original controls, now collapsible + draggable -->
-      <div class="panel-section" data-section-id="privacy">
+    <main id="panel-sections">
+      <section class="panel-section" data-section-id="privacy">
         <div class="psec-head" draggable="true">
-          <span class="psec-drag" aria-hidden="true">&#x283F;</span>
-          <span class="psec-title">Privacy Shield</span>
-          <span class="psec-chevron" aria-hidden="true">&#x25BE;</span>
+          <span class="psec-drag" aria-hidden="true"></span>
+          <h2 class="psec-title" data-i18n="section.privacy"></h2>
+          <span class="psec-chevron" aria-hidden="true"></span>
         </div>
         <div class="psec-body">
-          <!-- SIDEBAR LIST -->
-          <div class="section">
-            <div class="sec-label">
-              <span class="sec-label-text">// sidebar list</span>
+          <div class="group">
+            <div class="group-head">
+              <h3 data-i18n="group.sidebar"></h3>
               <span class="help-anchor">
                 <button
                   class="help-btn"
                   type="button"
                   aria-expanded="false"
-                  aria-label="How to use: Sidebar list"
+                  data-i18n-aria="help.label"
                 >
                   ?
                 </button>
-                <div class="help-pop" role="dialog" aria-label="Sidebar list help">
-                  <div class="help-pop-title">Sidebar list</div>
-                  <p>
-                    Privacy for the conversation list on the left rail. Set Names, message Preview,
-                    and Avatars to
-                    <span class="hp-off">OFF</span> (visible),
-                    <span class="hp-blur">BLUR</span> (obscured), or
-                    <span class="hp-hide">HIDE</span> (removed).
-                  </p>
-                  <p>
-                    <strong>Hover Reveal</strong> temporarily un-blurs an item while your cursor
-                    rests on it.
-                  </p>
-                </div>
+                <div class="help-pop" role="dialog"><p data-i18n="help.sidebar"></p></div>
               </span>
             </div>
-
             <div class="seg-row">
-              <span class="row-icon">&#x1F3F7;</span>
               <div class="row-info">
-                <div class="row-label">Names</div>
-                <div class="row-desc">Conversation &amp; contact names</div>
+                <div class="row-label" data-i18n="row.names"></div>
+                <div class="row-desc" data-i18n="row.names.sidebar"></div>
               </div>
               <div class="seg-group" id="namesMode">
-                <button class="seg" data-val="off">OFF</button>
-                <button class="seg" data-val="blur">BLUR</button>
-                <button class="seg" data-val="hide">HIDE</button>
+                <button class="seg" type="button" data-val="off" data-i18n="mode.off"></button>
+                <button class="seg" type="button" data-val="blur" data-i18n="mode.blur"></button>
+                <button class="seg" type="button" data-val="hide" data-i18n="mode.hide"></button>
               </div>
             </div>
-
             <div class="seg-row">
-              <span class="row-icon">&#x1F4CB;</span>
               <div class="row-info">
-                <div class="row-label">Msg Preview</div>
-                <div class="row-desc">Last message preview text</div>
+                <div class="row-label" data-i18n="row.preview"></div>
+                <div class="row-desc" data-i18n="row.preview.desc"></div>
               </div>
               <div class="seg-group" id="previewMode">
-                <button class="seg" data-val="off">OFF</button>
-                <button class="seg" data-val="blur">BLUR</button>
-                <button class="seg" data-val="hide">HIDE</button>
+                <button class="seg" type="button" data-val="off" data-i18n="mode.off"></button>
+                <button class="seg" type="button" data-val="blur" data-i18n="mode.blur"></button>
+                <button class="seg" type="button" data-val="hide" data-i18n="mode.hide"></button>
               </div>
             </div>
-
             <div class="seg-row">
-              <span class="row-icon">&#x1F464;</span>
               <div class="row-info">
-                <div class="row-label">Avatars</div>
-                <div class="row-desc">Profile pictures &amp; initials</div>
+                <div class="row-label" data-i18n="row.photos"></div>
+                <div class="row-desc" data-i18n="row.photos.sidebar"></div>
               </div>
               <div class="seg-group" id="avatarsMode">
-                <button class="seg" data-val="off">OFF</button>
-                <button class="seg" data-val="blur">BLUR</button>
-                <button class="seg" data-val="hide">HIDE</button>
+                <button class="seg" type="button" data-val="off" data-i18n="mode.off"></button>
+                <button class="seg" type="button" data-val="blur" data-i18n="mode.blur"></button>
+                <button class="seg" type="button" data-val="hide" data-i18n="mode.hide"></button>
               </div>
             </div>
+          </div>
 
-            <label class="toggle-row" id="row-hoverReveal" for="hoverReveal">
-              <span class="row-icon">&#x1F441;</span>
+          <div class="group">
+            <div class="group-head">
+              <h3 data-i18n="group.chat"></h3>
+              <span class="help-anchor">
+                <button
+                  class="help-btn"
+                  type="button"
+                  aria-expanded="false"
+                  data-i18n-aria="help.label"
+                >
+                  ?
+                </button>
+                <div class="help-pop" role="dialog"><p data-i18n="help.chat"></p></div>
+              </span>
+            </div>
+            <div class="seg-row">
               <div class="row-info">
-                <div class="row-label">Hover Reveal</div>
-                <div class="row-desc">Reveal blurred content on hover</div>
+                <div class="row-label" data-i18n="row.names"></div>
+                <div class="row-desc" data-i18n="row.names.chat"></div>
               </div>
-              <div class="switch">
-                <input type="checkbox" id="hoverReveal" />
-                <span class="track"></span>
+              <div class="seg-group" id="chatNamesMode">
+                <button class="seg" type="button" data-val="off" data-i18n="mode.off"></button>
+                <button class="seg" type="button" data-val="blur" data-i18n="mode.blur"></button>
+                <button class="seg" type="button" data-val="hide" data-i18n="mode.hide"></button>
               </div>
+            </div>
+            <div class="seg-row">
+              <div class="row-info">
+                <div class="row-label" data-i18n="row.messages"></div>
+                <div class="row-desc" data-i18n="row.messages.desc"></div>
+              </div>
+              <div class="seg-group" id="chatMode">
+                <button class="seg" type="button" data-val="off" data-i18n="mode.off"></button>
+                <button class="seg" type="button" data-val="blur" data-i18n="mode.blur"></button>
+                <button class="seg" type="button" data-val="hide" data-i18n="mode.hide"></button>
+              </div>
+            </div>
+            <div class="seg-row">
+              <div class="row-info">
+                <div class="row-label" data-i18n="row.photos"></div>
+                <div class="row-desc" data-i18n="row.photos.chat"></div>
+              </div>
+              <div class="seg-group" id="chatAvatarsMode">
+                <button class="seg" type="button" data-val="off" data-i18n="mode.off"></button>
+                <button class="seg" type="button" data-val="blur" data-i18n="mode.blur"></button>
+                <button class="seg" type="button" data-val="hide" data-i18n="mode.hide"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-head">
+              <h3 data-i18n="group.safety"></h3>
+              <span class="help-anchor">
+                <button
+                  class="help-btn"
+                  type="button"
+                  aria-expanded="false"
+                  data-i18n-aria="help.label"
+                >
+                  ?
+                </button>
+                <div class="help-pop" role="dialog"><p data-i18n="help.safety"></p></div>
+              </span>
+            </div>
+            <label class="toggle-row" id="row-hoverReveal" for="hoverReveal">
+              <span class="row-info">
+                <span class="row-label" data-i18n="row.hover"></span>
+                <span class="row-desc" data-i18n="row.hover.desc"></span>
+              </span>
+              <span class="switch"
+                ><input type="checkbox" id="hoverReveal" /><span class="track"></span
+              ></span>
+            </label>
+            <label class="toggle-row" id="row-coverOnLeave" for="coverOnLeave">
+              <span class="row-info">
+                <span class="row-label" data-i18n="row.leave"></span>
+                <span class="row-desc" data-i18n="row.leave.desc"></span>
+              </span>
+              <span class="switch"
+                ><input type="checkbox" id="coverOnLeave" /><span class="track"></span
+              ></span>
+            </label>
+            <label class="toggle-row" id="row-autoShareProtect" for="autoShareProtect">
+              <span class="row-info">
+                <span class="row-label" data-i18n="row.share"></span>
+                <span class="row-desc" data-i18n="row.share.desc"></span>
+              </span>
+              <span class="switch"
+                ><input type="checkbox" id="autoShareProtect" /><span class="track"></span
+              ></span>
+            </label>
+            <label class="toggle-row" id="row-panic" for="panic">
+              <span class="row-info">
+                <span class="row-label" data-i18n="row.panic"></span>
+                <span class="row-desc" data-i18n="row.panic.desc"></span>
+              </span>
+              <span class="switch"
+                ><input type="checkbox" id="panic" /><span class="track"></span
+              ></span>
             </label>
           </div>
 
-          <!-- CHAT CONTENT -->
-          <div class="section">
-            <div class="sec-label">
-              <span class="sec-label-text">// chat content</span>
+          <div class="group">
+            <div class="group-head">
+              <h3 data-i18n="group.look"></h3>
               <span class="help-anchor">
                 <button
                   class="help-btn"
                   type="button"
                   aria-expanded="false"
-                  aria-label="How to use: Chat content"
+                  data-i18n-aria="help.label"
                 >
                   ?
                 </button>
-                <div class="help-pop" role="dialog" aria-label="Chat content help">
-                  <div class="help-pop-title">Chat content</div>
-                  <p>
-                    Privacy inside the open conversation. Independently
-                    <span class="hp-blur">BLUR</span> or <span class="hp-hide">HIDE</span> sender
-                    Names, Message text, and Avatars so an active thread stays protected on screen.
-                  </p>
-                </div>
-              </span>
-            </div>
-
-            <div class="seg-row">
-              <span class="row-icon">&#x1F3F7;</span>
-              <div class="row-info">
-                <div class="row-label">Names</div>
-                <div class="row-desc">Sender names in open chat</div>
-              </div>
-              <div class="seg-group" id="chatNamesMode">
-                <button class="seg" data-val="off">OFF</button>
-                <button class="seg" data-val="blur">BLUR</button>
-                <button class="seg" data-val="hide">HIDE</button>
-              </div>
-            </div>
-
-            <div class="seg-row">
-              <span class="row-icon">&#x1F4AC;</span>
-              <div class="row-info">
-                <div class="row-label">Messages</div>
-                <div class="row-desc">Message content in open chat</div>
-              </div>
-              <div class="seg-group" id="chatMode">
-                <button class="seg" data-val="off">OFF</button>
-                <button class="seg" data-val="blur">BLUR</button>
-                <button class="seg" data-val="hide">HIDE</button>
-              </div>
-            </div>
-
-            <div class="seg-row">
-              <span class="row-icon">&#x1F464;</span>
-              <div class="row-info">
-                <div class="row-label">Avatars</div>
-                <div class="row-desc">Photos in open chat</div>
-              </div>
-              <div class="seg-group" id="chatAvatarsMode">
-                <button class="seg" data-val="off">OFF</button>
-                <button class="seg" data-val="blur">BLUR</button>
-                <button class="seg" data-val="hide">HIDE</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- INTENSITY -->
-          <div class="section">
-            <div class="sec-label">
-              <span class="sec-label-text">// intensity</span>
-              <span class="help-anchor">
-                <button
-                  class="help-btn"
-                  type="button"
-                  aria-expanded="false"
-                  aria-label="How to use: Intensity"
-                >
-                  ?
-                </button>
-                <div class="help-pop" role="dialog" aria-label="Intensity help">
-                  <div class="help-pop-title">Intensity</div>
-                  <p>
-                    Tune how the blur looks. <strong>Blur Strength</strong> sets how heavy the blur
-                    is; <strong>Opacity</strong> sets how faded blurred elements appear.
-                  </p>
-                  <p>These apply everywhere blur is active.</p>
-                </div>
+                <div class="help-pop" role="dialog"><p data-i18n="help.look"></p></div>
               </span>
             </div>
             <div class="slider-row">
               <div class="slider-header">
-                <div class="slider-label"><span>&#x1F4A7;</span> Blur Strength</div>
-                <div class="slider-val" id="blurVal">3px</div>
+                <label for="blurIntensity" data-i18n="slider.blur"></label>
+                <span class="slider-val" id="blurVal">3px</span>
               </div>
               <input type="range" id="blurIntensity" min="1" max="14" step="1" value="3" />
             </div>
             <div class="slider-row">
               <div class="slider-header">
-                <div class="slider-label"><span>&#x1F32B;</span> Opacity</div>
-                <div class="slider-val" id="opacityVal">55%</div>
+                <label for="opacity" data-i18n="slider.opacity"></label>
+                <span class="slider-val" id="opacityVal">55%</span>
               </div>
               <input type="range" id="opacity" min="10" max="90" step="5" value="55" />
             </div>
           </div>
 
-          <!-- DANGER -->
-          <div class="section">
-            <div class="sec-label">
-              <span class="sec-label-text">// danger</span>
+          <div class="group">
+            <div class="group-head">
+              <h3 data-i18n="group.keys"></h3>
               <span class="help-anchor">
                 <button
                   class="help-btn"
                   type="button"
                   aria-expanded="false"
-                  aria-label="How to use: Danger"
+                  data-i18n-aria="help.label"
                 >
                   ?
                 </button>
-                <div class="help-pop" role="dialog" aria-label="Danger help">
-                  <div class="help-pop-title">Danger</div>
-                  <p>
-                    High-impact safeguards. <strong>Screen Share Guard</strong> auto-applies full
-                    blur the moment Chrome detects tab capture.
-                  </p>
-                  <p>
-                    <strong>Panic Mode</strong> instantly blurs the whole window &mdash; toggle it
-                    with the hotkey below.
-                  </p>
-                </div>
+                <div class="help-pop" role="dialog"><p data-i18n="help.keys"></p></div>
               </span>
             </div>
-
-            <label class="toggle-row" id="row-autoShareProtect" for="autoShareProtect">
-              <span class="row-icon">&#x1F4E1;</span>
-              <div class="row-info">
-                <div class="row-label">Screen Share Guard</div>
-                <div class="row-desc">Auto full-blur when tab is captured</div>
-              </div>
-              <div class="switch">
-                <input type="checkbox" id="autoShareProtect" />
-                <span class="track"></span>
-              </div>
-            </label>
-
-            <label class="toggle-row danger" id="row-panic" for="panic">
-              <span class="row-icon">&#x1F631;</span>
-              <div class="row-info">
-                <div class="row-label">Panic Mode</div>
-                <div class="row-desc">Blur everything instantly &middot; &#x2318;&#x21E7;P</div>
-              </div>
-              <div class="switch danger-sw">
-                <input type="checkbox" id="panic" />
-                <span class="track"></span>
-              </div>
-            </label>
-          </div>
-
-          <!-- HOTKEYS -->
-          <div class="section">
-            <div class="sec-label">
-              <span class="sec-label-text">// hotkeys</span>
-              <span class="help-anchor">
-                <button
-                  class="help-btn"
-                  type="button"
-                  aria-expanded="false"
-                  aria-label="How to use: Hotkeys"
-                >
-                  ?
-                </button>
-                <div class="help-pop" role="dialog" aria-label="Hotkeys help">
-                  <div class="help-pop-title">Hotkeys</div>
-                  <p>
-                    Shortcuts work while Google Chat is focused. Use Cmd (macOS) or Ctrl
-                    (Windows/Linux) together with Shift.
-                  </p>
-                  <p>
-                    Cycle Names steps <span class="hp-off">OFF</span> &rarr;
-                    <span class="hp-blur">BLUR</span> &rarr; <span class="hp-hide">HIDE</span>;
-                    Panic toggles full-window blur.
-                  </p>
-                </div>
-              </span>
+            <div class="hk-row">
+              <span data-i18n="keys.panic"></span>
+              <span class="hk-keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></span>
             </div>
-            <div class="hotkeys">
-              <div class="hk-row">
-                <span class="hk-label">Cycle Names Mode</span>
-                <div class="hk-keys">
-                  <kbd>&#x2318;</kbd><span class="sep">+</span><kbd>&#x21E7;</kbd
-                  ><span class="sep">+</span><kbd>L</kbd>
-                </div>
-              </div>
-              <div class="hk-row">
-                <span class="hk-label">Panic Mode</span>
-                <div class="hk-keys">
-                  <kbd>&#x2318;</kbd><span class="sep">+</span><kbd>&#x21E7;</kbd
-                  ><span class="sep">+</span><kbd>P</kbd>
-                </div>
-              </div>
+            <div class="hk-row">
+              <span data-i18n="keys.names"></span>
+              <span class="hk-keys"><kbd data-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd></span>
             </div>
           </div>
-          <!-- /.psec-body -->
         </div>
-      </div>
-      <!-- /.panel-section[privacy] -->
+      </section>
 
-      <!-- THREAD MANAGER (Unflow): placeholder; populated in Phase 8 -->
-      <div class="panel-section" data-section-id="unflow">
+      <section class="panel-section" data-section-id="unflow">
         <div class="psec-head" draggable="true">
-          <span class="psec-drag" aria-hidden="true">&#x283F;</span>
-          <span class="psec-title">Thread Manager</span>
+          <span class="psec-drag" aria-hidden="true"></span>
+          <h2 class="psec-title" data-i18n="section.threads"></h2>
           <span class="help-anchor">
             <button
               class="help-btn"
               type="button"
               aria-expanded="false"
-              aria-label="How to use: Thread Manager"
+              data-i18n-aria="help.label"
             >
               ?
             </button>
-            <div class="help-pop" role="dialog" aria-label="Thread Manager help">
-              <div class="help-pop-title">Thread Manager</div>
-              <p>
-                Organize conversations with aliases, pins, and tags, then find them fast with
-                search. Pin a thread to float it to the top.
-              </p>
-              <p>Items appear here in the panel and inline on the Google Chat page.</p>
-            </div>
+            <div class="help-pop" role="dialog"><p data-i18n="help.threads"></p></div>
           </span>
-          <span class="psec-chevron" aria-hidden="true">&#x25BE;</span>
+          <span class="psec-chevron" aria-hidden="true"></span>
         </div>
         <div class="psec-body">
           <div class="unflow">
@@ -1121,99 +272,98 @@
               id="unflow-search"
               class="unflow-search"
               type="text"
-              placeholder="search alias or #tag"
-              aria-label="Search threads"
+              data-i18n-placeholder="threads.search"
+              data-i18n-aria="threads.search"
             />
-            <div id="unflow-lists" class="unflow-lists"></div>
-            <div id="unflow-empty" class="unflow-empty">// no saved threads yet</div>
+            <div id="unflow-lists"></div>
+            <p id="unflow-empty" class="unflow-empty" data-i18n="threads.empty"></p>
           </div>
         </div>
-      </div>
-      <!-- /.panel-section[unflow] -->
+      </section>
 
-      <!-- BACKUP: export / import all state as JSON -->
-      <div class="panel-section" data-section-id="backup">
+      <section class="panel-section" data-section-id="backup">
         <div class="psec-head" draggable="true">
-          <span class="psec-drag" aria-hidden="true">&#x283F;</span>
-          <span class="psec-title">Backup</span>
+          <span class="psec-drag" aria-hidden="true"></span>
+          <h2 class="psec-title" data-i18n="section.backup"></h2>
           <span class="help-anchor">
             <button
               class="help-btn"
               type="button"
               aria-expanded="false"
-              aria-label="How to use: Backup"
+              data-i18n-aria="help.label"
             >
               ?
             </button>
-            <div class="help-pop" role="dialog" aria-label="Backup help">
-              <div class="help-pop-title">Backup</div>
-              <p>
-                <strong>Export</strong> downloads a JSON file with all your settings, section
-                layout, and saved threads (aliases, pins, tags).
-              </p>
-              <p>
-                <strong>Import</strong> restores that file on another machine or browser. It
-                overwrites current data, so you will be asked to confirm.
-              </p>
-            </div>
+            <div class="help-pop" role="dialog"><p data-i18n="help.backup"></p></div>
           </span>
-          <span class="psec-chevron" aria-hidden="true">&#x25BE;</span>
+          <span class="psec-chevron" aria-hidden="true"></span>
         </div>
         <div class="psec-body">
           <div class="backup">
             <div class="backup-actions">
-              <button id="backup-export" class="backup-btn" type="button">EXPORT</button>
-              <button id="backup-import" class="backup-btn" type="button">IMPORT</button>
+              <button
+                id="backup-export"
+                class="btn"
+                type="button"
+                data-i18n="backup.export"
+              ></button>
+              <button
+                id="backup-import"
+                class="btn"
+                type="button"
+                data-i18n="backup.import"
+              ></button>
             </div>
-            <input
-              id="backup-file"
-              class="backup-file"
-              type="file"
-              accept="application/json"
-              hidden
-            />
-            <button id="backup-reset" class="backup-btn backup-reset" type="button">
-              CLEAR ALL DATA
-            </button>
-            <div id="backup-status" class="backup-status">ready</div>
+            <input id="backup-file" type="file" accept="application/json" hidden />
+            <button
+              id="backup-reset"
+              class="btn btn-danger"
+              type="button"
+              data-i18n="backup.reset"
+            ></button>
+            <p id="backup-status" class="backup-status" role="status"></p>
           </div>
         </div>
-      </div>
-      <!-- /.panel-section[backup] -->
-    </div>
-    <!-- /#panel-sections -->
+      </section>
+    </main>
 
-    <div class="footer">
-      <span class="fver">v1.1.0</span>
-      <span class="fstatus" id="save-status">ready</span>
-    </div>
+    <footer class="footer">
+      <span><span id="version"></span> <span data-i18n="footer.by"></span></span>
+      <span class="fstatus" id="save-status" role="status"></span>
+      <span class="lang">
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </footer>
 
-    <!-- Confirm modal for clearing all data -->
     <div class="modal-overlay" id="reset-modal" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
-        <div class="modal-title" id="reset-title">Clear all data?</div>
-        <p class="modal-text">
-          This permanently removes all settings, the section layout, and every saved thread
-          (aliases, pins, tags), restoring factory defaults. This cannot be undone.
-        </p>
+        <h2 class="modal-title" id="reset-title" data-i18n="dialog.resetTitle"></h2>
+        <p class="modal-text" data-i18n="dialog.resetText"></p>
         <div class="modal-actions">
-          <button class="modal-btn modal-cancel" id="reset-cancel" type="button">CANCEL</button>
-          <button class="modal-btn modal-confirm" id="reset-ok" type="button">CLEAR ALL</button>
+          <button class="btn" id="reset-cancel" type="button" data-i18n="dialog.cancel"></button>
+          <button
+            class="btn btn-danger"
+            id="reset-ok"
+            type="button"
+            data-i18n="dialog.resetOk"
+          ></button>
         </div>
       </div>
     </div>
 
-    <!-- Confirm modal for disabling the whole extension -->
     <div class="modal-overlay" id="confirm-modal" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-        <div class="modal-title" id="confirm-title">Disable Shroudly?</div>
-        <p class="modal-text">
-          All blurring and Thread Manager decorations will stop until you turn it back on. Your
-          saved settings and threads are kept.
-        </p>
+        <h2 class="modal-title" id="confirm-title" data-i18n="dialog.offTitle"></h2>
+        <p class="modal-text" data-i18n="dialog.offText"></p>
         <div class="modal-actions">
-          <button class="modal-btn modal-cancel" id="confirm-cancel" type="button">CANCEL</button>
-          <button class="modal-btn modal-confirm" id="confirm-ok" type="button">DISABLE</button>
+          <button class="btn" id="confirm-cancel" type="button" data-i18n="dialog.cancel"></button>
+          <button
+            class="btn btn-danger"
+            id="confirm-ok"
+            type="button"
+            data-i18n="dialog.offOk"
+          ></button>
         </div>
       </div>
     </div>

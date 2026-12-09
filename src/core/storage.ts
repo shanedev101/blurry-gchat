@@ -36,6 +36,8 @@ export const DEFAULT_SETTINGS: GCPSettings = {
   chatAvatarsMode: 'off',
   hoverReveal: true,
   autoShareProtect: false,
+  meeting: false,
+  coverOnLeave: false,
   panic: false,
   blurIntensity: 3,
   opacity: 55,
@@ -100,8 +102,18 @@ function isObject(value: unknown): value is Record<string, unknown> {
  * @returns Defaults merged with any valid fields from `raw`.
  */
 export function migrateSettings(raw: unknown): GCPSettings {
-  if (!isObject(raw)) return { ...DEFAULT_SETTINGS };
-  return { ...DEFAULT_SETTINGS, ...(raw as Partial<GCPSettings>) };
+  const settings: GCPSettings = { ...DEFAULT_SETTINGS };
+  if (!isObject(raw)) return settings;
+  const out = settings as unknown as Record<string, unknown>;
+  for (const [key, fallback] of Object.entries(DEFAULT_SETTINGS)) {
+    const value = raw[key];
+    // A mode that is not one of the three would silently switch the cover off.
+    const valid = key.endsWith('Mode')
+      ? value === 'off' || value === 'blur' || value === 'hide'
+      : typeof value === typeof fallback;
+    if (valid) out[key] = value;
+  }
+  return settings;
 }
 
 /**

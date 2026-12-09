@@ -197,20 +197,19 @@ body.gcp-panic #gcp-indicator {
   right: 16px;
   z-index: 999999;
   padding: 6px 12px;
-  background: rgba(0, 0, 0, 0.9);
-  color: #00ff88;
+  background: #131b23;
+  color: #9fb3c4;
   font-size: 11px;
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  letter-spacing: 0.06em;
+  font-family: system-ui, sans-serif;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease;
-  border: 1px solid rgba(0, 255, 136, 0.2);
+  border: 1px solid #4d6781;
 }
 
 #gcp-indicator.panic {
-  color: #ff4444;
-  border-color: rgba(255, 68, 68, 0.25);
+  color: #ff9da3;
+  border-color: #ff9da3;
 }
 
 #gcp-indicator.show {
@@ -234,8 +233,8 @@ body.gcp-panic #gcp-indicator {
   display: flex;
   gap: 2px;
   padding: 2px;
-  background: rgba(10, 10, 10, 0.92);
-  border: 1px solid rgba(0, 255, 136, 0.25);
+  background: #131b23;
+  border: 1px solid #4d6781;
   border-radius: 6px;
   opacity: 0;
   pointer-events: none;
@@ -247,10 +246,9 @@ body.gcp-panic #gcp-indicator {
   pointer-events: auto;
 }
 .gcp-tb-btn {
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
   padding: 3px 7px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 4px;
@@ -264,14 +262,14 @@ body.gcp-panic #gcp-indicator {
     border-color 0.1s;
 }
 .gcp-tb-btn:hover {
-  background: rgba(0, 255, 136, 0.18);
+  background: #2e4256;
   color: #fff;
-  border-color: rgba(0, 255, 136, 0.55);
+  border-color: #9fb3c4;
 }
 .gcp-tb-btn.gcp-active {
-  background: rgba(0, 255, 136, 0.18);
-  color: #00ff88;
-  border-color: #00ff88;
+  background: #2e4256;
+  color: #9fb3c4;
+  border-color: #9fb3c4;
 }
 
 .gcp-edit {
@@ -286,11 +284,10 @@ body.gcp-panic #gcp-indicator {
   padding: 4px 8px;
   font-size: 12px;
   color: #e8eaed;
-  background: #0a0a0a;
-  border: 1px solid #00ff88;
+  background: #131b23;
+  border: 1px solid #9fb3c4;
   border-radius: 6px;
   outline: none;
-  box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.18);
 }
 
 .gcp-badges {
@@ -310,16 +307,15 @@ body.gcp-panic #gcp-indicator {
 .gcp-badge {
   display: inline-flex;
   align-items: center;
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 8px;
   font-weight: 700;
-  letter-spacing: 0.06em;
   line-height: 1.5;
   padding: 0 5px;
   border-radius: 8px;
-  background: rgba(0, 255, 136, 0.14);
-  color: #00ff88;
-  border: 1px solid rgba(0, 255, 136, 0.3);
+  background: #2e4256;
+  color: #9fb3c4;
+  border: 1px solid #4d6781;
 }
 .gcp-badge-pin {
   background: rgba(255, 170, 0, 0.16);
@@ -355,15 +351,58 @@ body.gcp-panic #gcp-indicator {
   margin-right: 6px;
   padding: 0 6px;
   border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.5;
   /* Solid high-contrast fill (a translucent tint washes out on Google's white
      list background); dark text on bright green reads clearly on any theme. */
-  background: #00e676;
-  color: #06251a;
-  border: 1px solid #00b85a;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  background: #2e4256;
+  color: #f1f3f5;
+  border: 1px solid #9fb3c4;
   flex-shrink: 0;
+}
+
+/* ---
+   COVER UNTIL READY
+   Applies from the first paint, before content.js has read the settings. Whole
+   sidebar rows are covered so renamed classes do not leak.
+   --- */
+
+html:not([data-gcp-ready])
+  :is(
+    .Vb5pDe,
+    .rHUJK,
+    [jsname='bgckF'],
+    .DTp27d,
+    .njhDLd,
+    .hy2WD,
+    .k3H9bc,
+    .d8C7wd,
+    .SwwApf.qkl0pe,
+    span[role='listitem'],
+    nav [role='listitem']
+  ) {
+  filter: blur(8px) !important;
+}
+
+/* ---
+   WARNING WHEN SOMETHING CANNOT BE COVERED
+   --- */
+
+#gcp-warning {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 999999;
+  max-width: 340px;
+  padding: 10px 14px;
+  background: #1f1300;
+  color: #ffd27a;
+  border: 1px solid #ffaa00;
+  border-radius: 8px;
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+  cursor: pointer;
 }
