@@ -53,6 +53,25 @@ describe('applyHotkey', () => {
 });
 
 describe('tagger', () => {
+  it('finds a name nested nine levels deep, as on the real page', () => {
+    document.body.innerHTML = `<span role="listitem" id="row"><div><div><div><div><div><div>
+      <span><span><bdi>Lan Nguyen</bdi></span><span>see you soon</span></span></div></div></div></div></div></div></span>`;
+    const row = document.getElementById('row') as HTMLElement;
+    tagItem(row);
+
+    expect(row.querySelector('bdi')?.getAttribute('data-gcp-el')).toBe('name');
+    expect(row.querySelectorAll('[data-gcp-el="preview"]')).toHaveLength(1);
+  });
+
+  it('treats a short name inside bdi as a name', () => {
+    document.body.innerHTML =
+      '<span role="listitem" id="row"><div><bdi>An</bdi><span>ok then</span></div></span>';
+    const row = document.getElementById('row') as HTMLElement;
+    tagItem(row);
+
+    expect(row.querySelector('bdi')?.getAttribute('data-gcp-el')).toBe('name');
+  });
+
   it('tags a row that is filled after it first appears', () => {
     document.body.innerHTML = '<span role="listitem" id="row"></span>';
     const row = document.getElementById('row') as HTMLElement;

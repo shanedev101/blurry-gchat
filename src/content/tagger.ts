@@ -18,6 +18,8 @@ const ITEM_SELECTORS = [
 // Icon fonts render a word as a glyph, so their text is not a name.
 const ICON_CLASS_RE = /\b(google-symbols|google-material-icons|material-icons)\b/;
 const SCAN_DELAY_MS = 100;
+// The real row nests its name nine levels deep, so leave room.
+const MAX_DEPTH = 14;
 
 /** True for icon glyphs, decorative nodes and our own injected elements. */
 function isNonContent(el: HTMLElement): boolean {
@@ -27,13 +29,15 @@ function isNonContent(el: HTMLElement): boolean {
 }
 
 function textLeaves(el: HTMLElement, depth = 0, out: HTMLElement[] = []): HTMLElement[] {
-  if (depth > 7) return out;
+  if (depth > MAX_DEPTH) return out;
   for (const child of Array.from(el.children) as HTMLElement[]) {
     if (child.tagName === 'IMG' || isNonContent(child)) continue;
     if (child.children.length > 0) textLeaves(child, depth + 1, out);
     else {
       const text = child.textContent?.trim() || '';
-      if (text.length > 2 && !/^\d+$/.test(text)) out.push(child);
+      // A short name such as An or Vy is still a name when Google wraps it in bdi.
+      const isName = text.length > 2 || (child.tagName === 'BDI' && text.length > 0);
+      if (isName && !/^\d+$/.test(text)) out.push(child);
     }
   }
   return out;
