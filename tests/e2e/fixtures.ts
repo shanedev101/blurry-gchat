@@ -41,7 +41,9 @@ export const test = base.extend<{
     const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
     await use(new URL(worker.url()).host);
   },
-  openChat: async ({ context }, use) => {
+  // Waiting for the extension id means the extension is loaded before any page opens.
+  openChat: async ({ context, extensionId }, use) => {
+    void extensionId;
     await use(async (messageClass = 'DTp27d') => {
       await context.route('https://chat.google.com/**', (route) =>
         route.fulfill({ contentType: 'text/html', body: chatPage(messageClass) })
