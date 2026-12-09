@@ -245,6 +245,10 @@ body.gcp-panic #gcp-indicator {
   opacity: 1;
   pointer-events: auto;
 }
+/* Icon-only rail rows show no name, so there is no room or reason for a toolbar. */
+.gcp-item:not(:has([data-gcp-el='name'])) > .gcp-tb {
+  display: none;
+}
 .gcp-tb-btn {
   font-family: system-ui, sans-serif;
   font-size: 9px;
