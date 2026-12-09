@@ -130,7 +130,7 @@ export function getThreadId(item: HTMLElement): string | null {
       // Diagnostic only (this is an expected fallback for items Google renders
       // without a stable id/href). Kept at debug level to avoid console noise.
       console.debug(
-        `[Shroudly] Thread id derived from name hash for "${title}"; duplicate names may collide.`
+        `[Hushpane] Thread id derived from name hash for "${title}"; duplicate names may collide.`
       );
     }
     return `name#${hashString(title)}`;

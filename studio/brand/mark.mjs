@@ -1,5 +1,5 @@
 /**
- * Shroudly mark v2.0: a chat bubble whose lower part is covered by a veil.
+ * Hushpane mark v2.0: a chat bubble whose lower part is covered by a veil.
  * In: nothing. Out: SVG strings for the container mark and the one colour symbol.
  * Geometry is on a 256 grid; the small cut has a wider gap and a thicker line for 16 px.
  */

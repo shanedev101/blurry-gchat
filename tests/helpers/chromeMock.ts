@@ -1,5 +1,5 @@
 /**
- * In-memory fake of the subset of the `chrome` extension API used by Shroudly.
+ * In-memory fake of the subset of the `chrome` extension API used by Hushpane.
  * It models `chrome.storage.local` (get/set/remove/clear) and
  * `chrome.storage.onChanged` with realistic behavior: writes diff against the
  * previous value and fire `onChanged` listeners with `{ oldValue, newValue }`

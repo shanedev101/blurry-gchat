@@ -154,3 +154,13 @@ to preserve continuity with the current "Blurr-" identity while dropping the
 - [Branding Guidelines — Chrome for Developers](https://developer.chrome.com/docs/webstore/branding)
 - [Impersonation & Intellectual Property — Chrome Web Store Program Policies](https://developer.chrome.com/docs/webstore/program-policies/impersonation-and-intellectual-property)
 - [Changing the name of an extension (chromium-extensions group)](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/wEjjL9LeeAo)
+
+---
+
+## 7. Name check, 2026-12-09
+
+A web search for the name Shroudly found another software product with the same name: Shroudly by Codeshare Technology Ltd, an open source anti-censorship app (Windows, macOS, Linux, Android, iPhone, iPad), on Google Play as Shroudly: Unblock Sites and Apps, with a GitHub project under the same name (github.com/umutxyp/Shroudly, MIT licence). It is a different function (it opens blocked sites), but it is software under the identical name, in app stores, with a privacy flavoured pitch, so users and a store reviewer can confuse the two.
+
+No trademark record for Shroudly itself turned up in that search, but a web search is not a trademark search. The USPTO database and the EUIPO and WIPO databases still have to be checked by the owner, and Vietnam's IP Viet Nam search for a local filing.
+
+Decision needed from the owner before 2.0.0 is submitted: keep the name and accept the overlap, or take another name from section 4 (Veilo and Obscura were the first picks) and rebuild the kit, which only needs the word changed in `studio/brand/wordmark.mjs` and the strings in the manifest, locales and store text.

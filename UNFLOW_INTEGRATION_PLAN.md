@@ -1,8 +1,8 @@
-# Plan: Tích hợp "Unflow" + Side Panel Sections (collapsible / drag-drop / persisted) vào Shroudly
+# Plan: Tích hợp "Unflow" + Side Panel Sections (collapsible / drag-drop / persisted) vào Hushpane
 
 ## Context
 
-**Shroudly** (repo folder `blurry-gchat`) hiện là một Chrome MV3 extension **privacy shield** cho Google Chat:
+**Hushpane** (repo folder `blurry-gchat`) hiện là một Chrome MV3 extension **privacy shield** cho Google Chat:
 
 - Render như **side panel** (`manifest.json` → `side_panel.default_path: popup.html`), luôn hiển thị cạnh Google Chat.
 - Side panel ([popup.html](popup.html)) gồm 5 section tĩnh: `// sidebar list`, `// chat content`, `// intensity`, `// danger`, `// hotkeys`. Style terminal/mono, nền đen `#0a0a0a`, accent neon green `#00ff88`.
@@ -175,8 +175,8 @@ Mục tiêu: mang toàn bộ cấu hình + dữ liệu sang máy/browser khác.
 
 **src/features/backup.ts** — logic thuần, tách khỏi UI:
 
-- `exportAll()`: đọc cả 3 key (`gcp-settings`, `gcp-panel-layout`, `gcp-threads`) qua `src/core/storage.ts`, gói thành object có version (shape `BackupFile`): `{ app:'shroudly', version:1, exportedAt, data:{ settings?, layout?, threads? } }`. → `JSON.stringify` → tải file qua `Blob` + `URL.createObjectURL` + thẻ `<a download>`, tên `shroudly-backup-YYYYMMDD.json`.
-- `importAll(json)`: dùng `<input type="file" accept="application/json">` → đọc text → `JSON.parse` → **validate** (`app === 'shroudly'`, `version` hỗ trợ, từng phần đúng shape) → merge-with-default rồi `set` lại 3 key. Phần thiếu thì bỏ qua, không ghi đè bằng rỗng.
+- `exportAll()`: đọc cả 3 key (`gcp-settings`, `gcp-panel-layout`, `gcp-threads`) qua `src/core/storage.ts`, gói thành object có version (shape `BackupFile`): `{ app:'hushpane', version:1, exportedAt, data:{ settings?, layout?, threads? } }`. → `JSON.stringify` → tải file qua `Blob` + `URL.createObjectURL` + thẻ `<a download>`, tên `hushpane-backup-YYYYMMDD.json`.
+- `importAll(json)`: dùng `<input type="file" accept="application/json">` → đọc text → `JSON.parse` → **validate** (`app === 'hushpane'`, `version` hỗ trợ, từng phần đúng shape) → merge-with-default rồi `set` lại 3 key. Phần thiếu thì bỏ qua, không ghi đè bằng rỗng.
 - Import xong: ghi storage → `onChanged` tự lan ra → privacy/layout/unflow re-render, content script áp lại (không cần reload thủ công).
 
 **Lưu ý:**

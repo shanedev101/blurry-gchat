@@ -73,7 +73,7 @@ describe('initBackup import', () => {
     buildMarkup();
     initBackup(document);
     const bundle = JSON.stringify({
-      app: 'shroudly',
+      app: 'hushpane',
       version: 1,
       exportedAt: 0,
       data: { settings: { ...DEFAULT_SETTINGS, opacity: 80 } },

@@ -1,5 +1,5 @@
 /**
- * Builds the Shroudly kit: SVGs in kit-v2.0/svg and PNG icons in ../../icons.
+ * Builds the Hushpane kit: SVGs in kit-v2.0/svg and PNG icons in ../../icons.
  * Run from the repository root: node studio/brand/kit.mjs
  */
 import { chromium } from '@playwright/test';

@@ -17,7 +17,7 @@ export function initMeeting(root: ParentNode = document): void {
   button.addEventListener('click', async () => {
     const settings = await getSettings();
     const on = !(settings.meeting && settings.enabled);
-    // Starting a meeting also turns Shroudly on, so the button never does nothing.
+    // Starting a meeting also turns Hushpane on, so the button never does nothing.
     await setSettings({ ...settings, meeting: on, enabled: settings.enabled || on });
     reflect(on);
   });

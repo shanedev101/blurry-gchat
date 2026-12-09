@@ -1,4 +1,4 @@
-# 🤝 Contributing to Shroudly
+# 🤝 Contributing to Hushpane
 
 We'd love for you to contribute to this extension and make it even better for the community! Here is a guide on how you can get started.
 

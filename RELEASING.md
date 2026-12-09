@@ -1,6 +1,6 @@
 # Releasing
 
-This is the maintainer process for cutting a new version of Shroudly. It
+This is the maintainer process for cutting a new version of Hushpane. It
 exists so every release goes through a reviewable branch + PR instead of
 landing straight on `main`, and so the CI-built zip can be verified against
 what's on `main` at any time.
@@ -62,7 +62,7 @@ the zip attached.
 
 ```bash
 git checkout main && git pull origin main
-git tag -a vX.Y.Z -m "Shroudly vX.Y.Z - <one-line summary>"
+git tag -a vX.Y.Z -m "Hushpane vX.Y.Z - <one-line summary>"
 git push origin vX.Y.Z
 ```
 

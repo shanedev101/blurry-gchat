@@ -30,7 +30,9 @@ const COPY = {
     caps: [
       'Che tên, tin nhắn và ảnh trong danh sách và cuộc trò chuyện',
       'Một nút che hết trước khi chia sẻ màn hình',
-      'Đặt tên riêng, ghim, gắn thẻ, đánh dấu đã xử lý và nhắc việc',
+      'Đặt tên riêng cho cuộc trò chuyện, cả trên tiêu đề và tab',
+      'Dọn nhiều cuộc trò chuyện cùng lúc, có hoàn tác',
+      'Lọc theo thẻ, ghim, nhắc việc và đã xử lý',
     ],
     people: [
       ['Nhóm thiết kế', 'Bản nháp đã sẵn sàng'],
@@ -53,7 +55,9 @@ const COPY = {
     caps: [
       'Cover names, messages and photos in the list and the open chat',
       'One button covers everything before you share your screen',
-      'Give names, pin, tag, mark handled and set reminders',
+      'Give a conversation your own name, in the title and the tab',
+      'Clear many conversations at once, with Undo',
+      'Filter by tag, pin, reminder and handled',
     ],
     people: [
       ['Design team', 'The draft is ready'],
@@ -74,33 +78,48 @@ const COPY = {
 
 const HUES = ['#4d6781', '#76918f', '#8a7a9e', '#9a7f6a', '#5f8a74', '#7a869a', '#6d7f8f', '#8f7f7f'];
 
-function chatPage(c) {
-  const row = (i, [name, text]) =>
-    `<span role="listitem" data-group-id="space/${'abcdefgh'[i]}" data-display-timestamp="1000"
-       style="display:flex;align-items:center;gap:10px;position:relative;height:48px;width:260px;padding:0 12px;box-sizing:border-box">
-       <span class="d8C7wd" style="width:32px;height:32px;border-radius:50%;background:${HUES[i]};color:#fff;display:grid;place-items:center;font-size:13px;flex:none">${name[0]}</span>
-       <div style="min-width:0"><div class="Vb5pDe" style="font-weight:600;font-size:14px">${name}</div>
-       <div class="rHUJK" style="font-size:12px;color:#4d6781">${text}</div></div></span>`;
+const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+
+/** A sidebar row with the structure of the real page (names in bdi, nine levels deep). */
+function row(i, [name, text]) {
+  return `<span role="listitem" class="IL9EXe PL5Wwe dHI9xe" data-starred="false" data-group-id="space/${'abcdefgh'[i]}" data-display-timestamp="1000"
+    style="display:block;position:relative;height:48px;width:260px;box-sizing:border-box">
+    <div class="fh7VDd"><div class="LoYJxb" role="link"><div class="Eb3cg"><div class="ajDw2c" style="display:flex;align-items:center;gap:10px;padding:8px 12px">
+    <div class="E2XEef"><div class="SwwApf qkl0pe" style="width:32px;height:32px;border-radius:50%;background:${HUES[i]};color:#fff;display:grid;place-items:center;font-size:13px;overflow:hidden">${name[0]}<img class="iiJ4W" src="${PIXEL}" style="display:none"></div></div>
+    <div class="JwR1Pc" style="min-width:0"><div class="wzx93"><span class="t5F5nf NXfF8b ojqkvd" role="presentation" style="display:block">
+    <span class="yue6if jy2fzc" role="presentation" style="display:block;font-weight:600;font-size:14px"><bdi>${name}</bdi></span>
+    <span class="cPjwNc" role="presentation" style="display:block;font-size:12px;color:#4d6781">${text}</span></span></div></div>
+    </div></div></div></div></span>`;
+}
+
+/** The chat page. `current` is the open conversation, whose name is the title and the tab. */
+function chatPage(c, current = 0) {
+  const name = c.people[current][0];
   const msg = (i, who, text) =>
     `<div data-is-message="true" style="display:flex;gap:12px;margin:0 0 20px">
        <span class="d8C7wd" style="width:36px;height:36px;border-radius:50%;background:${HUES[i]};flex:none"></span>
        <div><span class="njhDLd" style="font-weight:600;font-size:14px">${who}</span>
        <div class="DTp27d" style="font-size:14px;margin-top:2px">${text}</div></div></div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;font-family:BVP,Arial,sans-serif;background:#fff;color:#131b23;display:flex;height:100vh">
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${name} - Chat</title></head>
+  <body style="margin:0;font-family:BVP,Arial,sans-serif;background:#fff;color:#131b23;display:flex;height:100vh">
   <style>${FONT_CSS}</style>
-  <nav style="width:260px;background:#f1f3f5;border-right:1px solid #d3dae1;padding-top:12px">${c.people.map((p, i) => row(i, p)).join('')}</nav>
+  <div class="Y2L8Ee" style="width:260px;background:#f1f3f5;border-right:1px solid #d3dae1;padding-top:12px">${c.people.map((p, i) => row(i, p)).join('')}</div>
   <main style="flex:1;padding:28px 36px">
-    <div style="font-weight:600;font-size:18px;margin-bottom:24px;border-bottom:1px solid #d3dae1;padding-bottom:16px">
-      <span class="njhDLd">${c.people[0][0]}</span></div>
+    <div class="FKiqKb" style="margin-bottom:24px;border-bottom:1px solid #d3dae1;padding-bottom:16px"><div class="EK9Mqd"><span class="YtEe7c GVSFtd"><span class="nk7hB Pa7Iqd NXfF8b" role="presentation">
+      <span class="wWf0Bc ojqkvd" style="font-size:22px"><bdi>${name}</bdi></span></span></span></div></div>
     ${msg(1, c.people[1][0], c.msgs[0])}${msg(3, c.people[3][0], c.msgs[1])}${msg(5, c.people[5][0], c.msgs[2])}
   </main></body></html>`;
 }
 
 const dataUri = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
-const compose = (cap, chat, panel) => `<!doctype html><html><body style="margin:0;width:1280px;height:800px;background:#f1f3f5;font-family:BVP,Arial,sans-serif;color:#2e4256;position:relative">
+const markUri = `data:image/svg+xml;utf8,${encodeURIComponent(mark({ small: true }))}`;
+const compose = (cap, tab, chat, panel) => `<!doctype html><html><body style="margin:0;width:1280px;height:800px;background:#f1f3f5;font-family:BVP,Arial,sans-serif;color:#2e4256;position:relative">
   <style>${FONT_CSS}</style>
   <div style="height:80px;display:flex;align-items:center;padding:0 24px;font-size:26px;font-weight:600">${cap}</div>
-  <img src="${dataUri(chat)}" style="position:absolute;left:24px;top:80px;width:820px;height:696px;border:1px solid #d3dae1;border-radius:8px;box-sizing:border-box">
+  <div style="position:absolute;left:24px;top:80px;width:820px;height:696px;border:1px solid #d3dae1;border-radius:8px;overflow:hidden;box-sizing:border-box;background:#fff">
+    <div style="height:36px;background:#dde3e8;display:flex;align-items:flex-end;padding-left:8px"><div style="background:#fff;border-radius:8px 8px 0 0;height:28px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:#131b23;max-width:240px"><img src="${markUri}" width="14" height="14"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${tab}</span></div></div>
+    <img src="${dataUri(chat)}" style="display:block;width:818px;height:658px">
+  </div>
   <img src="${dataUri(panel)}" style="position:absolute;left:860px;top:80px;width:400px;height:696px;border:1px solid #d3dae1;border-radius:8px;box-sizing:border-box">
 </body></html>`;
 
@@ -129,38 +148,42 @@ for (const lang of ['vi', 'en']) {
   const dir = `${out}/${lang}`;
   mkdirSync(dir, { recursive: true });
   const cover = { namesMode: 'blur', previewMode: 'blur', avatarsMode: 'blur', chatNamesMode: 'blur', chatMode: 'blur', chatAvatarsMode: 'blur' };
+  const none = { namesMode: 'off', previewMode: 'off', avatarsMode: 'off', chatNamesMode: 'off', chatMode: 'off', chatAvatarsMode: 'off' };
+  const meta = (extra) => ({ pinned: false, following: false, tags: [], updatedAt: 1, ...extra });
   const threads = {
-    'space/b': { threadId: 'space/b', alias: c.alias[0], pinned: true, following: false, tags: [c.tags[0]], updatedAt: 3 },
-    'space/c': { threadId: 'space/c', pinned: false, following: false, tags: [c.tags[1]], updatedAt: 2 },
-    'space/d': { threadId: 'space/d', pinned: false, following: false, tags: [], doneAt: 1, doneSeen: 1000, updatedAt: 1 },
-    'space/e': { threadId: 'space/e', alias: c.alias[1], pinned: false, following: false, tags: [], remindAt: Date.now() + 7200_000, updatedAt: 4 },
+    'space/b': meta({ threadId: 'space/b', alias: c.alias[0], pinned: true, tags: [c.tags[0]] }),
+    'space/c': meta({ threadId: 'space/c', tags: [c.tags[1]] }),
+    'space/d': meta({ threadId: 'space/d', doneAt: 1, doneSeen: 1000 }),
+    'space/e': meta({ threadId: 'space/e', alias: c.alias[1], remindAt: Date.now() + 7200_000 }),
   };
 
   const shots = [
-    { settings: { ...cover }, threads: {}, act: async () => {} },
-    { settings: { ...cover, meeting: true }, threads: {}, act: async () => {} },
+    { settings: cover, threads: {}, current: 0, act: async () => {} },
+    { settings: { ...cover, meeting: true }, threads: {}, current: 0, act: async () => {} },
+    { settings: cover, threads, current: 1, act: async () => {} },
     {
-      settings: { ...cover, namesMode: 'off', previewMode: 'off', avatarsMode: 'off', chatNamesMode: 'off', chatMode: 'off', chatAvatarsMode: 'off' },
+      settings: none,
       threads,
+      current: 0,
       act: async (page) => {
-        await page.locator('[data-group-id="space/c"]').hover();
         await page.keyboard.press('Control+Shift+K');
-        await page.keyboard.type(c.ask);
         await page.waitForTimeout(300);
       },
     },
+    { settings: { ...none, focus: 'open' }, threads, current: 0, act: async () => {} },
   ];
 
   for (const [i, shot] of shots.entries()) {
     await seed({ 'gcp-lang': lang, 'gcp-settings': shot.settings, 'gcp-threads': shot.threads });
-    await context.route('https://chat.google.com/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: chatPage(c) }));
+    await context.route('https://chat.google.com/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: chatPage(c, shot.current) }));
     const page = await context.newPage();
-    await page.setViewportSize({ width: 820, height: 696 });
-    await page.goto('https://chat.google.com/');
+    await page.setViewportSize({ width: 818, height: 658 });
+    await page.goto(`https://chat.google.com/app/chat/${'abcdefgh'[shot.current]}`);
     await page.waitForSelector('html[data-gcp-ready]');
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(500);
     await shot.act(page);
     const chat = await page.screenshot();
+    const tabTitle = await page.title();
     await page.close();
     await context.unroute('https://chat.google.com/**');
 
@@ -173,7 +196,7 @@ for (const lang of ['vi', 'en']) {
 
     const sheet = await context.newPage();
     await sheet.setViewportSize({ width: 1280, height: 800 });
-    await sheet.setContent(compose(c.caps[i], chat, panelShot));
+    await sheet.setContent(compose(c.caps[i], tabTitle, chat, panelShot));
     await sheet.waitForTimeout(300);
     await sheet.screenshot({ path: `${dir}/screenshot-${i + 1}.png` });
     await sheet.close();

@@ -45,7 +45,7 @@ describe('meeting mode and leaving the window', () => {
     expect(effectiveSettings(chosen, { away: true }).chatMode).toBe('blur');
   });
 
-  it('the button turns Shroudly on when it was off', async () => {
+  it('the button turns Hushpane on when it was off', async () => {
     await setSettings({ ...DEFAULT_SETTINGS, enabled: false });
     document.body.innerHTML = '<button id="meeting-toggle"></button><p id="meeting-note"></p>';
     initMeeting();

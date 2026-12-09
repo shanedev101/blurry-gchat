@@ -31,7 +31,7 @@ describe('exportAll', () => {
     const bundle = await exportAll();
 
     // Assert
-    expect(bundle.app).toBe('shroudly');
+    expect(bundle.app).toBe('hushpane');
     expect(bundle.version).toBe(1);
     expect(bundle.data.settings?.panic).toBe(true);
     expect(bundle.data).toHaveProperty('layout');
@@ -40,8 +40,8 @@ describe('exportAll', () => {
 });
 
 describe('backupFilename', () => {
-  it('formats the date as shroudly-backup-YYYYMMDD.json', () => {
-    expect(backupFilename(new Date('2026-06-28T12:00:00Z'))).toBe('shroudly-backup-20260628.json');
+  it('formats the date as hushpane-backup-YYYYMMDD.json', () => {
+    expect(backupFilename(new Date('2026-06-28T12:00:00Z'))).toBe('hushpane-backup-20260628.json');
   });
 });
 
@@ -52,7 +52,7 @@ describe('parseBackup', () => {
 
   it('rejects a bundle from another app', () => {
     expect(() => parseBackup(JSON.stringify({ app: 'other', version: 1, data: {} }))).toThrow(
-      'Not a Shroudly backup'
+      'Not a Hushpane backup'
     );
   });
 
@@ -63,6 +63,11 @@ describe('parseBackup', () => {
   });
 
   it('accepts a valid bundle', () => {
+    const file = parseBackup(JSON.stringify({ app: 'hushpane', version: 1, data: {} }));
+    expect(file.app).toBe('hushpane');
+  });
+
+  it('still accepts a backup made under the old name', () => {
     const file = parseBackup(JSON.stringify({ app: 'shroudly', version: 1, data: {} }));
     expect(file.app).toBe('shroudly');
   });
@@ -77,7 +82,7 @@ describe('importAll', () => {
 
     // Act
     await importAll({
-      app: 'shroudly',
+      app: 'hushpane',
       version: 1,
       exportedAt: 0,
       data: { settings: { ...DEFAULT_SETTINGS, opacity: 80 } },

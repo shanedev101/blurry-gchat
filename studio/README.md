@@ -1,6 +1,6 @@
 # Studio — Engineering Documentation
 
-This folder is the maintainer's handbook for the extension (**Shroudly**, renamed
+This folder is the maintainer's handbook for the extension (**Hushpane**, renamed
 from the original "Blurry GChat"). It explains how the extension is built and why,
 so future changes can be made safely without re-reverse-engineering the codebase.
 

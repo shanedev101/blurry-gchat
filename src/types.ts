@@ -1,5 +1,5 @@
 /**
- * Shared type definitions for Shroudly.
+ * Shared type definitions for Hushpane.
  *
  * These types are the single source of truth for every persisted shape. The
  * golden rule for backward compatibility: only ever ADD optional fields here -
@@ -86,11 +86,11 @@ export type ThreadStore = Record<string, ThreadMeta>;
  * independent of any individual storage key's shape. Each `data` slice is
  * optional so a partial bundle (e.g. settings only) imports cleanly.
  *
- * `app` is the format discriminator (`'shroudly'`); importers should reject any
+ * `app` is the format discriminator (`'hushpane'`, older files say `'shroudly'`); importers reject any
  * bundle whose `app` does not match.
  */
 export interface BackupFile {
-  app: 'shroudly';
+  app: 'hushpane' | 'shroudly';
   version: number;
   exportedAt: number;
   data: {

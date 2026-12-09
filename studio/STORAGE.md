@@ -54,7 +54,7 @@ type ThreadStore = Record<string, ThreadMeta>;
 
 interface BackupFile {
   // export/import bundle (Unflow phase 10)
-  app: 'shroudly';
+  app: 'hushpane';
   version: number;
   exportedAt: number;
   data: { settings?; layout?; threads? };
@@ -126,7 +126,7 @@ and subscription coverage.
 Implemented in [`features/backup.ts`](../src/features/backup.ts). `BackupFile` is
 the export bundle shape: `exportAll()` reads all three keys into a versioned
 object; `serializeBackup()` pretty-prints it for download. On import,
-`parseBackup()` validates `app === 'shroudly'` + a supported `version` + object
+`parseBackup()` validates `app === 'hushpane'` + a supported `version` + object
 shape (throwing a user-facing message on failure), then `importAll()` runs each
 present slice through its normalizer and writes it back — skipping absent slices
 so a partial bundle never overwrites data with empty. After the writes,

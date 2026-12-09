@@ -1,4 +1,4 @@
-# 🚀 Shroudly - Chrome Web Store Submission Kit
+# 🚀 Hushpane - Chrome Web Store Submission Kit
 
 This kit contains all the exact copy, descriptions, and permission justifications you need to copy-paste directly into the [Chrome Web Store Developer Console](https://chrome.google.com/webstore/devconsole).
 
@@ -8,22 +8,19 @@ This kit contains all the exact copy, descriptions, and permission justification
 
 | Field                 | Copy to Paste                                                                            |
 | :-------------------- | :--------------------------------------------------------------------------------------- |
-| **Product Name**      | `Shroudly`                                                                               |
+| **Product Name**      | `Hushpane - Blur & Organize Google Chat`                                                 |
 | **Short Description** | `Blur & hide for Google Chat - protect names, previews & avatars from shoulder-surfing.` |
 | **Category**          | `Productivity` (or `Developer Tools` / `Social & Communication`)                         |
 | **Official Homepage** | _(Your GitHub repository link)_                                                          |
 
-> **Trademark note:** In the public store listing, reference the product as
-> **"for Google Chat™"** (with the ™). "Shroudly" is your own brand; do not put
-> "Google", "GChat", or any Google mark inside the product name itself. See
-> [studio/RENAME_RESEARCH.md](studio/RENAME_RESEARCH.md).
+> **Trademark note:** The store title chosen on 2026-12-09 is `Hushpane - Blur & Organize Google Chat`, which names Google Chat inside the product name. Google's brand rules prefer **"for Google Chat™"** and no Google mark in the name itself, so this may be rejected or flagged. If it is, fall back to `Hushpane - Blur & Organize Chat` and keep "for Google Chat" in the description. The brand and toolbar name stay `Hushpane` (`short_name`). Check the name for trademarks and the domain before submitting. See [studio/RENAME_RESEARCH.md](studio/RENAME_RESEARCH.md).
 
 ---
 
 ## 📝 2. Detailed Store Description (English - Recommended for Global Reach)
 
 ```text
-Shroudly is an open-source privacy extension that blurs or hides names, messages and photos in Google Chat, so people next to you or on a shared screen cannot read them.
+Hushpane is an open-source privacy extension that blurs or hides names, messages and photos in Google Chat, so people next to you or on a shared screen cannot read them.
 
 In a coffee shop, on a call or while recording a demo, you choose what stays visible.
 
@@ -39,7 +36,7 @@ Independently manage privacy states across the Sidebar and Active Chat windows:
 Need a quick peak? Simply hover your mouse cursor over any blurred or hidden element to temporarily un-obfuscate it instantly.
 
 🎥 Meeting mode
-One button covers everything and turns hover reveal off. Press it before you share your screen in Meet, Zoom or Teams, and press it again when you are done. Chrome does not tell extensions when you share from a meeting app, so Shroudly does not guess: you decide when to cover.
+One button covers everything and turns hover reveal off. Press it before you share your screen in Meet, Zoom or Teams, and press it again when you are done. Chrome does not tell extensions when you share from a meeting app, so Hushpane does not guess: you decide when to cover.
 
 🚪 Cover when you leave
 Optionally cover everything while the Google Chat window is not focused.
@@ -53,7 +50,10 @@ Trigger a full-screen obfuscation instantly with a rapid hotkey combination: [Cm
 Mark a conversation Done and it fades out until Google shows new activity in it. Set a reminder and the number due shows on the toolbar icon. Show only pinned, due, not done or one tag.
 
 ⚡ Quick switcher
-Cmd/Ctrl + Shift + K jumps to any conversation by name, alias or #tag.
+Cmd/Ctrl + Shift + K jumps to any conversation by name, alias or #tag. Cmd/Ctrl + Shift + Enter marks every matching open conversation done at once, with an Undo.
+
+🪪 Alias in the open chat
+An alias replaces the real name above the messages and in the tab title. With names covered, the tab title shows only Chat.
 
 🧵 Thread Manager
 Pin, tag, and alias any conversation right from the sidebar. Find it again instantly with search across pins, tags, and aliases - and reorder or collapse the panel's sections to match your workflow.
@@ -96,7 +96,7 @@ When filling out the **Privacy Practices** tab in the console, copy and paste th
 All images are made from the code, so they can be rebuilt after a change: `npm run build`, then `node studio/brand/kit.mjs` (icons and SVG) and `node studio/brand/store.mjs` (store images). They live in `studio/brand/kit-v2.0/`.
 
 1. **Extension Icon**: `icons/icon128.png` (128x128). Smaller sizes `icon16.png`, `icon32.png` and `icon48.png` use a cut with a wider gap so the veil stays visible.
-2. **Screenshots** (1280x800, three per language): `studio/brand/kit-v2.0/store/<vi|en>/screenshot-1.png` to `screenshot-3.png`. They show the real panel next to a made-up chat page, so no real name or message appears.
+2. **Screenshots** (1280x800, five per language): `studio/brand/kit-v2.0/store/<vi|en>/screenshot-1.png` to `screenshot-5.png`: cover, meeting mode, alias in the title and tab, clearing many at once, and the filter. They show the real panel next to a made-up chat page that copies the real page structure, so no real name or message appears.
 3. **Small promo tile** (440x280): `store/<vi|en>/promo-tile.png`.
 4. **Marquee** (1400x560): `store/<vi|en>/marquee.png`.
 

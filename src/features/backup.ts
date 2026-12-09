@@ -43,7 +43,7 @@ function isObject(value: unknown): value is Record<string, unknown> {
 export async function exportAll(): Promise<BackupFile> {
   const [settings, layout, threads] = await Promise.all([getSettings(), getLayout(), getThreads()]);
   return {
-    app: 'shroudly',
+    app: 'hushpane',
     version: CURRENT_BACKUP_VERSION,
     exportedAt: Date.now(),
     data: { settings, layout, threads },
@@ -61,7 +61,7 @@ export function serializeBackup(file: BackupFile): string {
 }
 
 /**
- * Build a dated backup filename, e.g. `shroudly-backup-20260628.json`.
+ * Build a dated backup filename, e.g. `hushpane-backup-20260628.json`.
  *
  * @param date Date to stamp (defaults to now).
  * @returns The filename.
@@ -70,7 +70,7 @@ export function backupFilename(date: Date = new Date()): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
-  return `shroudly-backup-${y}${m}${d}.json`;
+  return `hushpane-backup-${y}${m}${d}.json`;
 }
 
 /**
@@ -79,7 +79,7 @@ export function backupFilename(date: Date = new Date()): string {
  * @param json Raw file contents.
  * @returns The validated {@link BackupFile}.
  * @throws Error with a user-facing message when the file is not a supported
- *   Shroudly backup.
+ *   Hushpane backup.
  */
 export function parseBackup(json: string): BackupFile {
   let raw: unknown;
@@ -90,7 +90,7 @@ export function parseBackup(json: string): BackupFile {
   }
 
   if (!isObject(raw)) throw new Error('Invalid backup file');
-  if (raw.app !== 'shroudly') throw new Error('Not a Shroudly backup');
+  if (raw.app !== 'hushpane' && raw.app !== 'shroudly') throw new Error('Not a Hushpane backup');
   if (typeof raw.version !== 'number' || !SUPPORTED_BACKUP_VERSIONS.includes(raw.version)) {
     throw new Error('Unsupported backup version');
   }
