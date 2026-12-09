@@ -19,7 +19,7 @@ The Extension operates **entirely locally** within your web browser sandbox.
 
 To function, the Extension requests the `storage` permission.
 
-- This is used solely to store your settings (blur level, switches, language), the names, pins and tags you give to conversations, and the layout of the panel, on your local device.
+- This is used solely to store your settings (blur level, switches, language), the names, pins, tags, handled marks and reminders you give to conversations, and the layout of the panel, on your local device.
 - This data never leaves your computer and is not uploaded to any remote servers.
 
 ---

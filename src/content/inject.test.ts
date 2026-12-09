@@ -39,7 +39,7 @@ describe('decorateItem', () => {
 
     // Assert
     expect(item.getAttribute('data-gcp-thread-id')).toBe('R1');
-    expect(item.querySelectorAll('.gcp-tb-btn')).toHaveLength(3); // PIN / TAG / ALIAS
+    expect(item.querySelectorAll('.gcp-tb-btn')).toHaveLength(5); // pin, done, remind, tag, name
   });
 
   it('does not inject a second toolbar on re-decoration', async () => {

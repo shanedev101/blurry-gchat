@@ -13,8 +13,10 @@ import {
 import { applySettings } from './content/apply';
 import { startCoverageWatch } from './content/coverage';
 import { effectiveSettings } from './content/effective';
-import { applyHotkey } from './content/hotkeys';
-import { initInject } from './content/inject';
+import { applyHotkey, isSwitcherKey } from './content/hotkeys';
+import { getThreadCache, initInject, onThreadsChange } from './content/inject';
+import { updateRows } from './content/rows';
+import { toggleSwitcher } from './content/switcher';
 import { LANG_KEY, loadLang } from './i18n';
 import { startTagger } from './content/tagger';
 import type { GCPSettings } from './types';
@@ -27,7 +29,9 @@ let started = false;
 const shown = (): GCPSettings => effectiveSettings(settings, { sharing, away });
 
 function refresh(): void {
-  if (started) applySettings(shown());
+  if (!started) return;
+  applySettings(shown());
+  updateRows(getThreadCache(), settings);
 }
 
 function whenBody(): Promise<void> {
@@ -47,7 +51,8 @@ async function start(): Promise<void> {
   settings = stored;
   started = true;
   refresh();
-  startTagger();
+  onThreadsChange(refresh);
+  startTagger(() => updateRows(getThreadCache(), settings));
   void initInject();
   startCoverageWatch(shown);
 }
@@ -81,6 +86,7 @@ document.addEventListener(
   'keydown',
   (event) => {
     if (!started) return;
+    if (isSwitcherKey(event)) return toggleSwitcher();
     const next = applyHotkey(event, settings);
     if (!next) return;
     settings = next;

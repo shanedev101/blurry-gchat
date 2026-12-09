@@ -1,26 +1,42 @@
-// background.ts - Service Worker
-// Opens the side panel when the extension icon is clicked.
-// Also detects when the Google Chat tab is being captured via Chrome's tabCapture API
-// and notifies the content script.
-//
-// NOTE: tabCapture only fires for capture initiated by Chrome Extension APIs.
-// It does NOT detect OS-level screen recording (OBS, macOS Screenshot) or
-// browser-level screen share started by the user in a meeting - that uses
-// navigator.mediaDevices.getDisplayMedia which is invisible to extensions.
+/**
+ * Service worker. Opens the side panel from the toolbar icon, shows how many
+ * reminders are due on that icon, and tells the page when Chrome reports that an
+ * extension is capturing the tab.
+ *
+ * tabCapture only fires for capture started through Chrome's extension API. It does
+ * not see Meet or Zoom sharing, which is why the panel has a meeting mode.
+ */
+
+import { dueCount } from './features/triage';
+import { migrateThreads, STORAGE_KEYS } from './core/storage';
 
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
 
 chrome.tabCapture.onStatusChanged.addListener((info) => {
-  const isCapturing = info.status === 'active';
-
-  if (info.tabId) {
-    chrome.tabs
-      .sendMessage(info.tabId, {
-        type: 'GCP_SCREEN_SHARE',
-        active: isCapturing,
-      })
-      .catch(() => {
-        // Tab may not have content script loaded yet - ignore
-      });
-  }
+  if (!info.tabId) return;
+  chrome.tabs
+    .sendMessage(info.tabId, { type: 'GCP_SCREEN_SHARE', active: info.status === 'active' })
+    .catch(() => {
+      // The tab may not have the content script yet.
+    });
 });
+
+// --- REMINDERS ---
+
+function refreshBadge(): void {
+  chrome.storage.local.get(STORAGE_KEYS.threads, (result) => {
+    const count = dueCount(migrateThreads(result[STORAGE_KEYS.threads]), Date.now());
+    chrome.action.setBadgeBackgroundColor({ color: '#2e4256' });
+    chrome.action.setBadgeTextColor?.({ color: '#f1f3f5' });
+    void chrome.action.setBadgeText({ text: count > 0 ? String(count) : '' });
+  });
+}
+
+chrome.alarms.create('gcp-reminders', { periodInMinutes: 1 });
+chrome.alarms.onAlarm.addListener(refreshBadge);
+chrome.runtime.onStartup.addListener(refreshBadge);
+chrome.runtime.onInstalled.addListener(refreshBadge);
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && STORAGE_KEYS.threads in changes) refreshBadge();
+});
+refreshBadge();

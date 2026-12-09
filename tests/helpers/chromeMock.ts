@@ -26,6 +26,7 @@ export interface ChromeMock {
     };
   };
   runtime: {
+    id: string | undefined;
     lastError: chrome.runtime.LastError | undefined;
     onMessage: {
       addListener: (listener: (...args: unknown[]) => void) => void;
@@ -115,6 +116,7 @@ export function createChromeMock(): ChromeMock {
       },
     },
     runtime: {
+      id: 'test-extension',
       lastError: undefined,
       onMessage: {
         addListener() {},

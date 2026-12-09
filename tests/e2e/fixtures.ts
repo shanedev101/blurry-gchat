@@ -7,13 +7,16 @@ import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../../dist', import.meta.url));
 
-const row = (name: string, text: string) =>
-  `<span role="listitem" style="display:block;padding:12px"><div>
+// Rows copy the structure seen on the real page: a group id, an activity time, 28px high.
+const row = (id: string, name: string, text: string, time = 1000) =>
+  `<span role="listitem" data-group-id="space/${id}" data-display-timestamp="${time}"
+     style="display:block;position:relative;height:28px;width:260px"
+     onclick="(window.clicked = window.clicked || []).push('${id}')"><div>
      <span class="Vb5pDe">${name}</span> <span class="rHUJK">${text}</span></div></span>`;
 
 // The inline script records what is on screen as soon as the page is parsed.
 const chatPage = (messageClass: string) => `<!doctype html><html><body>
-  <nav>${row('Lan Nguyen', 'see you soon')}${row('Design team', 'draft is ready')}</nav>
+  <nav>${row('a', 'Lan Nguyen', 'see you soon')}${row('b', 'Design team', 'draft is ready')}${row('c', 'Build crew', 'ship it')}</nav>
   <div data-is-message="true"><span class="njhDLd">Lan Nguyen</span>
     <div class="${messageClass}">made up message</div></div>
   <script>window.firstPaint = getComputedStyle(document.querySelector('.Vb5pDe')).filter;</script>

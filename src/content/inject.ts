@@ -17,7 +17,10 @@ import { t } from '../i18n';
 import { getThreadId } from '../core/chat';
 import { tagColor } from '../core/tagColor';
 import { getThreads, onKeyChanged, STORAGE_KEYS } from '../core/storage';
-import { addTag, removeTag, setAlias, togglePin } from '../features/threads';
+import { addTag, removeTag, setAlias, toggleDone, togglePin } from '../features/threads';
+import { isDone, isDue } from '../features/triage';
+import { closeRemindMenu, openRemindMenu } from './remindMenu';
+import { rowTime } from './rows';
 import type { ThreadMeta, ThreadStore } from '../types';
 
 const TOOLBAR_CLASS = 'gcp-tb';
@@ -28,6 +31,15 @@ const THREAD_ID_ATTR = 'data-gcp-thread-id';
 
 /** In-memory mirror of the persisted thread store. */
 let cache: ThreadStore = {};
+
+/** Called after the saved conversations change, so the page can refresh its row states. */
+let changeHook: (() => void) | null = null;
+export const onThreadsChange = (hook: () => void): void => {
+  changeHook = hook;
+};
+
+/** The saved conversations as last loaded. */
+export const getThreadCache = (): ThreadStore => cache;
 
 /** When false (master switch off) no decoration is added and existing decoration is removed. */
 let injectionEnabled = true;
@@ -42,6 +54,7 @@ export async function initInject(): Promise<void> {
     void getThreads().then((next) => {
       cache = next;
       redecorateAll();
+      changeHook?.();
     });
   });
 
@@ -90,6 +103,7 @@ export function setInjectionEnabled(enabled: boolean): void {
       .querySelectorAll<HTMLElement>(`[${THREAD_ID_ATTR}]`)
       .forEach((item) => decorateItem(item));
   } else {
+    closeRemindMenu();
     teardownAll();
   }
 }
@@ -100,6 +114,10 @@ function teardownAll(): void {
     .querySelectorAll(`.${TOOLBAR_CLASS}, .${BADGES_CLASS}, .${EDIT_CLASS}, .${ALIAS_CHIP_CLASS}`)
     .forEach((el) => el.remove());
   document.querySelectorAll('.gcp-aliased').forEach((el) => el.classList.remove('gcp-aliased'));
+  document
+    .querySelectorAll('.gcp-done, .gcp-due')
+    .forEach((el) => el.classList.remove('gcp-done', 'gcp-due'));
+  document.querySelectorAll('[data-gcp-hide]').forEach((el) => el.removeAttribute('data-gcp-hide'));
 }
 
 /**
@@ -135,6 +153,8 @@ function ensureToolbar(item: HTMLElement): void {
   const toolbar = document.createElement('div');
   toolbar.className = TOOLBAR_CLASS;
   toolbar.appendChild(makeButton('gcp-tb-pin', t('tool.pin')));
+  toolbar.appendChild(makeButton('gcp-tb-done', t('tool.done')));
+  toolbar.appendChild(makeButton('gcp-tb-remind', t('tool.remind')));
   toolbar.appendChild(makeButton('gcp-tb-tag', t('tool.tag')));
   toolbar.appendChild(makeButton('gcp-tb-alias', t('tool.alias')));
   toolbar.addEventListener('click', (event) => onToolbarClick(event, item));
@@ -167,6 +187,9 @@ function onToolbarClick(event: Event, item: HTMLElement): void {
   const title = currentOriginalTitle(item);
 
   if (target.classList.contains('gcp-tb-pin')) void togglePin(threadId, title);
+  else if (target.classList.contains('gcp-tb-done'))
+    void toggleDone(threadId, rowTime(item), title);
+  else if (target.classList.contains('gcp-tb-remind')) openRemindMenu(item, threadId, title);
   else if (target.classList.contains('gcp-tb-tag')) openEditor(item, 'tag', threadId);
   else if (target.classList.contains('gcp-tb-alias')) openEditor(item, 'alias', threadId);
 }
@@ -311,13 +334,17 @@ function applyBadges(item: HTMLElement, meta: ThreadMeta | undefined): void {
 
   const threadId = item.getAttribute(THREAD_ID_ATTR) ?? '';
 
-  if (meta.pinned) {
-    const pin = document.createElement('span');
-    pin.className = 'gcp-badge gcp-badge-pin';
-    pin.textContent = 'PIN';
-    pin.setAttribute('aria-label', 'Pinned');
-    badges.appendChild(pin);
-  }
+  const state = (cls: string, text: string): void => {
+    const badge = document.createElement('span');
+    badge.className = `gcp-badge ${cls}`;
+    badge.textContent = text;
+    badges.appendChild(badge);
+  };
+  if (meta.pinned) state('gcp-badge-pin', t('tool.pin'));
+  if (isDone(meta, rowTime(item))) state('gcp-badge-done', t('badge.done'));
+  if (isDue(meta, Date.now())) state('gcp-badge-due', t('badge.due'));
+  else if (meta.remindAt)
+    state('gcp-badge-pin', t('badge.remind', { time: formatTime(meta.remindAt) }));
   for (const tag of meta.tags) {
     const chip = document.createElement('span');
     chip.className = 'gcp-badge gcp-badge-tag';
@@ -337,9 +364,20 @@ function applyBadges(item: HTMLElement, meta: ThreadMeta | undefined): void {
   }
 }
 
+/** In: a time today. Out: '09:00'. Any other day: '09:00 12/12'. */
+function formatTime(at: number): string {
+  const d = new Date(at);
+  const hm = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  return d.toDateString() === new Date().toDateString()
+    ? hm
+    : `${hm} ${d.getDate()}/${d.getMonth() + 1}`;
+}
+
 /** Reflect pinned/tagged on the toolbar buttons for visual feedback. */
 function applyToolbarState(item: HTMLElement, meta: ThreadMeta | undefined): void {
   item.querySelector('.gcp-tb-pin')?.classList.toggle('gcp-active', Boolean(meta?.pinned));
+  item.querySelector('.gcp-tb-done')?.classList.toggle('gcp-active', isDone(meta, rowTime(item)));
+  item.querySelector('.gcp-tb-remind')?.classList.toggle('gcp-active', Boolean(meta?.remindAt));
   // Tag's only other feedback (the badges row) can be clipped by Google's
   // fixed-height rows, so light up the tag button whenever tags exist.
   item

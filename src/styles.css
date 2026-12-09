@@ -406,3 +406,181 @@ html:not([data-gcp-ready])
     sans-serif;
   cursor: pointer;
 }
+
+/* ---
+   HANDLED, DUE AND FILTERED ROWS
+   --- */
+
+span[role='listitem'][data-gcp-hide] {
+  display: none !important;
+}
+
+.gcp-done .Vb5pDe,
+.gcp-done .rHUJK,
+.gcp-done [data-gcp-el='name'],
+.gcp-done [data-gcp-el='preview'] {
+  text-decoration: line-through;
+  text-decoration-color: #9fb3c4;
+}
+
+.gcp-done {
+  opacity: 0.55;
+}
+
+.gcp-due {
+  box-shadow: inset 3px 0 0 #9fb3c4;
+}
+
+.gcp-badge-done {
+  background: #1f6b45;
+  color: #f1f3f5;
+  border-color: #1f6b45;
+}
+
+.gcp-badge-due {
+  background: #a1262d;
+  color: #f1f3f5;
+  border-color: #a1262d;
+}
+
+.gcp-remind {
+  position: absolute;
+  top: 100%;
+  right: 6px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 4px;
+  background: #131b23;
+  border: 1px solid #4d6781;
+  border-radius: 8px;
+}
+
+.gcp-remind button {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #f1f3f5;
+  font:
+    12px/16px system-ui,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gcp-remind button:hover,
+.gcp-remind button:focus-visible {
+  background: #2e4256;
+}
+
+#gcp-focus {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 999998;
+  max-width: 340px;
+  padding: 8px 12px;
+  background: #131b23;
+  color: #f1f3f5;
+  border: 1px solid #9fb3c4;
+  border-radius: 8px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+#gcp-warning {
+  bottom: 64px;
+}
+
+/* ---
+   QUICK SWITCHER
+   --- */
+
+#gcp-switcher {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12vh;
+  background: rgba(19, 27, 35, 0.55);
+  font:
+    14px/20px system-ui,
+    sans-serif;
+}
+
+.gcp-sw-box {
+  width: min(480px, calc(100vw - 32px));
+  padding: 12px;
+  background: #131b23;
+  color: #f1f3f5;
+  border: 1px solid #4d6781;
+  border-radius: 12px;
+}
+
+.gcp-sw-box input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  background: #131b23;
+  color: #f1f3f5;
+  border: 1px solid #6f8aa3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.gcp-sw-list {
+  margin-top: 8px;
+}
+
+.gcp-sw-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gcp-sw-row[aria-selected='true'],
+.gcp-sw-row:hover {
+  background: #2e4256;
+}
+
+.gcp-sw-done .gcp-sw-name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.gcp-sw-flags,
+.gcp-sw-hint,
+.gcp-sw-empty {
+  color: #9fb3c4;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.gcp-sw-hint,
+.gcp-sw-empty {
+  margin: 8px 12px 0;
+}
+
+body.gcp-names-blur .gcp-sw-name:not(.gcp-sw-alias) {
+  filter: blur(var(--gcp-blur));
+}
+
+body.gcp-names-hide .gcp-sw-name:not(.gcp-sw-alias) {
+  visibility: hidden;
+}

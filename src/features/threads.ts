@@ -21,7 +21,14 @@ function emptyMeta(id: string): ThreadMeta {
 
 /** A record is "empty" (prunable) when it holds no user-meaningful data. */
 function isEmptyMeta(meta: ThreadMeta): boolean {
-  return !meta.alias && !meta.pinned && !meta.following && meta.tags.length === 0;
+  return (
+    !meta.alias &&
+    !meta.pinned &&
+    !meta.following &&
+    meta.tags.length === 0 &&
+    !meta.doneAt &&
+    !meta.remindAt
+  );
 }
 
 /**
@@ -157,6 +164,64 @@ export function removeTag(id: string, tag: string): Promise<ThreadMeta | null> {
     meta.tags = meta.tags.filter((t) => t !== tag);
     return meta;
   });
+}
+
+/**
+ * Mark a conversation handled, or take the mark off. Handling it also cancels a reminder.
+ *
+ * @param rowTime The row's activity time now; a different time later means new activity.
+ */
+export function toggleDone(
+  id: string,
+  rowTime?: number,
+  originalTitle?: string
+): Promise<ThreadMeta | null> {
+  return mutate(
+    id,
+    (meta) => {
+      const done = Boolean(meta.doneAt);
+      meta.doneAt = done ? undefined : Date.now();
+      meta.doneSeen = done ? undefined : rowTime;
+      if (!done) meta.remindAt = undefined;
+      return meta;
+    },
+    originalTitle
+  );
+}
+
+/** Set a reminder time, or clear it with null. A reminder brings a handled conversation back. */
+export function setRemind(
+  id: string,
+  at: number | null,
+  originalTitle?: string
+): Promise<ThreadMeta | null> {
+  return mutate(
+    id,
+    (meta) => {
+      meta.remindAt = at ?? undefined;
+      if (at !== null) {
+        meta.doneAt = undefined;
+        meta.doneSeen = undefined;
+      }
+      return meta;
+    },
+    originalTitle
+  );
+}
+
+/** Take the handled mark off every conversation. Returns how many changed. */
+export async function clearDone(): Promise<number> {
+  const store = await getThreads();
+  let changed = 0;
+  for (const meta of Object.values(store)) {
+    if (!meta.doneAt) continue;
+    changed++;
+    meta.doneAt = undefined;
+    meta.doneSeen = undefined;
+    if (isEmptyMeta(meta)) delete store[meta.threadId];
+  }
+  if (changed) await setThreads(store);
+  return changed;
 }
 
 /** Re-export for callers that need the store shape without reaching into storage. */

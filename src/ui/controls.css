@@ -343,3 +343,51 @@ kbd {
 .modal-text {
   margin: var(--space-075) 0 var(--space-200);
 }
+
+.focus-label {
+  margin-bottom: var(--space-050);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.focus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-050);
+  margin-bottom: var(--space-075);
+}
+
+.chip {
+  min-height: 32px;
+  padding: 0 var(--space-100);
+  border: 1px solid var(--input-border);
+  border-radius: 16px;
+  background: var(--input-bg);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+#clear-done {
+  width: 100%;
+  margin-bottom: var(--space-075);
+}
+
+#clear-done[hidden] {
+  display: none;
+}
+
+.unflow-done {
+  border-color: var(--input-border);
+  cursor: pointer;
+}
+
+.unflow-row-done .unflow-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}

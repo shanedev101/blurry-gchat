@@ -9,7 +9,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage", "tabCapture", "sidePanel"],
+  "permissions": ["storage", "tabCapture", "sidePanel", "alarms"],
   "host_permissions": ["https://chat.google.com/*"],
   "side_panel": {
     "default_path": "popup.html"

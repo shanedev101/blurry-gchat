@@ -11,6 +11,11 @@ The browser tests use a made-up page, so they cannot see when Google changes Cha
 7. Export a backup, clear all data, import the file. Settings and conversations return.
 8. Switch the panel to VI and EN. The text changes everywhere and nothing is cut off at the narrowest panel width.
 9. Upgrade test: install the 1.0.0 package, set non-default options, then load the new build over it. The options are kept.
-10. In Chrome's Network tab for the panel, there are no requests to other sites.
+10. Done: mark a conversation done from the row buttons. It fades. Have someone send a message in it (or send one from another account). Within a few seconds it returns to normal. If it does not, Google's row time (data-display-timestamp) does not change on new messages: change the rule in src/features/triage.ts.
+11. Reminder: set one for 1 hour, then in the Network-free way, edit remindAt in the panel storage to the past (chrome.storage.local) and see the number on the toolbar icon and the Come back group in the panel.
+12. Filter: choose Pinned in the panel. Other rows disappear, the rest close up with no gaps, and the pill bottom left shows how many are shown. Click the pill to restore.
+13. Quick switcher: Ctrl+Shift+K, type part of a name, press Enter. The conversation opens. Check it also works with the Chat search box focused.
+14. Leave Chat open, update the extension in chrome://extensions, then use the old tab: no errors flood the console.
+15. In Chrome's Network tab for the panel, there are no requests to other sites.
 
 If step 2 shows the warning, Google changed its page: update the selectors in `src/styles.css` and `src/content/coverage.ts` before releasing.

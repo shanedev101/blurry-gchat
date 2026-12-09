@@ -108,3 +108,17 @@ describe('coverage warning', () => {
     stop();
   });
 });
+
+describe('after the extension is updated', () => {
+  it('an orphaned page stops checking and shows no warning', () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = '<div data-is-message="true"><p>renamed</p></div>';
+    const stop = startCoverageWatch(() => on);
+    (chrome.runtime as { id: string | undefined }).id = undefined;
+
+    vi.advanceTimersByTime(9000);
+
+    expect(document.getElementById('gcp-warning')).toBeNull();
+    stop();
+  });
+});

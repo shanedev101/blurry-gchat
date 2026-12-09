@@ -11,7 +11,8 @@
  */
 
 import type { ThreadMeta } from '../types';
-import { listThreads, removeTag } from '../features/threads';
+import { listThreads, removeTag, toggleDone } from '../features/threads';
+import { isDue } from '../features/triage';
 import { onKeyChanged, STORAGE_KEYS } from '../core/storage';
 import { tagColor } from '../core/tagColor';
 import { t, type Key } from '../i18n';
@@ -21,6 +22,7 @@ const RECENT_LIMIT = 12;
 
 /** Grouped view of the threads shown in the panel. */
 export interface ThreadGroups {
+  due: ThreadMeta[];
   pinned: ThreadMeta[];
   tagged: ThreadMeta[];
   recent: ThreadMeta[];
@@ -47,10 +49,14 @@ export function groupThreads(threads: ThreadMeta[]): ThreadGroups {
   const byRecent = [...threads].sort((a, b) => b.updatedAt - a.updatedAt);
   // PIN means "priority": pinned threads float to the top of Recent (stable sort
   // keeps recency order within each pinned/unpinned bucket).
-  const byPriority = [...byRecent].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+  const byPriority = byRecent
+    .filter((t) => !isDue(t, Date.now()))
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned));
   return {
-    pinned: byRecent.filter((t) => t.pinned),
-    tagged: byRecent.filter((t) => t.tags.length > 0),
+    due: byRecent.filter((t) => isDue(t, Date.now())),
+    // A due conversation shows once, in the first group.
+    pinned: byRecent.filter((t) => t.pinned && !isDue(t, Date.now())),
+    tagged: byRecent.filter((t) => t.tags.length > 0 && !isDue(t, Date.now())),
     recent: byPriority.slice(0, RECENT_LIMIT),
   };
 }
@@ -125,6 +131,7 @@ export async function initUnflow(root: ParentNode = document): Promise<void> {
 // --- RENDERING ---
 
 const GROUP_LABELS: Array<{ key: keyof ThreadGroups; label: Key }> = [
+  { key: 'due', label: 'threads.due' },
   { key: 'pinned', label: 'threads.pinned' },
   { key: 'tagged', label: 'threads.tagged' },
   { key: 'recent', label: 'threads.recent' },
@@ -158,13 +165,26 @@ function renderGroup(label: string, items: ThreadMeta[]): HTMLElement {
 function renderRow(meta: ThreadMeta): HTMLElement {
   const row = document.createElement('button');
   row.type = 'button';
-  row.className = 'unflow-row';
+  row.className = meta.doneAt ? 'unflow-row unflow-row-done' : 'unflow-row';
   row.addEventListener('click', () => focusThreadInTab(meta.threadId));
 
   const name = document.createElement('span');
   name.className = 'unflow-name';
   name.textContent = displayName(meta);
   row.appendChild(name);
+
+  if (isDue(meta, Date.now())) {
+    const done = document.createElement('span');
+    done.className = 'unflow-chip unflow-done';
+    done.setAttribute('role', 'button');
+    done.textContent = t('threads.markDone');
+    // Handled from here, without also opening the conversation.
+    done.addEventListener('click', (event) => {
+      event.stopPropagation();
+      void toggleDone(meta.threadId);
+    });
+    row.appendChild(done);
+  }
 
   if (meta.tags.length > 0) {
     const chips = document.createElement('span');

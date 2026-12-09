@@ -22,6 +22,8 @@
 - **🌐 Vietnamese and English**: Follows your browser language, with a switch in the panel.
 - **😱 Panic Mode**: Instant overall full-window blur trigger with a rapid keyboard shortcut.
 - **🔌 Master Switch**: One toggle disables every privacy effect instantly (with a confirm step) without losing your saved configuration.
+- **✅ Done, remind and filter**: Mark a conversation Done and it fades out until Google shows new activity in it. Set a reminder (1 hour, 3 hours, tomorrow, next Monday) and the number due shows on the toolbar icon. Show only pinned, due, not done or one tag, so busy lists stop burying what matters.
+- **⚡ Quick switcher**: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> jumps to any conversation by name, alias or #tag. <kbd>Shift</kbd> + <kbd>Enter</kbd> marks it done so you can sweep a list from the keyboard.
 - **🧵 Thread Manager**: Pin, tag, and alias any conversation from the sidebar, then find it again with instant search across pins, tags, and aliases.
 - **💾 Backup & Restore**: Export your full configuration (privacy settings, panel layout, threads) to a JSON file and import it on another machine.
 - **🧩 Collapsible, Draggable Panel Sections**: Reorder and collapse the side panel sections to match your workflow; the layout persists across reloads.
@@ -34,6 +36,7 @@
 | :--------------------------------------------------- | :------------------------------------------------------- |
 | <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>L</kbd> | Cycle **Names** Privacy states (`OFF` ➔ `BLUR` ➔ `HIDE`) |
 | <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>P</kbd> | Toggle **Panic Mode** (Full-window blur)                 |
+| <kbd>⌘ Cmd</kbd> + <kbd>⇧ Shift</kbd> + <kbd>K</kbd> | Open the **quick switcher**                              |
 
 _Note: Use <kbd>Ctrl</kbd> instead of <kbd>⌘ Cmd</kbd> on Windows/Linux._
 

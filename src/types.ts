@@ -28,6 +28,8 @@ export interface GCPSettings {
   meeting: boolean;
   /** Cover everything while the Chat window is not focused. */
   coverOnLeave: boolean;
+  /** Conversation list filter: '' (all), 'pinned', 'due', 'open' or 'tag:<name>'. */
+  focus: string;
   panic: boolean;
   blurIntensity: number;
   opacity: number;
@@ -63,6 +65,12 @@ export interface ThreadMeta {
   following: boolean;
   tags: string[];
   updatedAt: number;
+  /** Marked as handled at this time. Cleared when the row shows new activity. */
+  doneAt?: number;
+  /** The row's activity time when it was marked handled. */
+  doneSeen?: number;
+  /** Come back to this conversation at this time. */
+  remindAt?: number;
 }
 
 /**

@@ -38,6 +38,7 @@ export const DEFAULT_SETTINGS: GCPSettings = {
   autoShareProtect: false,
   meeting: false,
   coverOnLeave: false,
+  focus: '',
   panic: false,
   blurIntensity: 3,
   opacity: 55,
@@ -167,6 +168,9 @@ export function migrateThreadMeta(id: string, raw: unknown): ThreadMeta | null {
     following: Boolean(raw.following),
     tags,
     updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : 0,
+    doneAt: typeof raw.doneAt === 'number' ? raw.doneAt : undefined,
+    doneSeen: typeof raw.doneSeen === 'number' ? raw.doneSeen : undefined,
+    remindAt: typeof raw.remindAt === 'number' ? raw.remindAt : undefined,
   };
 }
 

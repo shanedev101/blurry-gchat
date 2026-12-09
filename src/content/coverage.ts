@@ -26,7 +26,7 @@ const CHECKS: Check[] = [
   {
     label: 'what.list',
     mode: (s) => s.namesMode,
-    when: 'nav [role="listitem"], [role="navigation"] [role="listitem"]',
+    when: 'span[role="listitem"], nav [role="listitem"], [role="navigation"] [role="listitem"]',
     covers: '.Vb5pDe, [data-gcp-el="name"]',
   },
 ];
@@ -78,6 +78,8 @@ export function startCoverageWatch(current: () => GCPSettings): () => void {
   const dismissed = new Set<Key>();
 
   const timer = setInterval(() => {
+    // After an update the old script is orphaned: stop quietly until the page is reloaded.
+    if (!chrome.runtime?.id) return clearInterval(timer);
     const found = findUncovered(current());
     const confirmed = found.filter((label) => previous.includes(label) && !dismissed.has(label));
     previous = found;

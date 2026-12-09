@@ -2,6 +2,7 @@
 
 import { loadLang, modKey, saveLang, translateDom, type Lang } from './i18n';
 import { initBackup } from './panel/backup';
+import { initFocus } from './panel/focus';
 import { initHelp } from './panel/help';
 import { initLayout } from './panel/layout';
 import { initMeeting } from './panel/meeting';
@@ -31,6 +32,7 @@ async function start(): Promise<void> {
   void initLayout();
   initPrivacy();
   void initUnflow();
+  initFocus();
   initBackup();
   initHelp();
 }

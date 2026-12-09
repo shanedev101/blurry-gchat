@@ -58,15 +58,20 @@ export function tagAll(): void {
  * Tags now and after page changes. A scan is never pushed back by later changes,
  * so a page that keeps mutating is still covered.
  */
-export function startTagger(): MutationObserver {
+export function startTagger(afterScan: () => void = () => {}): MutationObserver {
   let pending = false;
-  tagAll();
+  const scan = (): void => {
+    tagAll();
+    afterScan();
+  };
+  scan();
   const observer = new MutationObserver(() => {
+    if (!chrome.runtime?.id) return observer.disconnect();
     if (pending) return;
     pending = true;
     setTimeout(() => {
       pending = false;
-      tagAll();
+      scan();
     }, SCAN_DELAY_MS);
   });
   observer.observe(document.body, { childList: true, subtree: true });

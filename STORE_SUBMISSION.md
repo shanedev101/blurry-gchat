@@ -52,6 +52,12 @@ Covers the page when Chrome reports that an extension is capturing the tab.
 😱 Panic Mode (Instant Blur)
 Trigger a full-screen obfuscation instantly with a rapid hotkey combination: [Cmd/Ctrl] + [Shift] + [P] when someone unexpectedly approaches your desk.
 
+✅ Done, remind and filter
+Mark a conversation Done and it fades out until Google shows new activity in it. Set a reminder and the number due shows on the toolbar icon. Show only pinned, due, not done or one tag.
+
+⚡ Quick switcher
+Cmd/Ctrl + Shift + K jumps to any conversation by name, alias or #tag.
+
 🧵 Thread Manager
 Pin, tag, and alias any conversation right from the sidebar. Find it again instantly with search across pins, tags, and aliases - and reorder or collapse the panel's sections to match your workflow.
 
@@ -78,13 +84,14 @@ One toggle instantly disables every privacy effect (confirmation required) witho
 
 When filling out the **Privacy Practices** tab in the console, copy and paste these exact explanations:
 
-| Field                                            | Copy to Paste                                                                                                                                              |
-| :----------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Single Purpose**                               | `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`                            |
-| **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                        |
-| **Permission: `tabCapture`**                     | `Required to detect when Chrome reports that this tab is being captured by an extension, and then cover the page. It does not record or read the capture.` |
-| **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                 |
-| **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`                |
+| Field                                            | Copy to Paste                                                                                                                                                            |
+| :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Single Purpose**                               | `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`                                          |
+| **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                                      |
+| **Permission: `tabCapture`**                     | `Required to detect when Chrome reports that this tab is being captured by an extension, and then cover the page. It does not record or read the capture.`               |
+| **Permission: `alarms`**                         | `Required to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct. It does not wake the browser for anything else.` |
+| **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                               |
+| **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`                              |
 
 ---
 
