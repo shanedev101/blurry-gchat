@@ -314,3 +314,75 @@ describe('a conversation listed twice', () => {
     expect(await getThread('space/a')).toBeNull();
   });
 });
+
+describe('clearing many at once', () => {
+  it('marks every matching open conversation with Ctrl+Shift+Enter, but not pinned ones', async () => {
+    await setThreads({
+      'space/c': meta({ threadId: 'space/c', pinned: true }),
+      'space/d': meta({ threadId: 'space/d', doneAt: 1, doneSeen: 100 }),
+    });
+    await initInject();
+    ['a', 'b', 'c', 'd'].forEach((id) => mountRow(id, `Team ${id}`, 100));
+
+    toggleSwitcher();
+    const input = document.querySelector('#gcp-switcher input') as HTMLInputElement;
+    input.value = 'team';
+    input.dispatchEvent(new Event('input'));
+    const button = document.querySelector('.gcp-sw-sweep') as HTMLElement;
+    expect(button.textContent).toBe('Mark 2 matching as done');
+
+    press({ key: 'Enter', ctrlKey: true, shiftKey: true }, input);
+
+    await vi.waitFor(async () => expect((await getThread('space/a'))?.doneAt).toBeDefined());
+    expect((await getThread('space/b'))?.doneAt).toBeDefined();
+    expect((await getThread('space/c'))?.doneAt).toBeUndefined();
+    expect(document.getElementById('gcp-switcher')).toBeNull();
+    expect(document.getElementById('gcp-toast')?.textContent).toContain('Marked 2 as done');
+  });
+
+  it('undoes the whole sweep from the message', async () => {
+    await initInject();
+    mountRow('a', 'Alpha', 100);
+    mountRow('b', 'Beta', 100);
+    toggleSwitcher();
+    (document.querySelector('.gcp-sw-sweep') as HTMLElement).click();
+    await vi.waitFor(async () => expect((await getThread('space/a'))?.doneAt).toBeDefined());
+
+    (document.querySelector('#gcp-toast button') as HTMLElement).click();
+
+    await vi.waitFor(async () => expect(await getThread('space/a')).toBeNull());
+    expect(await getThread('space/b')).toBeNull();
+    expect(document.getElementById('gcp-toast')).toBeNull();
+  });
+
+  it('hides the button when nothing can be marked', async () => {
+    await initInject();
+    toggleSwitcher();
+
+    expect((document.querySelector('.gcp-sw-sweep') as HTMLElement).hidden).toBe(true);
+  });
+
+  it('offers the same from the filter pill and marks only what the filter shows', async () => {
+    await setThreads({ 'space/a': meta({ threadId: 'space/a', tags: ['work'] }) });
+    await initInject();
+    mountRow('a', 'Alpha', 100);
+    mountRow('b', 'Beta', 100);
+
+    updateRows(getThreadCache(), { ...DEFAULT_SETTINGS, focus: 'tag:work' });
+    const button = document.getElementById('gcp-sweep') as HTMLElement;
+    expect(button.textContent).toBe('Mark these 1 as done');
+
+    button.click();
+    await vi.waitFor(async () => expect((await getThread('space/a'))?.doneAt).toBeDefined());
+    expect(await getThread('space/b')).toBeNull();
+  });
+
+  it('shows no sweep button without a filter', async () => {
+    await initInject();
+    mountRow('a', 'Alpha');
+
+    updateRows(getThreadCache(), DEFAULT_SETTINGS);
+
+    expect(document.getElementById('gcp-sweep')).toBeNull();
+  });
+});

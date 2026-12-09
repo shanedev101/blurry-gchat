@@ -189,6 +189,50 @@ export function toggleDone(
   );
 }
 
+/** One conversation to mark handled: its id, the row time now and its real name. */
+export interface DoneEntry {
+  id: string;
+  time?: number;
+  title?: string;
+}
+
+/**
+ * Mark many conversations handled in one write. Ones already handled are left alone.
+ * In: [{ id: 'a', time: 5 }, { id: 'b' }] with b already handled. Out: 1.
+ */
+export async function markDoneMany(entries: DoneEntry[]): Promise<number> {
+  const store = await getThreads();
+  let changed = 0;
+  for (const { id, time, title } of entries) {
+    const meta = store[id] ?? emptyMeta(id);
+    if (meta.doneAt) continue;
+    meta.doneAt = Date.now();
+    meta.doneSeen = time;
+    meta.remindAt = undefined;
+    meta.updatedAt = meta.doneAt;
+    if (title && !meta.originalTitle) meta.originalTitle = title;
+    store[id] = meta;
+    changed++;
+  }
+  if (changed) await setThreads(store);
+  return changed;
+}
+
+/** Take the handled mark off many conversations in one write. */
+export async function reopenMany(ids: string[]): Promise<void> {
+  const store = await getThreads();
+  let changed = false;
+  for (const id of ids) {
+    const meta = store[id];
+    if (!meta?.doneAt) continue;
+    meta.doneAt = undefined;
+    meta.doneSeen = undefined;
+    if (isEmptyMeta(meta)) delete store[id];
+    changed = true;
+  }
+  if (changed) await setThreads(store);
+}
+
 /** Take the handled mark off, only if it is on. Safe to call twice. */
 export async function reopen(id: string): Promise<ThreadMeta | null> {
   const current = (await getThreads())[id];

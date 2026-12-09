@@ -7,10 +7,16 @@ import { t } from '../i18n';
 import { isDone, isDue, matchesFocus } from '../features/triage';
 import { getSettings, setSettings } from '../core/storage';
 import { reopen } from '../features/threads';
+import { sweep, sweepable } from './sweep';
 import type { GCPSettings, ThreadStore } from '../types';
+import type { SweepItem } from './sweep';
 
 const ID_ATTR = 'data-gcp-thread-id';
 const PILL_ID = 'gcp-focus';
+const SWEEP_ID = 'gcp-sweep';
+
+/** What the sweep button marks; kept fresh on every update. */
+let readyToSweep: SweepItem[] = [];
 
 export const rowTime = (row: HTMLElement): number | undefined =>
   Number(row.getAttribute('data-display-timestamp')) || undefined;
@@ -54,6 +60,7 @@ export function updateRows(store: ThreadStore, settings: GCPSettings, now = Date
   const filtering = settings.enabled && settings.focus !== '';
   let shown = 0;
   let total = 0;
+  const kept = new Set<string>();
 
   const main = canonicalRows();
   const reopened = new Set<string>();
@@ -73,10 +80,40 @@ export function updateRows(store: ThreadStore, settings: GCPSettings, now = Date
     const keep = !filtering || matchesFocus(settings.focus, meta, time, now);
     row.toggleAttribute('data-gcp-hide', !keep);
     total++;
-    if (keep) shown++;
+    if (keep) {
+      shown++;
+      kept.add(id);
+    }
   });
 
   showPill(filtering ? settings.focus : '', shown, total);
+  showSweep(filtering ? [...kept].map((id) => itemOf(id, main, store)) : []);
+}
+
+function itemOf(id: string, main: Map<string, HTMLElement>, store: ThreadStore): SweepItem {
+  const row = main.get(id);
+  const name = row?.querySelector('[data-gcp-el="name"]')?.textContent?.trim() ?? '';
+  return { id, name, time: row ? rowTime(row) : undefined, meta: store[id] };
+}
+
+/** The button next to the pill that marks every shown, open conversation handled. */
+function showSweep(items: SweepItem[]): void {
+  const ready = sweepable(items);
+  let button = document.getElementById(SWEEP_ID) as HTMLButtonElement | null;
+  if (ready.length === 0) {
+    button?.remove();
+    return;
+  }
+  if (!button) {
+    button = document.createElement('button');
+    button.id = SWEEP_ID;
+    button.type = 'button';
+    document.body.appendChild(button);
+  }
+  readyToSweep = ready;
+  button.onclick = () => void sweep(readyToSweep);
+  const text = t('sweep.pill', { n: String(ready.length) });
+  if (button.textContent !== text) button.textContent = text;
 }
 
 function showPill(focus: string, shown: number, total: number): void {

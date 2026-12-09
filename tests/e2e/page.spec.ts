@@ -3,7 +3,8 @@ import { test, expect, filterOf } from './fixtures';
 test('the page is covered from the first paint', async ({ openChat }) => {
   const page = await openChat();
 
-  expect(await page.evaluate('window.firstPaint')).toBe('blur(8px)');
+  // Covered by the first-paint rule, or already by the saved setting if that loaded first.
+  expect(['blur(8px)', 'blur(3px)']).toContain(await page.evaluate('window.firstPaint'));
   await expect.poll(() => filterOf(page, '.Vb5pDe')).toBe('blur(3px)');
 });
 

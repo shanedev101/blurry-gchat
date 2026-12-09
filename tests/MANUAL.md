@@ -15,6 +15,8 @@ The browser tests use a made-up page, so they cannot see when Google changes Cha
 11. Reminder: set one for 1 hour, then in the Network-free way, edit remindAt in the panel storage to the past (chrome.storage.local) and see the number on the toolbar icon and the Come back group in the panel.
 12. Filter: choose Pinned in the panel. Other rows disappear, the rest close up with no gaps, and the pill bottom left shows how many are shown. Click the pill to restore.
 13. Quick switcher: Ctrl+Shift+K, type part of a name, press Enter. The conversation opens. Check it also works with the Chat search box focused.
+13b. Sweep: type part of a name in the switcher, press Ctrl+Shift+Enter. Every matching open conversation fades, pinned ones do not, and a message offers Undo that brings them all back. With a filter on, the button next to the pill does the same for what is shown.
+13c. Open a conversation with an alias: the title above the messages and the tab title show the alias. Remove the alias: the real name returns. With names blurred and no alias the tab shows only Chat. Check the tab title suffix in a Vietnamese Google account too (the code expects ' - Chat').
 14. Leave Chat open, update the extension in chrome://extensions, then use the old tab: no errors flood the console.
 15. In Chrome's Network tab for the panel, there are no requests to other sites.
 

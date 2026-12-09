@@ -8,11 +8,12 @@ import { isDone, isDue } from '../features/triage';
 import { t } from '../i18n';
 import type { ThreadMeta, ThreadStore } from '../types';
 import { focusThread, getThreadCache } from './inject';
+import { sweep, sweepable } from './sweep';
 import { canonicalRows, rowTime } from './rows';
 
 const ID = 'gcp-switcher';
 
-interface Entry {
+export interface Entry {
   id: string;
   name: string;
   meta?: ThreadMeta;
@@ -78,15 +79,19 @@ function openSwitcher(): void {
   const list = document.createElement('div');
   list.className = 'gcp-sw-list';
   list.setAttribute('role', 'listbox');
+  const sweepButton = document.createElement('button');
+  sweepButton.type = 'button';
+  sweepButton.className = 'gcp-sw-sweep';
   const hint = document.createElement('p');
   hint.className = 'gcp-sw-hint';
   hint.textContent = t('switch.hint');
-  box.append(input, list, hint);
+  box.append(input, list, sweepButton, hint);
   overlay.appendChild(box);
   document.body.appendChild(overlay);
 
   let active = 0;
   let shown: Entry[] = [];
+  let matching: Entry[] = [];
   // Done states chosen here and not saved yet, so quick key presses cannot undo each other.
   const pending = new Map<string, boolean>();
 
@@ -95,7 +100,11 @@ function openSwitcher(): void {
       ...entry,
       done: pending.get(entry.id) ?? isDone(entry.meta, entry.time),
     }));
-    shown = rank(entries, input.value).slice(0, 8);
+    const ranked = rank(entries, input.value);
+    shown = ranked.slice(0, 8);
+    matching = sweepable(ranked.filter((entry) => !entry.done));
+    sweepButton.hidden = matching.length === 0;
+    sweepButton.textContent = t('sweep.button', { n: String(matching.length) });
     active = Math.min(active, Math.max(shown.length - 1, 0));
     list.textContent = '';
     if (shown.length === 0) {
@@ -136,6 +145,13 @@ function openSwitcher(): void {
     return row;
   };
 
+  const sweepAll = (): void => {
+    const items = matching;
+    closeSwitcher();
+    void sweep(items);
+  };
+  sweepButton.addEventListener('click', sweepAll);
+
   const open = (entry: Entry): void => {
     closeSwitcher();
     focusThread(entry.id);
@@ -150,7 +166,11 @@ function openSwitcher(): void {
     if (event.key === 'Escape') closeSwitcher();
     else if (event.key === 'ArrowDown') active = Math.min(active + 1, shown.length - 1);
     else if (event.key === 'ArrowUp') active = Math.max(active - 1, 0);
-    else if (event.key === 'Enter' && shown[active]) {
+    else if (event.key === 'Enter' && event.ctrlKey && event.shiftKey) {
+      event.preventDefault();
+      if (matching.length) sweepAll();
+      return;
+    } else if (event.key === 'Enter' && shown[active]) {
       event.preventDefault();
       const entry = shown[active];
       if (!event.shiftKey) return open(entry);

@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { clearDone, getThread, reopen, setRemind, toggleDone, togglePin } from './threads';
+import {
+  clearDone,
+  getThread,
+  markDoneMany,
+  reopen,
+  reopenMany,
+  setRemind,
+  toggleDone,
+  togglePin,
+} from './threads';
 import { dueCount, isDone, isDue, matchesFocus, remindOptions, tagsInUse } from './triage';
 import { importFromText, serializeBackup, exportAll } from './backup';
 import type { ThreadMeta } from '../types';
@@ -156,5 +165,39 @@ describe('reopen', () => {
 
     expect((await getThread('r'))?.pinned).toBe(true);
     expect((await getThread('r'))?.doneAt).toBeUndefined();
+  });
+});
+
+describe('markDoneMany and reopenMany', () => {
+  it('marks many in one go and skips the ones already handled', async () => {
+    await toggleDone('x', 1);
+
+    const changed = await markDoneMany([
+      { id: 'x', time: 1 },
+      { id: 'y', time: 2, title: 'Why' },
+      { id: 'z' },
+    ]);
+
+    expect(changed).toBe(2);
+    expect((await getThread('y'))?.doneSeen).toBe(2);
+    expect((await getThread('y'))?.originalTitle).toBe('Why');
+  });
+
+  it('reopens many, keeps other data and removes the empty ones', async () => {
+    await togglePin('p');
+    await markDoneMany([
+      { id: 'p', time: 1 },
+      { id: 'q', time: 1 },
+    ]);
+
+    await reopenMany(['p', 'q', 'missing']);
+
+    expect((await getThread('p'))?.pinned).toBe(true);
+    expect((await getThread('p'))?.doneAt).toBeUndefined();
+    expect(await getThread('q')).toBeNull();
+  });
+
+  it('does nothing for an empty list', async () => {
+    expect(await markDoneMany([])).toBe(0);
   });
 });

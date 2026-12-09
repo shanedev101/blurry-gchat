@@ -13,9 +13,7 @@ const atLeastBlur = (mode: PrivacyMode): PrivacyMode => (mode === 'off' ? 'blur'
  * In: namesMode 'off', meeting true. Out: namesMode 'blur', hoverReveal false.
  */
 export function effectiveSettings(settings: GCPSettings, state: PageState = {}): GCPSettings {
-  const coverAll =
-    settings.meeting ||
-    (Boolean(state.away) && settings.coverOnLeave);
+  const coverAll = settings.meeting || (Boolean(state.away) && settings.coverOnLeave);
   if (!coverAll) return settings;
   return {
     ...settings,

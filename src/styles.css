@@ -72,7 +72,7 @@ body.gcp-chat-blur.gcp-hover-reveal .DTp27d:hover {
    .njhDLd - sender name in open chat (may change with Google updates)
    --- */
 
-body.gcp-chat-names-blur .njhDLd {
+body.gcp-chat-names-blur :is(.njhDLd, [data-gcp-el='chat-title']) {
   filter: blur(var(--gcp-blur));
   opacity: var(--gcp-opacity);
   transition:
@@ -80,13 +80,23 @@ body.gcp-chat-names-blur .njhDLd {
     opacity 0.12s ease;
 }
 
-body.gcp-chat-names-hide .njhDLd {
+body.gcp-chat-names-hide :is(.njhDLd, [data-gcp-el='chat-title']) {
   visibility: hidden !important;
 }
 
-body.gcp-chat-names-blur.gcp-hover-reveal .njhDLd:hover {
+body.gcp-chat-names-blur.gcp-hover-reveal :is(.njhDLd, [data-gcp-el='chat-title']):hover {
   filter: blur(0) !important;
   opacity: 1 !important;
+}
+
+/* The open chat's title shows the alias in place of the real name. */
+[data-gcp-alias] {
+  font-size: 0 !important;
+}
+[data-gcp-alias]::after {
+  content: attr(data-gcp-alias);
+  font-size: var(--gcp-fs, 16px);
+  color: var(--gcp-color, inherit);
 }
 
 /* ---
@@ -380,6 +390,7 @@ html:not([data-gcp-ready])
     [jsname='bgckF'],
     .DTp27d,
     .njhDLd,
+    bdi,
     .hy2WD,
     .k3H9bc,
     .d8C7wd,
@@ -495,6 +506,49 @@ span[role='listitem'][data-gcp-hide] {
     sans-serif;
   text-align: left;
   cursor: pointer;
+}
+
+#gcp-sweep,
+#gcp-toast {
+  position: fixed;
+  left: 16px;
+  z-index: 999998;
+  max-width: 340px;
+  padding: 8px 12px;
+  background: #2e4256;
+  color: #f1f3f5;
+  border: 1px solid #9fb3c4;
+  border-radius: 8px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  text-align: left;
+}
+#gcp-sweep {
+  bottom: 64px;
+  cursor: pointer;
+}
+#gcp-toast {
+  bottom: 112px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#gcp-toast button,
+.gcp-sw-sweep {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #9fb3c4;
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.gcp-sw-sweep {
+  margin: 8px 12px 0;
+}
+.gcp-sw-sweep[hidden] {
+  display: none;
 }
 
 #gcp-warning {

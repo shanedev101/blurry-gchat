@@ -13,6 +13,7 @@ import {
 import { applySettings } from './content/apply';
 import { startCoverageWatch } from './content/coverage';
 import { effectiveSettings } from './content/effective';
+import { updateHeader } from './content/header';
 import { applyHotkey, isSwitcherKey } from './content/hotkeys';
 import { getThreadCache, initInject, onThreadsChange } from './content/inject';
 import { updateRows } from './content/rows';
@@ -31,6 +32,7 @@ function refresh(): void {
   if (!started) return;
   applySettings(shown());
   updateRows(getThreadCache(), settings);
+  updateHeader(shown(), getThreadCache());
 }
 
 function whenBody(): Promise<void> {
@@ -51,7 +53,10 @@ async function start(): Promise<void> {
   started = true;
   refresh();
   onThreadsChange(refresh);
-  startTagger(() => updateRows(getThreadCache(), settings));
+  startTagger(() => {
+    updateRows(getThreadCache(), settings);
+    updateHeader(shown(), getThreadCache());
+  });
   void initInject();
   startCoverageWatch(shown);
 }

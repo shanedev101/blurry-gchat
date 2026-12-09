@@ -376,7 +376,9 @@ function formatTime(at: number): string {
 /** Reflect pinned/tagged on the toolbar buttons for visual feedback. */
 function applyToolbarState(item: HTMLElement, meta: ThreadMeta | undefined): void {
   item.querySelector('.gcp-tb-pin')?.classList.toggle('gcp-active', Boolean(meta?.pinned));
-  item.querySelector('.gcp-tb-done')?.classList.toggle('gcp-active', isDone(meta, threadTime(item)));
+  item
+    .querySelector('.gcp-tb-done')
+    ?.classList.toggle('gcp-active', isDone(meta, threadTime(item)));
   item.querySelector('.gcp-tb-remind')?.classList.toggle('gcp-active', Boolean(meta?.remindAt));
   // Tag's only other feedback (the badges row) can be clipped by Google's
   // fixed-height rows, so light up the tag button whenever tags exist.

@@ -2,7 +2,7 @@ export const en = {
   'app.subtitle': 'Privacy for Google Chat',
   'power.on': 'On',
   'power.off': 'Off',
-  'power.title': 'Turn Shroudly on or off',
+  'power.title': 'Turn Hushpane on or off',
   'meeting.start': 'Start meeting mode',
   'meeting.stop': 'End meeting mode',
   'meeting.hint': 'Covers everything before you share your screen.',
@@ -41,7 +41,8 @@ export const en = {
   'help.label': 'Help',
   'help.sidebar':
     'Show, blur or hide what appears in the list on the left. Reveal on hover shows an item while you point at it.',
-  'help.chat': 'The same three choices for the conversation you have open.',
+  'help.chat':
+    'The same three choices for the conversation you have open. While names are covered, the tab title shows only Chat.',
   'help.look': 'How strong the blur is and how faded covered items look.',
   'help.safety':
     'Chrome cannot tell an extension that you are sharing your screen in Meet or Zoom. Use meeting mode before you share.',
@@ -73,16 +74,16 @@ export const en = {
   'dialog.resetText':
     'This removes your settings and every saved name, pin and tag. It cannot be undone.',
   'dialog.resetOk': 'Clear all',
-  'dialog.offTitle': 'Turn Shroudly off?',
+  'dialog.offTitle': 'Turn Hushpane off?',
   'dialog.offText': 'Nothing will be covered until you turn it on again. Your settings are kept.',
   'dialog.offOk': 'Turn off',
-  'page.off': 'Shroudly is off',
+  'page.off': 'Hushpane is off',
   'page.panic': 'Whole page blurred',
   'page.meeting': 'Meeting mode',
-  'page.covering': 'Shroudly is covering',
-  'page.nothing': 'Shroudly: nothing is covered',
+  'page.covering': 'Hushpane is covering',
+  'page.nothing': 'Hushpane: nothing is covered',
   'page.warning':
-    'Shroudly cannot cover: {list}. Press {keys} to blur the whole page. Click to close.',
+    'Hushpane cannot cover: {list}. Press {keys} to blur the whole page. Click to close.',
   'what.messages': 'message text',
   'what.senders': 'sender names',
   'what.photos': 'chat photos',
@@ -112,7 +113,12 @@ export const en = {
   'focus.clearDone': 'Reopen all done ({count})',
   'switch.placeholder': 'Jump to a conversation',
   'switch.empty': 'No conversation matches.',
-  'switch.hint': 'Enter opens. Shift+Enter marks done. Esc closes.',
+  'switch.hint':
+    'Enter opens. Shift+Enter marks done. Ctrl+Shift+Enter marks all matching. Esc closes.',
+  'sweep.button': 'Mark {n} matching as done',
+  'sweep.pill': 'Mark these {n} as done',
+  'sweep.toast': 'Marked {n} as done.',
+  'sweep.undo': 'Undo',
   'threads.due': 'Come back now',
   'threads.markDone': 'Done',
 };
