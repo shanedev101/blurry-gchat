@@ -140,7 +140,8 @@ export const en = {
   'focus.emptyPinned': 'Nothing is pinned yet. Point at a conversation in Chat and press Pin.',
   'focus.emptyDue': 'No reminder is due. Point at a conversation in Chat and press Remind.',
   'focus.emptyOpen': 'Nothing is marked done yet, so every conversation is already open.',
-  'tip.pin': 'Pin: mark this conversation as important. Filter Pinned shows it, and clean-up skips it.',
+  'tip.pin':
+    'Pin: mark this conversation as important. Filter Pinned shows it, and clean-up skips it.',
   'tip.unpin': 'Unpin this conversation.',
   'tip.done': 'Done: dim this conversation until it has a new message.',
   'tip.reopen': 'Reopen: take the done mark off.',

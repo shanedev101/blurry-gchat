@@ -39,7 +39,11 @@ const shown = (): GCPSettings => effectiveSettings(settings, { away });
 function refresh(): void {
   if (!started) return;
   // A filter that can match nothing would hide every row, so it is dropped.
-  if (threadsLoaded() && settings.focus && staleFocus(settings.focus, getThreadCache(), Date.now())) {
+  if (
+    threadsLoaded() &&
+    settings.focus &&
+    staleFocus(settings.focus, getThreadCache(), Date.now())
+  ) {
     settings = { ...settings, focus: '' };
     lastLocalChange = Date.now();
     void setSettings(settings);

@@ -141,7 +141,8 @@ export const vi: Record<Key, string> = {
   'focus.emptyPinned': 'Chưa ghim cuộc nào. Trỏ vào một cuộc trong Chat rồi bấm Ghim.',
   'focus.emptyDue': 'Chưa có nhắc nào đến hạn. Trỏ vào một cuộc trong Chat rồi bấm Nhắc.',
   'focus.emptyOpen': 'Chưa đánh dấu xong cuộc nào, nên mọi cuộc đều đang mở.',
-  'tip.pin': 'Ghim: đánh dấu cuộc này quan trọng. Bộ lọc Đã ghim sẽ hiện nó, và dọn hàng loạt sẽ bỏ qua.',
+  'tip.pin':
+    'Ghim: đánh dấu cuộc này quan trọng. Bộ lọc Đã ghim sẽ hiện nó, và dọn hàng loạt sẽ bỏ qua.',
   'tip.unpin': 'Bỏ ghim cuộc này.',
   'tip.done': 'Xong: làm mờ cuộc này cho tới khi có tin nhắn mới.',
   'tip.reopen': 'Mở lại: bỏ dấu đã xong.',

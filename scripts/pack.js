@@ -14,7 +14,8 @@ try {
     fs.unlinkSync(zipName);
   }
 
-  execSync(`npx bestzip ${zipName} dist/*`, { stdio: 'inherit' });
+  // Zipped from inside dist: the store needs manifest.json at the root of the zip.
+  execSync(`npx bestzip ../${zipName} *`, { cwd: 'dist', stdio: 'inherit' });
   console.log(`Done: ${zipName}`);
 } catch (error) {
   console.error('Packaging failed:', error);

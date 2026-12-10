@@ -16,7 +16,8 @@ const ITEM_SELECTORS = [
 ].join(', ');
 
 // Sender names and app tiles inside a chat are covered like names, but are not conversations.
-const NOT_A_ROW = '[data-member-id]:not([role="listitem"]):not([role="treeitem"]):not([data-group-id])';
+const NOT_A_ROW =
+  '[data-member-id]:not([role="listitem"]):not([role="treeitem"]):not([data-group-id])';
 
 // Icon fonts render a word as a glyph, so their text is not a name.
 const ICON_CLASS_RE = /\b(google-symbols|google-material-icons|material-icons)\b/;

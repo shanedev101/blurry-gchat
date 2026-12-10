@@ -60,7 +60,9 @@ const SPLIT_HEADER = 'header[aria-label]:not([role="banner"])';
  * In: a pane header labelled 'Test 2'. Out: { name: 'Test 2', heading: that title span, id }.
  * The id is null when two different rows share the name, so no alias is guessed.
  */
-function splitPane(doc: Document): { name: string; heading: HTMLElement | null; id: string | null } | null {
+function splitPane(
+  doc: Document
+): { name: string; heading: HTMLElement | null; id: string | null } | null {
   const header = doc.querySelector<HTMLElement>(SPLIT_HEADER);
   const name = header?.getAttribute('aria-label')?.trim();
   if (!header || !name) return null;

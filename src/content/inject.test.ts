@@ -257,7 +257,8 @@ describe('sender names inside a chat', () => {
   it('are covered but get no toolbar or badges', async () => {
     // Arrange
     await initInject();
-    document.body.innerHTML = '<span role="presentation" data-member-id="user/bot/1"><span>Some Bot</span></span>';
+    document.body.innerHTML =
+      '<span role="presentation" data-member-id="user/bot/1"><span>Some Bot</span></span>';
     const chip = document.querySelector<HTMLElement>('[data-member-id]')!;
 
     // Act

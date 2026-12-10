@@ -82,7 +82,10 @@ describe('filter chips with nothing to show', () => {
   });
 
   it('turn on once there is something, and show the count', async () => {
-    await setThreads({ a: meta({ threadId: 'a', pinned: true }), b: meta({ threadId: 'b', pinned: true }) });
+    await setThreads({
+      a: meta({ threadId: 'a', pinned: true }),
+      b: meta({ threadId: 'b', pinned: true }),
+    });
     initFocus();
 
     await vi.waitFor(() => expect(chips()[1].textContent).toBe('Pinned2'));

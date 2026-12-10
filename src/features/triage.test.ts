@@ -219,7 +219,10 @@ describe('focusCounts and staleFocus', () => {
     updatedAt: 0,
     ...partial,
   });
-  const store = { a: m({ threadId: 'a', pinned: true, tags: ['work'] }), b: m({ threadId: 'b', doneAt: 1 }) };
+  const store = {
+    a: m({ threadId: 'a', pinned: true, tags: ['work'] }),
+    b: m({ threadId: 'b', doneAt: 1 }),
+  };
 
   it('counts what each filter can show', () => {
     expect(focusCounts(store, 100)).toEqual({ pinned: 1, due: 0, done: 1 });
