@@ -1,6 +1,7 @@
 import { setRemind } from '../features/threads';
 import { remindOptions } from '../features/triage';
 import { t } from '../i18n';
+import { stopPress } from './press';
 
 const MENU_CLASS = 'gcp-remind';
 
@@ -35,6 +36,7 @@ export function openRemindMenu(item: HTMLElement, threadId: string, title?: stri
   add(t('remind.clear'), null);
 
   menu.addEventListener('click', (event) => event.stopPropagation());
+  stopPress(menu);
   item.appendChild(menu);
   // The next click anywhere else closes it.
   setTimeout(() => document.addEventListener('click', closeRemindMenu, { once: true }), 0);

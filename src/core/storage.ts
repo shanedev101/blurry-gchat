@@ -49,7 +49,7 @@ export const DEFAULT_SETTINGS: GCPSettings = {
  * later needs no layout migration.
  */
 export const DEFAULT_LAYOUT: PanelLayout = {
-  order: ['privacy', 'unflow', 'backup'],
+  order: ['privacy', 'unflow', 'guide', 'backup'],
   collapsed: {},
 };
 

@@ -53,6 +53,29 @@ function findHeading(name: string, doc: Document): HTMLElement | null {
   return null;
 }
 
+const SPLIT_HEADER = 'header[aria-label]:not([role="banner"])';
+
+/**
+ * The open conversation in Home split view, where the address and tab title carry no name.
+ * In: a pane header labelled 'Test 2'. Out: { name: 'Test 2', heading: that title span, id }.
+ * The id is null when two different rows share the name, so no alias is guessed.
+ */
+function splitPane(doc: Document): { name: string; heading: HTMLElement | null; id: string | null } | null {
+  const header = doc.querySelector<HTMLElement>(SPLIT_HEADER);
+  const name = header?.getAttribute('aria-label')?.trim();
+  if (!header || !name) return null;
+  let heading: HTMLElement | null = null;
+  for (const el of header.querySelectorAll<HTMLElement>('span, bdi, h1, h2')) {
+    if (el.children.length === 0 && el.textContent?.trim() === name) heading = el;
+  }
+  const ids = new Set<string>();
+  doc.querySelectorAll<HTMLElement>('[data-gcp-el="name"]').forEach((el) => {
+    const id = el.closest<HTMLElement>('[data-group-id]')?.dataset.groupId;
+    if (id && el.textContent?.trim() === name) ids.add(id);
+  });
+  return { name, heading, id: ids.size === 1 ? [...ids][0] : null };
+}
+
 // --- state kept between calls ---
 
 let realTitle = '';
@@ -89,14 +112,17 @@ function untag(el: HTMLElement): void {
  * In: settings with chatNamesMode 'blur', no alias. Out: heading blurred, tab title 'Chat'.
  */
 export function updateHeader(settings: GCPSettings, threads: ThreadStore): void {
-  const id = currentThreadId();
-  const alias = settings.enabled && id ? threads[id]?.alias : undefined;
-  wanted = { alias, cover: settings.enabled && settings.chatNamesMode !== 'off' };
   watchTitle();
   syncTitle();
+  const titleName = parseTitle(realTitle)?.name;
+  const split = titleName ? null : splitPane(document);
+  const id = split ? split.id : currentThreadId();
+  const alias = settings.enabled && id ? threads[id]?.alias : undefined;
+  wanted = { alias, cover: settings.enabled && settings.chatNamesMode !== 'off' };
+  syncTitle();
 
-  const name = parseTitle(realTitle)?.name;
-  const heading = name ? findHeading(name, document) : null;
+  const name = titleName ?? split?.name;
+  const heading = split ? split.heading : name ? findHeading(name, document) : null;
   if (tagged && tagged !== heading) untag(tagged);
   tagged = heading;
   if (!heading) return;

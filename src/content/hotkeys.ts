@@ -2,10 +2,6 @@ import type { GCPSettings, PrivacyMode } from '../types';
 
 const NEXT_MODE: Record<PrivacyMode, PrivacyMode> = { off: 'blur', blur: 'hide', hide: 'off' };
 
-/**
- * Settings after a shortcut, or null when the key is not ours.
- * In: Ctrl+Shift+P (or Cmd). Out: panic flipped. Ctrl+Shift+L cycles the names mode.
- */
 /** True for the shortcut that opens the quick switcher (Ctrl or Cmd, Shift, K). */
 export function isSwitcherKey(event: KeyboardEvent): boolean {
   const mod = event.metaKey || event.ctrlKey;
@@ -14,6 +10,11 @@ export function isSwitcherKey(event: KeyboardEvent): boolean {
   event.stopPropagation();
   return !event.repeat;
 }
+
+/**
+ * Settings after a shortcut, or null when the key is not ours.
+ * In: Ctrl+Shift+P (or Cmd). Out: panic flipped. Ctrl+Shift+L cycles the names mode.
+ */
 
 export function applyHotkey(event: KeyboardEvent, settings: GCPSettings): GCPSettings | null {
   if ((!event.metaKey && !event.ctrlKey) || !event.shiftKey || event.altKey) return null;

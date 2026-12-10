@@ -259,23 +259,86 @@
         </div>
         <div class="psec-body">
           <div class="unflow">
-            <div class="focus-label" data-i18n="focus.label"></div>
-            <div
-              id="focus-chips"
-              class="focus-chips"
-              role="group"
-              data-i18n-aria="focus.label"
-            ></div>
-            <button id="clear-done" class="btn" type="button" hidden></button>
             <input
               id="unflow-search"
               class="unflow-search"
-              type="text"
+              type="search"
               data-i18n-placeholder="threads.search"
               data-i18n-aria="threads.search"
             />
+            <div
+              id="focus-chips"
+              class="focus-tiles"
+              role="group"
+              data-i18n-aria="focus.label"
+            ></div>
+            <div
+              id="focus-tags"
+              class="focus-tags"
+              role="group"
+              data-i18n-aria="threads.tagged"
+            ></div>
+            <p id="focus-hint" class="focus-hint" role="status"></p>
+            <div id="focus-active" class="focus-active" role="status" hidden>
+              <span id="focus-active-text"></span>
+              <button id="focus-reset" type="button" data-i18n="focus.reset"></button>
+            </div>
             <div id="unflow-lists"></div>
             <p id="unflow-empty" class="unflow-empty" data-i18n="threads.empty"></p>
+            <button id="clear-done" class="link-btn" type="button" hidden></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" data-section-id="guide">
+        <div class="psec-head" draggable="true">
+          <span class="psec-drag" aria-hidden="true"></span>
+          <h2 class="psec-title" data-i18n="section.guide"></h2>
+          <span class="help-anchor">
+            <button
+              class="help-btn"
+              type="button"
+              aria-expanded="false"
+              data-i18n-aria="help.label"
+            >
+              ?
+            </button>
+            <div class="help-pop" role="dialog"><p data-i18n="help.guide"></p></div>
+          </span>
+          <span class="psec-chevron" aria-hidden="true"></span>
+        </div>
+        <div class="psec-body">
+          <div class="guide-wrap">
+            <p class="guide-intro" data-i18n="guide.intro"></p>
+            <ol class="guide">
+              <li class="guide-item">
+                <h3 class="guide-name" data-i18n="tool.pin"></h3>
+                <p class="guide-when" data-i18n="guide.pin.when"></p>
+                <p class="guide-how" data-i18n="guide.pin.how"></p>
+              </li>
+              <li class="guide-item">
+                <h3 class="guide-name" data-i18n="tool.done"></h3>
+                <p class="guide-when" data-i18n="guide.done.when"></p>
+                <p class="guide-how" data-i18n="guide.done.how"></p>
+              </li>
+              <li class="guide-item">
+                <h3 class="guide-name" data-i18n="tool.remind"></h3>
+                <p class="guide-when" data-i18n="guide.remind.when"></p>
+                <p class="guide-how" data-i18n="guide.remind.how"></p>
+              </li>
+              <li class="guide-item">
+                <h3 class="guide-name" data-i18n="tool.tag"></h3>
+                <p class="guide-when" data-i18n="guide.tag.when"></p>
+                <p class="guide-how" data-i18n="guide.tag.how"></p>
+              </li>
+              <li class="guide-item">
+                <h3 class="guide-name" data-i18n="tool.alias"></h3>
+                <p class="guide-when" data-i18n="guide.alias.when"></p>
+                <p class="guide-how" data-i18n="guide.alias.how"></p>
+              </li>
+            </ol>
+            <p class="guide-switch" data-i18n="guide.switch" data-mod-text></p>
+            <p class="guide-local" data-i18n="guide.local"></p>
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@
  * the chrome storage mock.
  */
 
+import { tagItem } from './tagger';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { decorateItem, initInject } from './inject';
 import { setThreads } from '../core/storage';
@@ -53,6 +54,23 @@ describe('decorateItem', () => {
 
     // Assert
     expect(item.querySelectorAll(`.gcp-tb`)).toHaveLength(1);
+  });
+
+  it('marks a narrow row on hover so the toolbar cannot cover it', async () => {
+    // Arrange
+    await initInject();
+    const item = mountItem();
+    decorateItem(item);
+    const widthOf = (width: number) =>
+      vi.spyOn(item, 'getBoundingClientRect').mockReturnValue({ width } as DOMRect);
+
+    // Act + Assert
+    widthOf(208);
+    item.dispatchEvent(new Event('pointerenter'));
+    expect(item.classList.contains('gcp-narrow')).toBe(true);
+    widthOf(363);
+    item.dispatchEvent(new Event('pointerenter'));
+    expect(item.classList.contains('gcp-narrow')).toBe(false);
   });
 });
 
@@ -232,5 +250,22 @@ describe('live re-render', () => {
       const chip = item.querySelector('.gcp-badge-tag');
       expect(chip?.textContent).toBe('urgent');
     });
+  });
+});
+
+describe('sender names inside a chat', () => {
+  it('are covered but get no toolbar or badges', async () => {
+    // Arrange
+    await initInject();
+    document.body.innerHTML = '<span role="presentation" data-member-id="user/bot/1"><span>Some Bot</span></span>';
+    const chip = document.querySelector<HTMLElement>('[data-member-id]')!;
+
+    // Act
+    tagItem(chip);
+
+    // Assert
+    expect(chip.querySelector('[data-gcp-el="name"]')).not.toBeNull();
+    expect(chip.querySelector('.gcp-tb')).toBeNull();
+    expect(chip.querySelector('.gcp-badges')).toBeNull();
   });
 });

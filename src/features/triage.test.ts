@@ -9,7 +9,16 @@ import {
   toggleDone,
   togglePin,
 } from './threads';
-import { dueCount, isDone, isDue, matchesFocus, remindOptions, tagsInUse } from './triage';
+import {
+  dueCount,
+  focusCounts,
+  isDone,
+  isDue,
+  matchesFocus,
+  remindOptions,
+  staleFocus,
+  tagsInUse,
+} from './triage';
 import { importFromText, serializeBackup, exportAll } from './backup';
 import type { ThreadMeta } from '../types';
 
@@ -199,5 +208,30 @@ describe('markDoneMany and reopenMany', () => {
 
   it('does nothing for an empty list', async () => {
     expect(await markDoneMany([])).toBe(0);
+  });
+});
+
+describe('focusCounts and staleFocus', () => {
+  const m = (partial: Partial<ThreadMeta> & { threadId: string }): ThreadMeta => ({
+    pinned: false,
+    following: false,
+    tags: [],
+    updatedAt: 0,
+    ...partial,
+  });
+  const store = { a: m({ threadId: 'a', pinned: true, tags: ['work'] }), b: m({ threadId: 'b', doneAt: 1 }) };
+
+  it('counts what each filter can show', () => {
+    expect(focusCounts(store, 100)).toEqual({ pinned: 1, due: 0, done: 1 });
+  });
+
+  it('calls a filter stale only when it can match nothing', () => {
+    expect(staleFocus('pinned', store, 100)).toBe(false);
+    expect(staleFocus('pinned', {}, 100)).toBe(true);
+    expect(staleFocus('due', store, 100)).toBe(true);
+    expect(staleFocus('tag:work', store, 100)).toBe(false);
+    expect(staleFocus('tag:gone', store, 100)).toBe(true);
+    expect(staleFocus('open', {}, 100)).toBe(false);
+    expect(staleFocus('', {}, 100)).toBe(false);
   });
 });

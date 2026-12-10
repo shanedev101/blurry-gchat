@@ -103,3 +103,36 @@ describe('updateHeader', () => {
     expect(document.title).toBe('Test 2 - Chat');
   });
 });
+
+describe('updateHeader in Home split view', () => {
+  const row = (id: string, name: string): string =>
+    `<span data-group-id="${id}"><span data-gcp-el="name">${name}</span></span>`;
+
+  beforeEach(() => {
+    document.body.innerHTML = `<header role="banner"></header>
+      <header aria-label="Test 2"><button><span id="h">Test 2</span></button></header>
+      ${row('space/AAQA1', 'Test 2')}${row('space/AAQA2', 'Other')}`;
+    document.title = 'Chat';
+    window.history.pushState({}, '', '/app/home');
+  });
+
+  it('covers the pane heading even though the tab title has no name', () => {
+    updateHeader({ ...DEFAULT_SETTINGS, chatNamesMode: 'blur' }, {});
+
+    expect(document.getElementById('h')?.dataset.gcpEl).toBe('chat-title');
+    expect(document.title).toBe('Chat');
+  });
+
+  it('shows the alias of the open row in the pane heading', () => {
+    updateHeader(DEFAULT_SETTINGS, { 'space/AAQA1': meta('Client A') });
+
+    expect(document.getElementById('h')?.getAttribute('data-gcp-alias')).toBe('Client A');
+  });
+
+  it('guesses no alias when two rows share the name', () => {
+    document.body.insertAdjacentHTML('beforeend', row('space/AAQA3', 'Test 2'));
+    updateHeader(DEFAULT_SETTINGS, { 'space/AAQA1': meta('Client A') });
+
+    expect(document.getElementById('h')?.hasAttribute('data-gcp-alias')).toBe(false);
+  });
+});

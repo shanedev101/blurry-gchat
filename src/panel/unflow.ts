@@ -12,8 +12,9 @@
 
 import type { ThreadMeta } from '../types';
 import { listThreads, removeTag, toggleDone } from '../features/threads';
-import { isDue } from '../features/triage';
-import { onKeyChanged, STORAGE_KEYS } from '../core/storage';
+import { isDue, matchesFocus } from '../features/triage';
+import { getSettings, onKeyChanged, STORAGE_KEYS } from '../core/storage';
+import { labelOf } from './focus';
 import { tagColor } from '../core/tagColor';
 import { t, type Key } from '../i18n';
 
@@ -111,18 +112,44 @@ export async function initUnflow(root: ParentNode = document): Promise<void> {
   if (!listsEl) return;
 
   let all: ThreadMeta[] = await listThreads();
+  let focus = (await getSettings()).focus;
 
   const rerender = (): void => {
-    const filtered = filterThreads(all, search?.value ?? '');
-    renderGroups(listsEl, groupThreads(filtered));
-    if (emptyEl) emptyEl.style.display = filtered.length === 0 ? '' : 'none';
+    const query = search?.value ?? '';
+    const inFocus = all.filter((meta) => matchesFocus(focus, meta, undefined, Date.now()));
+    const shown = filterThreads(inFocus, query);
+    // With a filter on, one list under its name is clearer than the four groups.
+    if (focus) {
+      listsEl.textContent = '';
+      const sorted = [...shown].sort((a, b) => b.updatedAt - a.updatedAt);
+      if (sorted.length) listsEl.appendChild(renderGroup(labelOf(focus), sorted));
+    } else {
+      renderGroups(listsEl, groupThreads(shown));
+    }
+    if (emptyEl) {
+      emptyEl.style.display = shown.length === 0 ? '' : 'none';
+      emptyEl.textContent = t(all.length === 0 ? 'threads.empty' : 'threads.noMatch');
+    }
   };
 
   rerender();
   search?.addEventListener('input', rerender);
+  search?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') listsEl.querySelector<HTMLElement>('.unflow-row')?.click();
+    else if (event.key === 'Escape') {
+      search.value = '';
+      rerender();
+    }
+  });
   onKeyChanged(STORAGE_KEYS.threads, () => {
     void listThreads().then((next) => {
       all = next;
+      rerender();
+    });
+  });
+  onKeyChanged(STORAGE_KEYS.settings, () => {
+    void getSettings().then((next) => {
+      focus = next.focus;
       rerender();
     });
   });
@@ -140,8 +167,11 @@ const GROUP_LABELS: Array<{ key: keyof ThreadGroups; label: Key }> = [
 /** Render all non-empty groups into the container, replacing prior content. */
 function renderGroups(container: HTMLElement, groups: ThreadGroups): void {
   container.textContent = '';
+  const listed = new Set<string>();
   for (const { key, label } of GROUP_LABELS) {
-    const items = groups[key];
+    // Each conversation shows once, in the first group it belongs to.
+    const items = groups[key].filter((meta) => !listed.has(meta.threadId));
+    items.forEach((meta) => listed.add(meta.threadId));
     if (items.length === 0) continue;
     container.appendChild(renderGroup(t(label), items));
   }
@@ -167,6 +197,18 @@ function renderRow(meta: ThreadMeta): HTMLElement {
   row.type = 'button';
   row.className = meta.doneAt ? 'unflow-row unflow-row-done' : 'unflow-row';
   row.addEventListener('click', () => focusThreadInTab(meta.threadId));
+
+  const dot = document.createElement('span');
+  const state = isDue(meta, Date.now())
+    ? 'due'
+    : meta.pinned
+      ? 'pinned'
+      : meta.doneAt
+        ? 'done'
+        : '';
+  dot.className = state ? `unflow-dot unflow-dot-${state}` : 'unflow-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  row.appendChild(dot);
 
   const name = document.createElement('span');
   name.className = 'unflow-name';

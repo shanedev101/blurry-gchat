@@ -15,7 +15,15 @@ import { startCoverageWatch } from './content/coverage';
 import { effectiveSettings } from './content/effective';
 import { updateHeader } from './content/header';
 import { applyHotkey, isSwitcherKey } from './content/hotkeys';
-import { getThreadCache, initInject, onThreadsChange } from './content/inject';
+import {
+  getThreadCache,
+  initInject,
+  onThreadsChange,
+  syncThreads,
+  threadsLoaded,
+} from './content/inject';
+import { startResync } from './content/resync';
+import { staleFocus } from './features/triage';
 import { updateRows } from './content/rows';
 import { toggleSwitcher } from './content/switcher';
 import { LANG_KEY, loadLang } from './i18n';
@@ -30,6 +38,12 @@ const shown = (): GCPSettings => effectiveSettings(settings, { away });
 
 function refresh(): void {
   if (!started) return;
+  // A filter that can match nothing would hide every row, so it is dropped.
+  if (threadsLoaded() && settings.focus && staleFocus(settings.focus, getThreadCache(), Date.now())) {
+    settings = { ...settings, focus: '' };
+    lastLocalChange = Date.now();
+    void setSettings(settings);
+  }
   applySettings(shown());
   updateRows(getThreadCache(), settings);
   updateHeader(shown(), getThreadCache());
@@ -59,6 +73,21 @@ async function start(): Promise<void> {
   });
   void initInject();
   startCoverageWatch(shown);
+  startResync(resync);
+}
+
+// Settings changed on this page a moment ago may not be in storage yet, so skip a re-read.
+const LOCAL_GRACE_MS = 800;
+let lastLocalChange = 0;
+
+/** Re-reads settings and conversations, in case a change event never arrived. */
+async function resync(): Promise<void> {
+  await syncThreads();
+  if (Date.now() - lastLocalChange < LOCAL_GRACE_MS) return;
+  const next = await getSettings();
+  if (JSON.stringify(next) === JSON.stringify(settings)) return;
+  settings = next;
+  refresh();
 }
 
 onKeyChanged(STORAGE_KEYS.settings, (value) => {
@@ -88,6 +117,7 @@ document.addEventListener(
     const next = applyHotkey(event, settings);
     if (!next) return;
     settings = next;
+    lastLocalChange = Date.now();
     refresh();
     void setSettings(next);
   },

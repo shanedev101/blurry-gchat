@@ -15,6 +15,9 @@ const ITEM_SELECTORS = [
   '[data-room-id]',
 ].join(', ');
 
+// Sender names and app tiles inside a chat are covered like names, but are not conversations.
+const NOT_A_ROW = '[data-member-id]:not([role="listitem"]):not([role="treeitem"]):not([data-group-id])';
+
 // Icon fonts render a word as a glyph, so their text is not a name.
 const ICON_CLASS_RE = /\b(google-symbols|google-material-icons|material-icons)\b/;
 const SCAN_DELAY_MS = 100;
@@ -51,7 +54,7 @@ export function tagItem(item: HTMLElement): void {
   name.dataset.gcpEl = 'name';
   previews.forEach((el) => (el.dataset.gcpEl = 'preview'));
   // Decorating writes to the DOM, so only do it for rows that lack the toolbar.
-  if (!item.querySelector(':scope > .gcp-tb')) decorateItem(item);
+  if (!item.matches(NOT_A_ROW) && !item.querySelector(':scope > .gcp-tb')) decorateItem(item);
 }
 
 export function tagAll(): void {

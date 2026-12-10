@@ -15,7 +15,8 @@ const meta = (partial: Partial<ThreadMeta> & { threadId: string }): ThreadMeta =
 
 beforeEach(() => {
   document.body.innerHTML = `
-    <div id="focus-chips"></div><button id="clear-done" hidden></button>
+    <div id="focus-chips"></div><div id="focus-tags"></div><p id="focus-hint"></p>
+    <div id="focus-active" hidden><span id="focus-active-text"></span><button id="focus-reset"></button></div><button id="clear-done" hidden></button>
     <input id="unflow-search" /><div id="unflow-lists"></div><div id="unflow-empty"></div>`;
 });
 
@@ -28,10 +29,12 @@ describe('filter chips', () => {
 
     await vi.waitFor(() => expect(document.querySelectorAll('.chip')).toHaveLength(5));
     const pressed = document.querySelector('.chip[aria-pressed="true"]');
-    expect(pressed?.textContent).toBe('work');
+    expect(pressed?.querySelector('.chip-label')?.textContent).toBe('work');
+    expect(pressed?.querySelector('.chip-count')?.textContent).toBe('1');
   });
 
   it('save the choice when clicked', async () => {
+    await setThreads({ a: meta({ threadId: 'a', pinned: true }) });
     initFocus();
     await vi.waitFor(() => expect(document.querySelectorAll('.chip')).toHaveLength(4));
 
@@ -59,6 +62,38 @@ describe('filter chips', () => {
 
     document.getElementById('clear-done')?.click();
     await vi.waitFor(async () => expect(await getThread('a')).toBeNull());
+  });
+});
+
+describe('filter chips with nothing to show', () => {
+  const chips = () => [...document.querySelectorAll<HTMLElement>('.chip')];
+
+  it('look off, count zero, and say why instead of emptying the list', async () => {
+    initFocus();
+    await vi.waitFor(() => expect(chips()).toHaveLength(4));
+
+    const pinned = chips()[1];
+    expect(pinned.textContent).toBe('Pinned0');
+    expect(pinned.classList.contains('chip-off')).toBe(true);
+    pinned.click();
+
+    expect(document.getElementById('focus-hint')?.textContent).toContain('Nothing is pinned');
+    expect((await getSettings()).focus).toBe('');
+  });
+
+  it('turn on once there is something, and show the count', async () => {
+    await setThreads({ a: meta({ threadId: 'a', pinned: true }), b: meta({ threadId: 'b', pinned: true }) });
+    initFocus();
+
+    await vi.waitFor(() => expect(chips()[1].textContent).toBe('Pinned2'));
+    expect(chips()[1].classList.contains('chip-off')).toBe(false);
+  });
+
+  it('drop a saved filter that can no longer match anything', async () => {
+    await setSettings({ ...DEFAULT_SETTINGS, focus: 'pinned' });
+    initFocus();
+
+    await vi.waitFor(async () => expect((await getSettings()).focus).toBe(''));
   });
 });
 
@@ -106,5 +141,28 @@ describe('panel groups', () => {
     await setThreads({ b: handled });
     await initUnflow(document);
     expect(document.querySelector('.unflow-row-done')).not.toBeNull();
+  });
+});
+
+describe('a chosen filter', () => {
+  const names = () => [...document.querySelectorAll('.unflow-name')].map((e) => e.textContent);
+
+  it('narrows the panel list too, and can be turned off from the banner', async () => {
+    await setThreads({
+      a: meta({ threadId: 'a', alias: 'Pinned one', pinned: true }),
+      b: meta({ threadId: 'b', alias: 'Other' }),
+    });
+    initFocus();
+    await initUnflow(document);
+    expect(names()).toEqual(['Pinned one', 'Other']);
+
+    await vi.waitFor(() => expect(document.querySelectorAll('.chip')).toHaveLength(4));
+    (document.querySelector('[data-focus="pinned"]') as HTMLElement).click();
+
+    await vi.waitFor(() => expect(names()).toEqual(['Pinned one']));
+    expect((document.getElementById('focus-active') as HTMLElement).hidden).toBe(false);
+
+    document.getElementById('focus-reset')?.click();
+    await vi.waitFor(() => expect(names()).toHaveLength(2));
   });
 });

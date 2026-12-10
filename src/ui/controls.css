@@ -344,21 +344,29 @@ kbd {
   margin: var(--space-075) 0 var(--space-200);
 }
 
-.focus-label {
-  margin-bottom: var(--space-050);
-  color: var(--muted);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-caption);
+/* Filters: four tiles in a grid, then one pill per tag. */
+.focus-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-075);
+  margin-bottom: var(--space-075);
 }
 
-.focus-chips {
+.focus-tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-050);
   margin-bottom: var(--space-075);
 }
 
+.focus-tags:empty {
+  display: none;
+}
+
 .chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-050);
   min-height: 32px;
   padding: 0 var(--space-100);
   border: 1px solid var(--input-border);
@@ -367,15 +375,176 @@ kbd {
   cursor: pointer;
 }
 
+.chip:hover {
+  background: var(--btn-hover);
+}
+
+.focus-tiles .chip {
+  justify-content: space-between;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.chip-count {
+  min-width: 22px;
+  padding: 0 var(--space-050);
+  border-radius: 11px;
+  background: var(--btn-hover);
+  color: var(--text);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chip-alert {
+  border-color: var(--danger);
+}
+
+.chip-alert .chip-count {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
 .chip[aria-pressed='true'] {
   background: var(--primary-bg);
   border-color: var(--primary-bg);
   color: var(--primary-text);
 }
 
-#clear-done {
-  width: 100%;
+.focus-active {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-075);
   margin-bottom: var(--space-075);
+  padding: var(--space-075) var(--space-100);
+  border-left: 3px solid var(--primary-bg);
+  border-radius: var(--radius-sm);
+  background: var(--btn-hover);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.focus-active[hidden] {
+  display: none;
+}
+
+.focus-active button,
+.link-btn {
+  flex-shrink: 0;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.unflow-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--input-border);
+  border-radius: 50%;
+}
+
+.unflow-dot-pinned {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+}
+
+.unflow-dot-due {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.unflow-dot-done {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+/* Nothing to show: looks off but stays pressable so it can say why. */
+.chip-off {
+  color: var(--muted);
+  border-style: dashed;
+  background: transparent;
+}
+
+.focus-hint {
+  margin: 0 0 var(--space-075);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.focus-hint:empty {
+  display: none;
+}
+
+/* How-to section: one card per toolbar button. */
+.guide-wrap {
+  padding: var(--space-100);
+  border-top: 1px solid var(--line);
+}
+
+.guide-intro,
+.guide-switch,
+.guide-local {
+  margin: 0 0 var(--space-075);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.guide-local {
+  color: var(--muted);
+}
+
+.guide {
+  display: grid;
+  gap: var(--space-075);
+  margin: 0 0 var(--space-075);
+  padding: 0;
+  list-style: none;
+}
+
+.guide-item {
+  padding: var(--space-075);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+}
+
+.guide-name {
+  margin: 0 0 var(--space-025, 2px);
+  font-size: var(--fs-body, 14px);
+  font-weight: 600;
+}
+
+.guide-when,
+.guide-how {
+  margin: 0 0 var(--space-050);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.guide-when {
+  color: var(--muted);
+}
+
+.guide-how {
+  margin-bottom: 0;
+}
+
+#clear-done {
+  margin-top: var(--space-075);
+  color: var(--muted);
 }
 
 #clear-done[hidden] {

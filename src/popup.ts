@@ -15,6 +15,9 @@ async function start(): Promise<void> {
   document.documentElement.lang = lang;
   translateDom();
   document.querySelectorAll('[data-mod]').forEach((el) => (el.textContent = modKey()));
+  document
+    .querySelectorAll('[data-mod-text]')
+    .forEach((el) => (el.textContent = (el.textContent ?? '').replace('{mod}', modKey())));
 
   const version = document.getElementById('version');
   if (version) version.textContent = `v${chrome.runtime.getManifest().version}`;

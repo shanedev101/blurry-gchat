@@ -44,6 +44,33 @@ export function matchesFocus(
   return true;
 }
 
+/**
+ * How many saved conversations each fixed filter can show.
+ * In: one pinned, one done, none due. Out: { pinned: 1, due: 0, done: 1 }.
+ */
+export function focusCounts(
+  store: ThreadStore,
+  now: number
+): { pinned: number; due: number; done: number } {
+  const all = Object.values(store);
+  return {
+    pinned: all.filter((meta) => meta.pinned).length,
+    due: all.filter((meta) => isDue(meta, now)).length,
+    done: all.filter((meta) => meta.doneAt).length,
+  };
+}
+
+/**
+ * A filter that can no longer match anything, so it would only empty the list.
+ * In: focus 'pinned', nothing pinned. Out: true. In: focus 'open'. Out: false.
+ */
+export function staleFocus(focus: string, store: ThreadStore, now: number): boolean {
+  if (focus === 'pinned') return focusCounts(store, now).pinned === 0;
+  if (focus === 'due') return focusCounts(store, now).due === 0;
+  if (focus.startsWith('tag:')) return !tagsInUse(store).includes(focus.slice(4));
+  return false;
+}
+
 export interface RemindOption {
   key: 'in1h' | 'in3h' | 'tomorrow' | 'monday';
   at: number;
