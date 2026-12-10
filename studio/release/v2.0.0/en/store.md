@@ -35,7 +35,7 @@ LET NOTHING SLIP
 
 PRIVATE BY DESIGN
 • Runs entirely on your device. No data sent anywhere, no tracking, no ads.
-• Works only on chat.google.com.
+• Works on Google Chat. On Google Meet it only notices when you start and stop sharing your screen, and reads nothing from the meeting.
 • Back up and restore your settings with a file on your computer.
 • Open source under the Apache License 2.0.
 
@@ -48,8 +48,10 @@ Hushpane is an independent extension and is not affiliated with Google. Google C
 
 ```text
 • New name and new look: Hushpane.
-• Auto cover while presenting in Meet, and cover on leave.
-• Done, reminders, filters and a quick switcher.
+• Chat covers itself while you present in Google Meet, and when you leave the window if you like.
+• Reminders that ring like alarms: open, snooze 10 minutes or turn off.
+• System lines and suggested replies are covered too.
+• Done, pins, tags, filters and a quick switcher.
 • Redesigned side panel filters with counts and a how-to section.
 • Vietnamese interface.
 • Cover changes now apply instantly.

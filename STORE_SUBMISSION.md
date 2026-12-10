@@ -23,15 +23,15 @@ This kit contains all the exact copy, descriptions, and permission justification
 
 When filling out the **Privacy Practices** tab in the console, copy and paste these exact explanations:
 
-| Field                                            | Copy to Paste                                                                                                                                                            |
-| :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Single Purpose**                               | `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`                                          |
-| **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                                      |
-| **Permission: `alarms`**                         | `Required to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct. It does not wake the browser for anything else.` |
-| **Permission: `notifications`**                  | `Required to show a system notification when a reminder you set comes due. No other notifications are sent.`                                                             |
-| **Content script: `https://meet.google.com/*`** | `Used only to notice that the user started or stopped presenting their screen, so Google Chat can be covered meanwhile. Nothing in the meeting is read.` |
-| **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                               |
-| **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`                              |
+| Field                                            | Copy to Paste                                                                                                                                                                                        |
+| :----------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Single Purpose**                               | `To keep Google Chat private and manageable: blur or hide names and messages (also automatically while the user presents in Google Meet), and organize conversations with pins, tags and reminders.` |
+| **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                                                                  |
+| **Permission: `alarms`**                         | `Required to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct. It does not wake the browser for anything else.`                             |
+| **Permission: `notifications`**                  | `Required to show a system notification when a reminder you set comes due. No other notifications are sent.`                                                                                         |
+| **Content script: `https://meet.google.com/*`**  | `Used only to notice that the user started or stopped presenting their screen, so Google Chat can be covered meanwhile. Nothing in the meeting is read.`                                             |
+| **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                                                           |
+| **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; apart from noticing screen sharing on meet.google.com, the extension does not run on any other site.`   |
 
 ---
 
@@ -40,7 +40,7 @@ When filling out the **Privacy Practices** tab in the console, copy and paste th
 All images are made from the code, so they can be rebuilt after a change: `npm run build`, then `node studio/brand/kit.mjs` (icons and SVG) and `node studio/brand/store.mjs` (store images). They live in `studio/brand/kit-v2.0/`.
 
 1. **Extension Icon**: `icons/icon128.png` (128x128). Smaller sizes `icon16.png`, `icon32.png` and `icon48.png` use a cut with a wider gap so the veil stays visible.
-2. **Screenshots** (1280x800, five per language): `studio/brand/kit-v2.0/store/<vi|en>/screenshot-1.png` to `screenshot-5.png`: cover, meeting mode, alias in the title and tab, clearing many at once, and the filter. They show the real panel next to a made-up chat page that copies the real page structure, so no real name or message appears.
+2. **Screenshots** (1280x800, five per language): `studio/brand/kit-v2.0/store/<vi|en>/screenshot-1.png` to `screenshot-5.png`: cover, covering while presenting, alias in the title and tab, clearing many at once, and the filter. They show the real panel next to a made-up chat page that copies the real page structure, so no real name or message appears.
 3. **Small promo tile** (440x280): `store/<vi|en>/promo-tile.png`.
 4. **Marquee** (1400x560): `store/<vi|en>/marquee.png`.
 

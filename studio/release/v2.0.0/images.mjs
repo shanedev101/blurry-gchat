@@ -18,12 +18,12 @@ const MARK = svgUri(mark({ dark: false }));
 const COPY = {
   vi: {
     head: ['Che tin nhắn, ghim và gắn thẻ', 'trong Google Chat'],
-    sub: ['Làm mờ khi có người nhìn vào.', 'Ghim, gắn thẻ và nhắc việc để không sót cuộc nào.'],
+    sub: ['Tự che khi bạn trình bày trong Meet.', 'Ghim, gắn thẻ và nhắc việc như báo thức.'],
     foot: ['Tiện ích Chrome. Mã nguồn mở. Dữ liệu ở lại máy bạn.'],
   },
   en: {
     head: ['Blur, pin and tag', 'your Google Chat'],
-    sub: ['Blur them from prying eyes.', 'Pin, tag and set reminders so nothing slips.'],
+    sub: ['Covers itself while you present in Meet.', 'Pin, tag and set reminders that ring.'],
     foot: ['Chrome extension. Open source. Your data stays on your device.'],
   },
 };

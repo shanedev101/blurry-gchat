@@ -24,7 +24,8 @@ const LINES = {
     open: ['Người ngồi cạnh đang đọc', 'được tin nhắn của bạn?'],
     blur: ['Bật Hushpane, tên và', 'tin nhắn mờ đi ngay.'],
     hover: ['Cần đọc?', 'Rê chuột vào là hiện.'],
-    meeting: ['Sắp chia sẻ màn hình?', 'Bấm một nút, che hết.'],
+    meeting: ['Trình bày trong Google Meet?', 'Chat tự được che.'],
+    alarm: ['Đến giờ trả lời khách?', 'Hushpane nhắc như báo thức.'],
     filter: ['Ghim, gắn thẻ và nhắc việc', 'để không sót cuộc nào.'],
     cta: ['Che tin nhắn. Quản lý cuộc trò chuyện.', 'Mã nguồn mở, dữ liệu không rời máy bạn.'],
   },
@@ -32,19 +33,20 @@ const LINES = {
     open: ['Can the person next to you', 'read your messages?'],
     blur: ['Turn on Hushpane and', 'your chat blurs at once.'],
     hover: ['Need to read one?', 'Just point at it.'],
-    meeting: ['About to share your screen?', 'One button covers it all.'],
+    meeting: ['Presenting in Google Meet?', 'Your chat covers itself.'],
+    alarm: ['Time to reply to a client?', 'It rings like an alarm.'],
     filter: ['Pin, tag and set reminders', 'so nothing slips.'],
     cta: ['Blur your chats. Keep them organized.', 'Open source, nothing leaves your device.'],
   },
 };
 /** Seconds each scene stays, long enough to read its caption. */
-const LENGTHS = { open: 3.6, blur: 3.6, hover: 3.2, meeting: 3.8, filter: 3.8, cta: 3.5 };
+const LENGTHS = { open: 3.6, blur: 3.6, hover: 3.2, meeting: 3.8, alarm: 3.8, filter: 3.8, cta: 3.5 };
 
 const none = { namesMode: 'off', previewMode: 'off', avatarsMode: 'off', chatNamesMode: 'off', chatMode: 'off', chatAvatarsMode: 'off' };
 const cover = { namesMode: 'blur', previewMode: 'blur', avatarsMode: 'blur', chatNamesMode: 'blur', chatMode: 'blur', chatAvatarsMode: 'blur', hoverReveal: true };
 const uri = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
 
-/** Screenshots of the real extension in each state. Out: { open, blur, hover, meeting, filter }. */
+/** Screenshots of the real extension in each state, one per scene. */
 async function capture(lang) {
   const c = COPY[lang];
   const context = await chromium.launchPersistentContext('', {
@@ -83,6 +85,17 @@ async function capture(lang) {
   const meeting = await chat({ ...cover, meeting: true });
 
   const meta = (threadId, extra) => ({ threadId, pinned: false, following: false, tags: [], updatedAt: 1, ...extra });
+  // A reminder that comes due while the page is open, so the alarm box appears.
+  await seed({ 'gcp-lang': lang, 'gcp-settings': none, 'gcp-threads': {} });
+  const ringing = await context.newPage();
+  await ringing.setViewportSize({ width: 700, height: 520 });
+  await ringing.goto('https://chat.google.com/app/chat/a');
+  await ringing.waitForSelector('html[data-gcp-ready]');
+  await seed({ 'gcp-threads': { 'space/c': meta('space/c', { originalTitle: c.people[2][0], remindAt: 5 }) } });
+  await ringing.waitForSelector('#gcp-alarm');
+  await ringing.waitForTimeout(2500);
+  const alarm = { shot: uri(await ringing.screenshot()), at: null };
+  await ringing.close();
   await seed({
     'gcp-lang': lang,
     'gcp-settings': none,
@@ -100,7 +113,7 @@ async function capture(lang) {
   await panel.waitForTimeout(700);
   const filter = { shot: uri(await panel.screenshot()), at: null };
   await context.close();
-  return { open, blur, hover, meeting, filter };
+  return { open, blur, hover, meeting, alarm, filter };
 }
 
 /** A page whose window.seek(seconds) draws that moment of the clip. */

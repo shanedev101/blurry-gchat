@@ -138,13 +138,13 @@ Follow these steps to publish this extension to the Google Chrome Web Store:
 
 This extension requests certain browser permissions to function. Google reviews these strictly, so use the exact justifications below in the **Privacy Practices** tab to expedite approval:
 
-- **Single Purpose**: `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`
+- **Single Purpose**: `To keep Google Chat private and manageable: blur or hide names and messages (also automatically while the user presents in Google Meet), and organize conversations with pins, tags and reminders.`
 - **`storage` permission**: `Used to save user configuration and privacy preferences locally on their device.`
 - **`alarms` permission**: `Used to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct.`
 - **`notifications` permission**: `Used to show a system notification when a reminder you set comes due.`
 - **Content script on `https://meet.google.com/*`**: `Used only to notice that the user started or stopped presenting their screen, so Google Chat can be covered meanwhile. Nothing in the meeting is read.`
 - **`sidePanel` permission**: `Used to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`
-- **Host permission `https://chat.google.com/*`**: `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`
+- **Host permission `https://chat.google.com/*`**: `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; apart from noticing screen sharing on meet.google.com, the extension does not run on any other site.`
 - **Data Collection Declaration**: Check **No, I am not collecting or using user data** (since all logic and settings are computed offline on the client side).
 
 ---

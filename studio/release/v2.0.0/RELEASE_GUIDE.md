@@ -28,7 +28,9 @@ Chưa kiểm được bằng tự động: Chat giao diện tiếng Việt, Cmd+
 - [ ] Tag `v2.0.0` đã push. Workflow `Release Extension` tạo **draft** release kèm `hushpane-v2.0.0.zip`.
 - [ ] Vào GitHub Releases, đọc lại draft, bấm Publish.
 
-Nếu cần sửa code sau khi đã tag: sửa, merge, rồi đổi sang phiên bản mới (2.0.1) trong `manifest.json` và `package.json`. Không dời tag đã publish.
+Bản 1.0.0 đã có người dùng: bản này xin thêm quyền thông báo và `meet.google.com`, nên khi cập nhật Chrome có thể tắt tiện ích cho đến khi họ chấp nhận quyền mới.
+
+Nếu cần sửa code sau khi đã publish: sửa, merge, rồi đổi sang phiên bản mới (2.0.1) trong `manifest.json` và `package.json`. Không dời tag đã publish.
 
 ## 3. YouTube
 

@@ -35,7 +35,7 @@ KHÔNG SÓT CUỘC TRÒ CHUYỆN NÀO
 
 RIÊNG TƯ
 • Chạy hoàn toàn trên máy bạn. Không gửi dữ liệu đi đâu, không theo dõi, không quảng cáo.
-• Chỉ hoạt động trên chat.google.com.
+• Hoạt động trên Google Chat. Trên Google Meet, tiện ích chỉ nhận biết lúc bạn bắt đầu và dừng chia sẻ màn hình, không đọc gì trong cuộc họp.
 • Sao lưu và khôi phục cài đặt bằng một file trên máy.
 • Mã nguồn mở, giấy phép Apache 2.0.
 
@@ -48,8 +48,10 @@ Hushpane là tiện ích độc lập, không liên kết với Google. Google C
 
 ```text
 • Tên mới và giao diện mới: Hushpane.
-• Tự che khi trình bày trong Meet và khi rời cửa sổ.
-• Đánh dấu Xong, đặt nhắc việc, lọc và chuyển nhanh.
+• Chat tự che khi bạn trình bày trong Google Meet, và khi rời cửa sổ nếu bạn muốn.
+• Nhắc việc kiểu báo thức: mở, hoãn 10 phút hoặc tắt.
+• Che thêm dòng thông báo trong chat và nút trả lời nhanh.
+• Đánh dấu Xong, ghim, gắn thẻ, lọc và chuyển nhanh.
 • Bộ lọc mới trong bảng bên, kèm số đếm và mục Hướng dẫn.
 • Giao diện tiếng Việt.
 • Đổi chế độ che là áp dụng ngay.
