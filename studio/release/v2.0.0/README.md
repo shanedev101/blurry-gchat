@@ -1,22 +1,46 @@
 # Phát hành Hushpane 2.0.0
 
-## Có gì trong thư mục này
+Làm theo [RELEASE_GUIDE.md](RELEASE_GUIDE.md) từ trên xuống. Hai bảng dưới đây cho biết mỗi thị trường dùng file nào.
 
-| Thứ cần | Tiếng Việt | Tiếng Anh |
-| --- | --- | --- |
-| Text trang store | `vi/store.md` | `en/store.md` |
-| Bài đăng mạng xã hội | `vi/posts.md` | `en/posts.md` |
-| Avatar 1024x1024 | `vi/images/avatar-1024.png` | `en/images/avatar-1024.png` |
-| Banner X, Facebook, YouTube | `vi/images/` | `en/images/` |
-| Ảnh bài đăng 1080x1080 và story 1080x1920 | `vi/images/` | `en/images/` |
-| Clip 9:16 và 16:9 (21,5 giây, không tiếng) | `vi/video/` | `en/video/` |
-| Ảnh store (5 screenshot, promo tile, marquee) | `../../brand/kit-v2.0/store/vi/` | `../../brand/kit-v2.0/store/en/` |
+## Bảng tiếng Việt (VI)
 
-Giải trình quyền và mục Privacy practices: dùng bảng trong `STORE_SUBMISSION.md` ở gốc repo. Privacy policy: link tới `PRIVACY.md` trên GitHub.
+| Cần gì | File | Dùng ở đâu | Kích thước |
+| --- | --- | --- | --- |
+| Tên, mô tả ngắn, mô tả chi tiết, có gì mới | [vi/store.md](vi/store.md) | Chrome Web Store, ngôn ngữ Tiếng Việt | mô tả ngắn tối đa 132 ký tự |
+| 5 ảnh chụp màn hình | `../../brand/kit-v2.0/store/vi/screenshot-1.png` đến `screenshot-5.png` | Chrome Web Store | 1280x800 |
+| Ô quảng bá nhỏ | `../../brand/kit-v2.0/store/vi/promo-tile.png` | Chrome Web Store | 440x280 |
+| Ảnh marquee | `../../brand/kit-v2.0/store/vi/marquee.png` | Chrome Web Store | 1400x560 |
+| Bài đăng Facebook, X, TikTok, YouTube, tin nhắn đồng nghiệp | [vi/posts.md](vi/posts.md) | Mạng xã hội | - |
+| Avatar | `vi/images/avatar-1024.png` | Mọi kênh | 1024x1024 |
+| Banner X | `vi/images/banner-x-1500x500.png` | X | 1500x500 |
+| Ảnh bìa Facebook | `vi/images/cover-facebook-1640x624.png` | Facebook | 1640x624 |
+| Banner YouTube | `vi/images/banner-youtube-2560x1440.png` | YouTube | 2560x1440 |
+| Ảnh bài đăng | `vi/images/post-1080x1080.png` | Facebook, X | 1080x1080 |
+| Ảnh story | `vi/images/story-1080x1920.png` | Story | 1080x1920 |
+| Clip dọc | `vi/video/hushpane-9x16.mp4` | TikTok, Reels, Shorts | 1080x1920, 21,5 giây |
+| Clip ngang | `vi/video/hushpane-16x9.mp4` | YouTube | 1920x1080, 21,5 giây |
 
-## Dựng lại từ code
+## Bảng tiếng Anh (EN)
 
-Chạy từ gốc repo, cần ffmpeg cho clip:
+| Item | File | Where it goes | Size |
+| --- | --- | --- | --- |
+| Name, short and detailed description, what's new | [en/store.md](en/store.md) | Chrome Web Store, default listing | short description 132 characters max |
+| 5 screenshots | `../../brand/kit-v2.0/store/en/screenshot-1.png` to `screenshot-5.png` | Chrome Web Store | 1280x800 |
+| Small promo tile | `../../brand/kit-v2.0/store/en/promo-tile.png` | Chrome Web Store | 440x280 |
+| Marquee | `../../brand/kit-v2.0/store/en/marquee.png` | Chrome Web Store | 1400x560 |
+| Posts for X, LinkedIn, TikTok, YouTube, Product Hunt | [en/posts.md](en/posts.md) | Social | - |
+| Avatar | `en/images/avatar-1024.png` | Every channel | 1024x1024 |
+| X banner | `en/images/banner-x-1500x500.png` | X | 1500x500 |
+| Facebook cover | `en/images/cover-facebook-1640x624.png` | Facebook | 1640x624 |
+| YouTube banner | `en/images/banner-youtube-2560x1440.png` | YouTube | 2560x1440 |
+| Post image | `en/images/post-1080x1080.png` | X, LinkedIn | 1080x1080 |
+| Story image | `en/images/story-1080x1920.png` | Stories | 1080x1920 |
+| Vertical clip | `en/video/hushpane-9x16.mp4` | TikTok, Reels, Shorts | 1080x1920, 21.5 s |
+| Wide clip | `en/video/hushpane-16x9.mp4` | YouTube, store video link | 1920x1080, 21.5 s |
+
+## Dựng lại ảnh và clip từ code
+
+Chạy từ gốc repo, cần ffmpeg cho clip. File mp4 không commit vào git.
 
 ```bash
 npm run build
@@ -24,32 +48,3 @@ node studio/brand/store.mjs
 node studio/release/v2.0.0/images.mjs
 node studio/release/v2.0.0/video.mjs
 ```
-
-File mp4 không commit vào git, dựng lại bằng lệnh trên.
-
-## Checklist phát hành
-
-1. [ ] Reload bản mới trong `chrome://extensions` và thử trên Google Chat thật: menu Nhắc hiện đủ, bấm trong menu và bấm nhãn thẻ không mở chat, khung chat không có nhãn Xong lạc chỗ, bộ lọc mới trong bảng bên.
-2. [ ] Quyết định tên (xem Rủi ro bên dưới).
-3. [ ] Push nhánh `release/1.1.0`, mở PR vào `main`, đợi CI xanh.
-4. [ ] Merge, tạo tag `v2.0.0`, push tag. CI tạo draft release kèm file zip.
-5. [ ] Xem lại draft release, bấm Publish.
-6. [ ] Upload clip 16:9 lên YouTube để lấy link.
-7. [ ] Chrome Web Store Developer Console: upload zip, dán text `en` làm mặc định và `vi` cho tiếng Việt, upload ảnh store, dán link video, điền Privacy practices.
-8. [ ] Submit và chờ duyệt.
-9. [ ] Sau khi được duyệt: thay `[LINK]` trong `posts.md`, đổi avatar và banner, đăng bài.
-
-Zip làm tại máy: `npm run pack`, ra `hushpane-v2.0.0.zip` với `manifest.json` ở gốc.
-
-## Rủi ro cần biết trước khi submit
-
-- **Tên Hushpane đã có một sản phẩm phần mềm khác dùng** (ghi trong `studio/RENAME_RESEARCH.md`). Chưa tra cứu nhãn hiệu.
-- **Tên có chữ Google Chat** có thể bị store từ chối theo quy định thương hiệu của Google. Phương án dự phòng: `Hushpane - Blur & Organize Chat`.
-- **Google đổi giao diện Chat** có thể làm một phần tính năng ngừng chạy.
-
-## Chưa kiểm chứng
-
-- Google Chat giao diện tiếng Việt.
-- Cmd+Shift+K trên máy Mac thật.
-- Side panel trên Chat thật (công cụ tự động không bấm vào được, mới test trên trang giả).
-- Kích thước banner theo quy chuẩn mới nhất của X, Facebook, YouTube: dùng kích thước phổ biến, chưa đối chiếu trang trợ giúp của từng nền tảng.
