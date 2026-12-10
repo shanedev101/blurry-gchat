@@ -18,6 +18,11 @@ const page = `<!doctype html><html><head><title>Name 1 - Chat</title></head><bod
   <div>${row('a', 'Name 1')}${row('b', 'Name 2')}</div>
   <div data-is-message="true"><img class="hy2WD" src="${PIXEL}" width="16" height="16">
     <span class="njhDLd">Sender</span><div class="DTp27d">message text</div></div>
+  <header><div class="E2XEef"><img src="${PIXEL}" width="16" height="16"></div></header>
+  <div role="heading"><div class="PAn4gd">Monday</div></div>
+  <div jsname="Ne3sFf"><div class="PAn4gd">A was invited by B</div></div>
+  <p class="umD8Td">A, welcome to your new space</p>
+  <div jsname="vqSOlc"><button>Okay, thanks</button></div>
 </body></html>`;
 
 const TARGETS: Record<string, string> = {
@@ -45,18 +50,55 @@ async function wantMode(chat: Page, selector: string, mode: string, label: strin
       async () => {
         const s = await chat.locator(selector).first().evaluate(look);
         last = s;
-        if (mode === 'off') return s.filter === 'none' && s.visibility === 'visible' && s.opacity === '1';
-        if (mode === 'blur') return s.filter.startsWith('blur(') && s.filter !== 'blur(0px)' && s.visibility === 'visible';
+        if (mode === 'off')
+          return s.filter === 'none' && s.visibility === 'visible' && s.opacity === '1';
+        if (mode === 'blur')
+          return (
+            s.filter.startsWith('blur(') && s.filter !== 'blur(0px)' && s.visibility === 'visible'
+          );
         return s.visibility === 'hidden' || s.opacity === '0' || s.display === 'none';
       },
       { timeout: LIMIT_MS, intervals: [25], message: label }
     )
     .toBe(true)
-    .then(() => true, () => false);
-  if (!ok) throw new Error(label + ' did not reach ' + mode + '; page shows ' + JSON.stringify(last) + ' body=' + (await chat.evaluate(() => document.body.className + ' kids=' + [...document.body.children].map((e) => e.tagName + '#' + e.id + ':' + getComputedStyle(e).filter + ':' + (e.textContent || '').slice(0, 12)).join(' | '))));
+    .then(
+      () => true,
+      () => false
+    );
+  if (!ok)
+    throw new Error(
+      label +
+        ' did not reach ' +
+        mode +
+        '; page shows ' +
+        JSON.stringify(last) +
+        ' body=' +
+        (await chat.evaluate(
+          () =>
+            document.body.className +
+            ' kids=' +
+            [...document.body.children]
+              .map(
+                (e) =>
+                  e.tagName +
+                  '#' +
+                  e.id +
+                  ':' +
+                  getComputedStyle(e).filter +
+                  ':' +
+                  (e.textContent || '').slice(0, 12)
+              )
+              .join(' | ')
+        ))
+    );
 }
 
-async function openPanel(context: BrowserContext, extensionId: string, chat: Page, separate: boolean) {
+async function openPanel(
+  context: BrowserContext,
+  extensionId: string,
+  chat: Page,
+  separate: boolean
+) {
   const url = `chrome-extension://${extensionId}/popup.html`;
   const panel = await context.newPage();
   await panel.goto(url);
@@ -80,7 +122,17 @@ for (const separate of [false, true]) {
     extensionId,
     seed,
   }) => {
-    await seed({ 'gcp-lang': 'en', 'gcp-settings': { namesMode: 'off', previewMode: 'off', avatarsMode: 'off', chatNamesMode: 'off', chatMode: 'off', chatAvatarsMode: 'off' } });
+    await seed({
+      'gcp-lang': 'en',
+      'gcp-settings': {
+        namesMode: 'off',
+        previewMode: 'off',
+        avatarsMode: 'off',
+        chatNamesMode: 'off',
+        chatMode: 'off',
+        chatAvatarsMode: 'off',
+      },
+    });
     await context.route('https://chat.google.com/**', (r) =>
       r.fulfill({ contentType: 'text/html; charset=utf-8', body: page })
     );
@@ -104,13 +156,58 @@ for (const separate of [false, true]) {
   });
 }
 
+test('system lines, suggested replies and the header picture follow their setting', async ({
+  context,
+  extensionId,
+  seed,
+}) => {
+  await seed({
+    'gcp-lang': 'en',
+    'gcp-settings': { chatNamesMode: 'off', chatMode: 'off', chatAvatarsMode: 'off' },
+  });
+  await context.route('https://chat.google.com/**', (r) =>
+    r.fulfill({ contentType: 'text/html; charset=utf-8', body: page })
+  );
+  const chat = await context.newPage();
+  await chat.goto('https://chat.google.com/app/home');
+  await chat.waitForSelector('html[data-gcp-ready]');
+  const panel = await openPanel(context, extensionId, chat, false);
+
+  const cases: [string, string[]][] = [
+    ['chatNamesMode', ['[jsname="Ne3sFf"] .PAn4gd', '.umD8Td']],
+    ['chatMode', ['[jsname="Ne3sFf"] .PAn4gd', '.umD8Td', '[jsname="vqSOlc"]']],
+    ['chatAvatarsMode', ['header .E2XEef']],
+  ];
+  for (const [group, selectors] of cases) {
+    for (const mode of ['blur', 'hide', 'off']) {
+      await panel.locator(`#${group} .seg[data-val="${mode}"]`).click();
+      for (const selector of selectors)
+        await wantMode(chat, selector, mode, group + ' ' + selector);
+    }
+  }
+  // Date headings stay readable.
+  await panel.locator('#chatMode .seg[data-val="hide"]').click();
+  await wantMode(chat, '.DTp27d', 'hide', 'message');
+  await wantMode(chat, '[role="heading"] .PAn4gd', 'off', 'date');
+});
+
 for (const separate of [false, true]) {
   test(`meeting, whole-page blur, master switch and blur strength apply by themselves (${separate ? 'own window' : 'behind a tab'})`, async ({
     context,
     extensionId,
     seed,
   }) => {
-    await seed({ 'gcp-lang': 'en', 'gcp-settings': { namesMode: 'off', previewMode: 'off', avatarsMode: 'off', chatNamesMode: 'off', chatMode: 'off', chatAvatarsMode: 'off' } });
+    await seed({
+      'gcp-lang': 'en',
+      'gcp-settings': {
+        namesMode: 'off',
+        previewMode: 'off',
+        avatarsMode: 'off',
+        chatNamesMode: 'off',
+        chatMode: 'off',
+        chatAvatarsMode: 'off',
+      },
+    });
     await context.route('https://chat.google.com/**', (r) =>
       r.fulfill({ contentType: 'text/html; charset=utf-8', body: page })
     );
@@ -130,14 +227,27 @@ for (const separate of [false, true]) {
     await timed('meeting on', () => panel.locator('#meeting-toggle').click(), 'blur');
     await timed('meeting off', () => panel.locator('#meeting-toggle').click(), 'off');
 
-    await timed('whole page blur on', () => panel.locator('#row-panic').click(), 'blur', 'body > div:not(#gcp-indicator)');
-    await timed('whole page blur off', () => panel.locator('#row-panic').click(), 'off', 'body > div:not(#gcp-indicator)');
+    await timed(
+      'whole page blur on',
+      () => panel.locator('#row-panic').click(),
+      'blur',
+      'body > div:not(#gcp-indicator)'
+    );
+    await timed(
+      'whole page blur off',
+      () => panel.locator('#row-panic').click(),
+      'off',
+      'body > div:not(#gcp-indicator)'
+    );
 
     await panel.locator('#chatMode .seg[data-val="blur"]').click();
     await wantMode(chat, msg, 'blur', 'chat blur set');
     await panel.locator('#blurIntensity').fill('9');
     await expect
-      .poll(() => chat.locator(msg).evaluate((el) => getComputedStyle(el).filter), { timeout: LIMIT_MS, message: 'blur strength' })
+      .poll(() => chat.locator(msg).evaluate((el) => getComputedStyle(el).filter), {
+        timeout: LIMIT_MS,
+        message: 'blur strength',
+      })
       .toBe('blur(9px)');
 
     await panel.locator('.master').click();

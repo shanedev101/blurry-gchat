@@ -89,6 +89,30 @@ body.gcp-chat-names-blur.gcp-hover-reveal :is(.njhDLd, [data-gcp-el='chat-title'
     opacity 0.12s ease;
 }
 
+/* ---
+   SYSTEM LINES AND SUGGESTED REPLIES (live DOM, 2026-12-10)
+   [jsname="Ne3sFf"] .PAn4gd - "A was invited by B"; date headings have no such parent.
+   .umD8Td - welcome line with your name. [jsname="vqSOlc"] - suggested replies.
+   --- */
+
+body.gcp-chat-names-blur :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td),
+body.gcp-chat-blur :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td, [jsname='vqSOlc']) {
+  filter: blur(var(--gcp-blur));
+  opacity: var(--gcp-opacity);
+}
+
+body.gcp-chat-names-hide :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td),
+body.gcp-chat-hide :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td, [jsname='vqSOlc']) {
+  visibility: hidden !important;
+}
+
+body.gcp-chat-names-blur.gcp-hover-reveal :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td):hover,
+body.gcp-chat-blur.gcp-hover-reveal
+  :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td, [jsname='vqSOlc']):hover {
+  filter: blur(0) !important;
+  opacity: 1 !important;
+}
+
 /* The open chat's title shows the alias in place of the real name. */
 [data-gcp-alias] {
   font-size: 0 !important;
@@ -104,12 +128,12 @@ body.gcp-chat-names-blur.gcp-hover-reveal :is(.njhDLd, [data-gcp-el='chat-title'
    .hy2WD - avatar in open chat (may change with Google updates)
    --- */
 
-body.gcp-chat-avatars-blur .hy2WD {
+body.gcp-chat-avatars-blur :is(.hy2WD, header .E2XEef) {
   filter: blur(var(--gcp-blur)) !important;
   opacity: var(--gcp-opacity);
 }
 
-body.gcp-chat-avatars-hide .hy2WD {
+body.gcp-chat-avatars-hide :is(.hy2WD, header .E2XEef) {
   opacity: 0 !important;
   pointer-events: none;
 }
