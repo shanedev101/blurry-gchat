@@ -11,7 +11,7 @@ Blur or hide names, messages and photos in Google Chat, so people beside you can
 ## Detailed description
 
 ```text
-Hushpane blurs or hides names, messages and photos in Google Chat, so people next to you or watching your shared screen cannot read them.
+Hushpane does two things for Google Chat: it blurs or hides names, messages and photos so people next to you or watching your shared screen cannot read them, and it helps you stay on top of conversations with pins, tags, reminders and filters.
 
 In a coffee shop, on a call or while recording a demo, you decide what stays visible.
 
@@ -22,14 +22,14 @@ COVER WHAT YOU WANT
 • Point at anything blurred to read it.
 
 BEFORE YOU SHARE YOUR SCREEN
-• Meeting mode: one button covers everything and turns hover reveal off.
+• Screen sharing: Chat covers itself while you present in Google Meet. For Zoom or Teams, one button covers everything.
 • Cover automatically when you leave the window (optional).
 • Ctrl/Cmd + Shift + P blurs the whole page instantly.
 
 LET NOTHING SLIP
 • Pin what matters, add tags, give conversations your own names.
 • Mark one Done and it fades until there is new activity.
-• Set a reminder for 1 hour, 3 hours, tomorrow or Monday. The number due shows on the toolbar icon.
+• Set a reminder for 1 hour, 3 hours, tomorrow or Monday. It rings like an alarm until you open it, snooze it or turn it off, even if you are on another tab.
 • Filter in the side panel: All, Pinned, Come back, Not done, or any tag.
 • Ctrl/Cmd + Shift + K jumps to any conversation by name or #tag.
 
@@ -48,7 +48,7 @@ Hushpane is an independent extension and is not affiliated with Google. Google C
 
 ```text
 • New name and new look: Hushpane.
-• Meeting mode and cover on leave.
+• Auto cover while presenting in Meet, and cover on leave.
 • Done, reminders, filters and a quick switcher.
 • Redesigned side panel filters with counts and a how-to section.
 • Vietnamese interface.

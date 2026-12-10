@@ -7,7 +7,7 @@ Replace `[LINK]` with the Chrome Web Store link once the new version is approved
 Use `images/post-1080x1080.png`.
 
 ```text
-Sharing your screen with Google Chat open? Hushpane blurs names and messages, and one button covers everything. Point to peek. Open source, nothing leaves your device.
+Sharing your screen with Google Chat open? Hushpane blurs names and messages, and lets you pin and tag chats. One button covers everything. Open source, nothing leaves your device.
 [LINK]
 ```
 
@@ -16,9 +16,9 @@ Sharing your screen with Google Chat open? Hushpane blurs names and messages, an
 ```text
 Your work chat is more visible than you think: on a train, in a coffee shop, in the middle of a screen share.
 
-Hushpane is a Chrome extension that blurs names, messages and photos in Google Chat.
+Hushpane is a Chrome extension that blurs names, messages and photos in Google Chat, and helps you manage conversations with pins and tags.
 • Point at anything to read it
-• Meeting mode covers everything with one button
+• Covers itself while you present in Google Meet
 • Pin, remind and filter so nothing slips
 
 Open source. No data leaves your device.
@@ -38,20 +38,20 @@ Can the person next to you read your messages? 👀 Blur Google Chat with one Ch
 
 Use `video/hushpane-16x9.mp4`. This YouTube link also goes in the Chrome Web Store video field.
 
-- Title: `Hushpane: blur names and messages in Google Chat`
+- Title: `Hushpane: blur, pin and tag chats in Google Chat`
 - Description:
 
 ```text
-Hushpane blurs or hides names, messages and photos in Google Chat, with a meeting mode for screen sharing, plus pins, reminders and filters.
+Hushpane blurs or hides names, messages and photos in Google Chat, covered automatically while you present in Meet, plus pins, reminders and filters.
 Install: [LINK]
 The video uses made-up data.
 ```
 
 ## Product Hunt
 
-- Tagline: `Blur Google Chat before someone reads it`
+- Tagline: `Blur, pin and tag your Google Chat conversations`
 - First comment:
 
 ```text
-I built Hushpane because my work chat was readable by anyone sitting next to me. It blurs names, messages and photos, has a one-button meeting mode, and keeps everything on your device. It is open source. I would love to hear what you would cover next.
+I built Hushpane because my work chat was readable by anyone sitting next to me. It blurs names, messages and photos, covers itself while I present in Meet, and keeps everything on your device. It is open source. I would love to hear what you would cover next.
 ```

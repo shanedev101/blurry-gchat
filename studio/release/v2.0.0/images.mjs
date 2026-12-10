@@ -7,6 +7,7 @@ import { chromium } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { mark, symbol, COLOURS } from '../../brand/mark.mjs';
 import { FONT_CSS } from '../../brand/scene.mjs';
+import { assertLinesFit, lines } from '../../brand/lines.mjs';
 
 const here = 'studio/release/v2.0.0';
 const { NAVY, FOG, SILVER } = COLOURS;
@@ -15,8 +16,16 @@ const png = (path) => `data:image/png;base64,${readFileSync(path).toString('base
 const MARK = svgUri(mark({ dark: false }));
 
 const COPY = {
-  vi: { head: 'Che tên và tin nhắn trong Google Chat', sub: 'Làm mờ hoặc ẩn. Một nút che hết trước khi chia sẻ màn hình.', foot: 'Tiện ích Chrome. Mã nguồn mở. Dữ liệu ở lại máy bạn.' },
-  en: { head: 'Cover names and messages in Google Chat', sub: 'Blur or hide them. One button covers everything before you share your screen.', foot: 'Chrome extension. Open source. Your data stays on your device.' },
+  vi: {
+    head: ['Che tin nhắn, ghim và gắn thẻ', 'trong Google Chat'],
+    sub: ['Làm mờ khi có người nhìn vào.', 'Ghim, gắn thẻ và nhắc việc để không sót cuộc nào.'],
+    foot: ['Tiện ích Chrome. Mã nguồn mở. Dữ liệu ở lại máy bạn.'],
+  },
+  en: {
+    head: ['Blur, pin and tag', 'your Google Chat'],
+    sub: ['Blur them from prying eyes.', 'Pin, tag and set reminders so nothing slips.'],
+    foot: ['Chrome extension. Open source. Your data stays on your device.'],
+  },
 };
 
 const page = (w, h, body) => `<!doctype html><html><body style="margin:0;width:${w}px;height:${h}px;overflow:hidden;background:${NAVY};color:${FOG};font-family:BVP,Arial,sans-serif"><style>${FONT_CSS}</style>${body}</body></html>`;
@@ -24,21 +33,22 @@ const page = (w, h, body) => `<!doctype html><html><body style="margin:0;width:$
 /** Mark, name and statement in one row, centred, so platform crops keep it. */
 const banner = (c, w, h, size) => page(w, h, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:${size * 0.5}px">
   <img src="${MARK}" width="${size * 2.2}" height="${size * 2.2}">
-  <div style="max-width:${size * 13}px"><div style="font-size:${size}px;font-weight:600;line-height:1.1">Hushpane</div>
-  <div style="font-size:${size * 0.48}px;margin-top:${size * 0.2}px;line-height:1.35">${c.head}</div>
-  <div style="font-size:${size * 0.3}px;margin-top:${size * 0.15}px;color:${SILVER};line-height:1.4">${c.sub}</div></div></div>`);
+  <div><div style="font-size:${size}px;font-weight:600;line-height:1.1">Hushpane</div>
+  <div style="font-size:${size * 0.48}px;margin-top:${size * 0.2}px;line-height:1.35">${lines(c.head)}</div>
+  <div style="font-size:${size * 0.3}px;margin-top:${size * 0.15}px;color:${SILVER};line-height:1.4">${lines(c.sub)}</div></div></div>`);
 
 const post = (c, w, h, shot) => page(w, h, `<div style="height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 64px;gap:${h > w ? 64 : 36}px">
   <div style="display:flex;align-items:center;gap:20px"><img src="${MARK}" width="80" height="80"><span style="font-size:40px;font-weight:600">Hushpane</span></div>
-  <div style="font-size:${h > w ? 76 : 56}px;font-weight:600;line-height:1.2">${c.head}</div>
+  <div style="font-size:${h > w ? 68 : 58}px;font-weight:600;line-height:1.25">${lines(c.head)}</div>
   <img src="${shot}" style="width:100%;border-radius:16px">
-  <div style="font-size:28px;color:${SILVER};line-height:1.45">${c.foot}</div></div>`);
+  <div style="font-size:28px;color:${SILVER};line-height:1.45">${lines(c.foot)}</div></div>`);
 
 const browser = await chromium.launch();
 async function shoot(html, width, height, path) {
   const p = await browser.newPage({ viewport: { width, height } });
   await p.setContent(html);
   await p.evaluate(() => document.fonts.ready);
+  await assertLinesFit(p, path);
   await p.screenshot({ path });
   await p.close();
 }
@@ -53,7 +63,7 @@ for (const [lang, c] of Object.entries(COPY)) {
   await shoot(banner(c, 1640, 624, 104), 1640, 624, `${dir}/cover-facebook-1640x624.png`);
   // YouTube keeps only the central 1546x423 on small screens.
   await shoot(banner(c, 2560, 1440, 100), 2560, 1440, `${dir}/banner-youtube-2560x1440.png`);
-  const shot = png(`studio/brand/kit-v2.0/store/${lang}/screenshot-1.png`);
+  const shot = png(`studio/brand/kit-v2.0/store/${lang}/screenshot-3.png`);
   await shoot(post(c, 1080, 1080, shot), 1080, 1080, `${dir}/post-1080x1080.png`);
   await shoot(post(c, 1080, 1920, shot), 1080, 1920, `${dir}/story-1080x1920.png`);
 }

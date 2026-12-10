@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mark, COLOURS } from '../../brand/mark.mjs';
 import { COPY, FONT_CSS, chatPage } from '../../brand/scene.mjs';
+import { assertLinesFit, lines } from '../../brand/lines.mjs';
 
 const here = 'studio/release/v2.0.0';
 const dist = fileURLToPath(new URL('../../../dist', import.meta.url));
@@ -20,20 +21,20 @@ const FADE = 0.35;
 
 const LINES = {
   vi: {
-    open: 'Người ngồi cạnh đang đọc được tin nhắn của bạn?',
-    blur: 'Bật Hushpane, tên và tin nhắn mờ đi ngay.',
-    hover: 'Cần đọc? Rê chuột vào là hiện.',
-    meeting: 'Sắp chia sẻ màn hình? Bấm một nút, che hết.',
-    filter: 'Ghim, nhắc việc và lọc để không sót cuộc nào.',
-    cta: 'Mã nguồn mở. Dữ liệu không rời máy bạn.',
+    open: ['Người ngồi cạnh đang đọc', 'được tin nhắn của bạn?'],
+    blur: ['Bật Hushpane, tên và', 'tin nhắn mờ đi ngay.'],
+    hover: ['Cần đọc?', 'Rê chuột vào là hiện.'],
+    meeting: ['Sắp chia sẻ màn hình?', 'Bấm một nút, che hết.'],
+    filter: ['Ghim, gắn thẻ và nhắc việc', 'để không sót cuộc nào.'],
+    cta: ['Che tin nhắn. Quản lý cuộc trò chuyện.', 'Mã nguồn mở, dữ liệu không rời máy bạn.'],
   },
   en: {
-    open: 'Can the person next to you read your messages?',
-    blur: 'Turn on Hushpane and names and messages blur at once.',
-    hover: 'Need to read one? Just point at it.',
-    meeting: 'About to share your screen? One button covers it all.',
-    filter: 'Pin, remind and filter so nothing slips.',
-    cta: 'Open source. Your data never leaves your device.',
+    open: ['Can the person next to you', 'read your messages?'],
+    blur: ['Turn on Hushpane and', 'your chat blurs at once.'],
+    hover: ['Need to read one?', 'Just point at it.'],
+    meeting: ['About to share your screen?', 'One button covers it all.'],
+    filter: ['Pin, tag and set reminders', 'so nothing slips.'],
+    cta: ['Blur your chats. Keep them organized.', 'Open source, nothing leaves your device.'],
   },
 };
 /** Seconds each scene stays, long enough to read its caption. */
@@ -118,14 +119,14 @@ function stage(lang, shots, w, h) {
         return `<section id="s${i}"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:0 90px;text-align:center">
           <img src="data:image/svg+xml;utf8,${encodeURIComponent(mark({ dark: false }))}" width="300" height="300">
           <div style="font-size:110px;font-weight:600">Hushpane</div>
-          <div style="font-size:46px;color:${SILVER};line-height:1.4">${LINES[lang][n]}</div></div></section>`;
+          <div style="font-size:46px;color:${SILVER};line-height:1.4">${lines(LINES[lang][n])}</div></div></section>`;
       }
       const { shot, at } = shots[n];
       // The pointer sits on the revealed message, in the same coordinates as the 700px wide shot.
       const pointer = at
         ? `<svg width="44" height="44" viewBox="0 0 24 24" style="position:absolute;left:${((at.x + 150) / 700) * 100}%;top:${((at.y + 10) / 520) * 100}%"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#000" stroke="#fff" stroke-width="1.5"/></svg>`
         : '';
-      return `<section id="s${i}"><div style="position:absolute;${caption};display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;line-height:1.28">${LINES[lang][n]}</div>
+      return `<section id="s${i}"><div style="position:absolute;${caption};display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;line-height:1.28"><div>${lines(tall ? LINES[lang][n] : [LINES[lang][n].join(' ')])}</div></div>
         <div style="position:absolute;${imageBox};display:flex;align-items:center;justify-content:center"><div class="zoom" style="position:relative;max-width:100%;max-height:100%">
         <img src="${shot}" style="display:block;${n === 'filter' ? `height:${tall ? 960 : 790}px;` : `width:${tall ? 1000 : 1060}px;`}border-radius:20px">${pointer}</div></div></section>`;
     })
@@ -159,6 +160,7 @@ for (const lang of Object.keys(LINES)) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.setContent(html);
     await page.evaluate(() => document.fonts.ready);
+    await assertLinesFit(page, `${lang}/${name}`, 60);
     const total = Math.round(seconds * FPS);
     for (let i = 0; i < total; i++) {
       await page.evaluate((s) => window.seek(s), i / FPS);

@@ -11,7 +11,7 @@ Làm mờ hoặc ẩn tên, tin nhắn và ảnh trong Google Chat để ngườ
 ## Mô tả chi tiết
 
 ```text
-Hushpane làm mờ hoặc ẩn tên, tin nhắn và ảnh trong Google Chat, để người ngồi cạnh hoặc người đang xem màn hình bạn chia sẻ không đọc được.
+Hushpane làm hai việc cho Google Chat: che tên, tin nhắn và ảnh để người ngồi cạnh hoặc người đang xem màn hình bạn chia sẻ không đọc được, và giúp bạn quản lý cuộc trò chuyện bằng ghim, thẻ, nhắc việc và bộ lọc.
 
 Ở quán cà phê, đang họp hay đang quay video hướng dẫn, bạn quyết định cái gì được nhìn thấy.
 
@@ -22,14 +22,14 @@ CHE NHỮNG GÌ BẠN MUỐN
 • Rê chuột vào chỗ mờ để đọc nhanh.
 
 TRƯỚC KHI CHIA SẺ MÀN HÌNH
-• Chế độ họp: một nút che hết và tắt rê chuột để xem.
+• Chia sẻ màn hình: Chat tự được che khi bạn trình bày trong Google Meet. Với Zoom hay Teams, một nút che hết.
 • Tự che khi bạn chuyển sang cửa sổ khác (tùy chọn).
 • Ctrl/Cmd + Shift + P làm mờ cả trang ngay lập tức.
 
 KHÔNG SÓT CUỘC TRÒ CHUYỆN NÀO
 • Ghim cuộc quan trọng, gắn thẻ, đặt tên riêng.
 • Đánh dấu Xong: cuộc đó mờ đi cho đến khi có tin mới.
-• Nhắc lại sau 1 giờ, 3 giờ, sáng mai hoặc thứ Hai. Số việc đến hạn hiện trên biểu tượng tiện ích.
+• Nhắc lại sau 1 giờ, 3 giờ, sáng mai hoặc thứ Hai. Đến giờ sẽ nhắc như báo thức đến khi bạn mở, hoãn hoặc tắt, kể cả khi bạn đang ở tab khác.
 • Bộ lọc trong bảng bên: Tất cả, Đã ghim, Cần quay lại, Chưa xong, hoặc theo thẻ.
 • Ctrl/Cmd + Shift + K chuyển nhanh đến cuộc bất kỳ theo tên hoặc #thẻ.
 
@@ -48,7 +48,7 @@ Hushpane là tiện ích độc lập, không liên kết với Google. Google C
 
 ```text
 • Tên mới và giao diện mới: Hushpane.
-• Chế độ họp và tự che khi rời cửa sổ.
+• Tự che khi trình bày trong Meet và khi rời cửa sổ.
 • Đánh dấu Xong, đặt nhắc việc, lọc và chuyển nhanh.
 • Bộ lọc mới trong bảng bên, kèm số đếm và mục Hướng dẫn.
 • Giao diện tiếng Việt.

@@ -14,10 +14,18 @@ export const FONT_CSS = [400, 500, 600]
   )
   .join('');
 
+/** The two founders open the list in every image, as a small signature. */
+const FOUNDER_HUES = ['#2e4256', '#76918f'];
+
 export const COPY = {
   vi: {
-    head: 'Che tên và tin nhắn trong Google Chat',
-    sub: 'Làm mờ hoặc ẩn tên, tin nhắn và ảnh. Một nút che hết trước khi chia sẻ màn hình.',
+    founders: [
+      ['Đình Sang', 'Bản mới lên sóng rồi nhé'],
+      ['Thùy Dương', 'Ảnh quảng bá đẹp đó'],
+    ],
+    head: ['Che tin nhắn, ghim và gắn thẻ', 'trong Google Chat'],
+    sub: ['Làm mờ tên, tin nhắn và ảnh khi có người nhìn vào.', 'Ghim, gắn thẻ và nhắc việc để không sót cuộc nào.'],
+    tile: ['Che tin nhắn,', 'ghim và gắn thẻ'],
     caps: [
       'Che tên, tin nhắn và ảnh trong danh sách và cuộc trò chuyện',
       'Một nút che hết trước khi chia sẻ màn hình',
@@ -33,7 +41,7 @@ export const COPY = {
       ['Dự án Mùa Xuân', 'Đã cập nhật tiến độ'],
       ['Quốc Bảo', 'Để mình xem lại'],
       ['Nhóm vận hành', 'Ca tối ổn định'],
-      ['Ngọc Lan', 'Hẹn gặp lại sau'],
+      ['Hải Yến', 'Hẹn gặp lại sau'],
     ],
     alias: ['Khách A', 'Khách B'],
     tags: ['bán hàng', 'gấp'],
@@ -41,8 +49,13 @@ export const COPY = {
     ask: 'khách',
   },
   en: {
-    head: 'Cover names and messages in Google Chat',
-    sub: 'Blur or hide names, messages and photos. One button covers everything before you share your screen.',
+    founders: [
+      ['Đình Sang', 'The new version is live'],
+      ['Thùy Dương', 'Love the new images'],
+    ],
+    head: ['Blur, pin and tag', 'your Google Chat'],
+    sub: ['Blur names, messages and photos from prying eyes.', 'Pin, tag and set reminders so nothing slips.'],
+    tile: ['Blur, pin', 'and tag chats'],
     caps: [
       'Cover names, messages and photos in the list and the open chat',
       'One button covers everything before you share your screen',
@@ -72,11 +85,11 @@ const HUES = ['#4d6781', '#76918f', '#8a7a9e', '#9a7f6a', '#5f8a74', '#7a869a', 
 const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 
 /** A sidebar row with the structure of the real page (names in bdi, nine levels deep). */
-function row(i, [name, text]) {
-  return `<span role="listitem" class="IL9EXe PL5Wwe dHI9xe" data-starred="false" data-group-id="space/${'abcdefgh'[i]}" data-display-timestamp="1000"
+function row(id, hue, [name, text]) {
+  return `<span role="listitem" class="IL9EXe PL5Wwe dHI9xe" data-starred="false" data-group-id="space/${id}" data-display-timestamp="1000"
     style="display:block;position:relative;height:48px;width:260px;box-sizing:border-box">
     <div class="fh7VDd"><div class="LoYJxb" role="link"><div class="Eb3cg"><div class="ajDw2c" style="display:flex;align-items:center;gap:10px;padding:8px 12px">
-    <div class="E2XEef"><div class="SwwApf qkl0pe" style="width:32px;height:32px;border-radius:50%;background:${HUES[i]};color:#fff;display:grid;place-items:center;font-size:13px;overflow:hidden">${name[0]}<img class="iiJ4W" src="${PIXEL}" style="display:none"></div></div>
+    <div class="E2XEef"><div class="SwwApf qkl0pe" style="width:32px;height:32px;border-radius:50%;background:${hue};color:#fff;display:grid;place-items:center;font-size:13px;overflow:hidden">${name[0]}<img class="iiJ4W" src="${PIXEL}" style="display:none"></div></div>
     <div class="JwR1Pc" style="min-width:0"><div class="wzx93"><span class="t5F5nf NXfF8b ojqkvd" role="presentation" style="display:block">
     <span class="yue6if jy2fzc" role="presentation" style="display:block;font-weight:600;font-size:14px"><bdi>${name}</bdi></span>
     <span class="cPjwNc" role="presentation" style="display:block;font-size:12px;color:#4d6781">${text}</span></span></div></div>
@@ -94,7 +107,7 @@ export function chatPage(c, current = 0) {
   return `<!doctype html><html><head><meta charset="utf-8"><title>${name} - Chat</title></head>
   <body style="margin:0;font-family:BVP,Arial,sans-serif;background:#fff;color:#131b23;display:flex;height:100vh">
   <style>${FONT_CSS}</style>
-  <div class="Y2L8Ee" style="width:260px;background:#f1f3f5;border-right:1px solid #d3dae1;padding-top:12px">${c.people.map((p, i) => row(i, p)).join('')}</div>
+  <div class="Y2L8Ee" style="width:260px;background:#f1f3f5;border-right:1px solid #d3dae1;padding-top:12px">${c.founders.map((p, i) => row(`founder-${i}`, FOUNDER_HUES[i], p)).join('')}${c.people.map((p, i) => row('abcdefgh'[i], HUES[i], p)).join('')}</div>
   <main style="flex:1;padding:28px 36px">
     <div class="FKiqKb" style="margin-bottom:24px;border-bottom:1px solid #d3dae1;padding-bottom:16px"><div class="EK9Mqd"><span class="YtEe7c GVSFtd"><span class="nk7hB Pa7Iqd NXfF8b" role="presentation">
       <span class="wWf0Bc ojqkvd" style="font-size:22px"><bdi>${name}</bdi></span></span></span></div></div>

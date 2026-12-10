@@ -12,7 +12,9 @@ Làm theo thứ tự. Quy trình chung cho mọi phiên bản nằm ở `RELEASI
 Mở `chrome://extensions`, reload Hushpane (thư mục `dist` sau `npm run build`), tải lại tab Chat.
 
 - [ ] Bấm một hàng trên Home và trên sidebar đều mở được chat.
+- [ ] Vào một cuộc Meet thử, bấm trình bày màn hình: Chat tự che. Dừng trình bày: Chat tự bỏ che.
 - [ ] Menu Nhắc hiện đủ 5 lựa chọn, chọn xong không mở chat.
+- [ ] Đến giờ nhắc: có thông báo hệ thống và lời nhắc trong Chat, bấm vào thì mở đúng cuộc trò chuyện. Không bấm gì thì 5 phút sau nhắc lại; nút 10 phút nữa và Tắt hoạt động.
 - [ ] Bấm nhãn thẻ thì gỡ thẻ, không mở chat.
 - [ ] Trong khung chat không có nhãn Xong nằm cạnh tên người gửi.
 - [ ] Bảng bên: bộ lọc, tìm kiếm, nút Hiện tất cả chạy đúng.

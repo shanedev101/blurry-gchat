@@ -9,7 +9,7 @@ Dùng ảnh `images/post-1080x1080.png`.
 ```text
 Đang ngồi quán cà phê mà người bàn bên đọc được hết tin nhắn công việc của bạn?
 
-Hushpane là tiện ích Chrome làm mờ tên, tin nhắn và ảnh trong Google Chat.
+Hushpane là tiện ích Chrome để che và quản lý Google Chat: làm mờ tên, tin nhắn, ảnh, ghim và gắn thẻ cuộc quan trọng.
 • Rê chuột vào là đọc được
 • Một nút che hết trước khi chia sẻ màn hình
 • Ghim, nhắc việc và lọc để không sót cuộc nào
@@ -21,7 +21,7 @@ Mã nguồn mở, dữ liệu không rời máy bạn.
 ## X / Threads
 
 ```text
-Che tên và tin nhắn trong Google Chat trước khi người khác kịp đọc. Rê chuột để xem, một nút che hết khi chia sẻ màn hình. Mã nguồn mở, không gửi dữ liệu đi đâu.
+Che tin nhắn, ghim và gắn thẻ trong Google Chat. Rê chuột để xem, một nút che hết khi chia sẻ màn hình. Mã nguồn mở, không gửi dữ liệu đi đâu.
 [LINK]
 ```
 
@@ -38,11 +38,11 @@ Người ngồi cạnh đang đọc tin nhắn của bạn? 👀 Làm mờ Googl
 
 Dùng `video/hushpane-16x9.mp4`. Link YouTube này cũng dùng cho ô video trên Chrome Web Store.
 
-- Tiêu đề: `Hushpane: làm mờ tên và tin nhắn trong Google Chat`
+- Tiêu đề: `Hushpane: che tin nhắn, ghim và gắn thẻ trong Google Chat`
 - Mô tả:
 
 ```text
-Hushpane làm mờ hoặc ẩn tên, tin nhắn và ảnh trong Google Chat, có chế độ họp trước khi chia sẻ màn hình, kèm ghim, nhắc việc và bộ lọc.
+Hushpane làm mờ hoặc ẩn tên, tin nhắn và ảnh trong Google Chat, tự che khi bạn trình bày trong Meet, kèm ghim, nhắc việc và bộ lọc.
 Cài đặt: [LINK]
 Hình trong video là dữ liệu mẫu.
 ```
