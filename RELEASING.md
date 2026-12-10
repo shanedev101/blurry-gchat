@@ -92,6 +92,9 @@ Once the GitHub Release is published:
    - re-check it against the actual shipped feature set first; see
      [studio/ARCHITECTURE.md → Known drift](studio/ARCHITECTURE.md#8-known-drift-docs-vs-code)
      for the kind of thing to catch.
+   - if a permission or a site was added or removed, search the store text,
+     README and PRIVACY.md for claims that are now false (such as which sites
+     the extension runs on).
 5. Retake screenshots if the panel UI changed since the last set was
    captured - an outdated screenshot (wrong branding, missing sections) is
    worse than none.
