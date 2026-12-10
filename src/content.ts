@@ -22,6 +22,7 @@ import {
   syncThreads,
   threadsLoaded,
 } from './content/inject';
+import { initRemindToast } from './content/remindToast';
 import { startResync } from './content/resync';
 import { staleFocus } from './features/triage';
 import { updateRows } from './content/rows';
@@ -76,6 +77,7 @@ async function start(): Promise<void> {
     updateHeader(shown(), getThreadCache());
   });
   void initInject();
+  initRemindToast();
   startCoverageWatch(shown);
   startResync(resync);
 }

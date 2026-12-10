@@ -22,7 +22,7 @@ export const en = {
     'Press Done: the row dims. A new message reopens it by itself. The Not done filter hides finished ones. Press again to reopen.',
   'guide.remind.when': 'Use when: you cannot answer now but must come back.',
   'guide.remind.how':
-    'Press Remind and pick In 1 hour, In 3 hours, Tomorrow or Next Monday. When it is time the conversation moves to Come back in this panel and the extension icon shows a number.',
+    'Press Remind and pick In 1 hour, In 3 hours, Tomorrow or Next Monday. When it is time it rings like an alarm: a system notification and a box in Google Chat, repeating every 5 minutes (up to 6 times) until you press Open, In 10 minutes or Turn off.',
   'guide.tag.when': 'Use when: you want to group conversations by job or client.',
   'guide.tag.how':
     'Press Tag, type a tag name and press Enter. Filter by tag in this panel, or type #tagname in the search box. Click a tag on the row to remove it.',
@@ -149,6 +149,13 @@ export const en = {
   'tip.remindOn': 'Reminder set. Press to change or remove it.',
   'tip.tag': 'Tag: add a label, then filter by it.',
   'tip.alias': 'Name: show your own name for this conversation instead of the real one.',
+  'notify.one': 'Time to come back: {name}',
+  'notify.oneHidden': 'Time to come back to a conversation',
+  'notify.many': 'Time to come back to {n} conversations',
+  'notify.open': 'Open',
+  'notify.show': 'Show',
+  'notify.snooze': 'In 10 minutes',
+  'notify.stop': 'Turn off',
   'tip.removeTag': 'Tag {tag}: click to remove it.',
   'tip.editAlias': 'Your name for this conversation: {name}. Click to edit.',
   'switch.placeholder': 'Jump to a conversation',

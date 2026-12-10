@@ -21,6 +21,7 @@ To function, the Extension requests the `storage` permission.
 
 - This is used solely to store your settings (blur level, switches, language), the names, pins, tags, handled marks and reminders you give to conversations, and the layout of the panel, on your local device.
 - This data never leaves your computer and is not uploaded to any remote servers.
+- The `alarms` and `notifications` permissions are used only to tell you, on this device, that a reminder you set has come due. While names are covered, the notification does not show the conversation name.
 
 ---
 

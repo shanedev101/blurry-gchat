@@ -21,7 +21,7 @@
 - **🌐 Vietnamese and English**: Follows your browser language, with a switch in the panel.
 - **😱 Panic Mode**: Instant overall full-window blur trigger with a rapid keyboard shortcut.
 - **🔌 Master Switch**: One toggle disables every privacy effect instantly (with a confirm step) without losing your saved configuration.
-- **✅ Done, remind and filter**: Mark a conversation Done and it fades out until Google shows new activity in it. Set a reminder (1 hour, 3 hours, tomorrow, next Monday) and the number due shows on the toolbar icon. Show only pinned, due, not done or one tag, so busy lists stop burying what matters.
+- **✅ Done, remind and filter**: Mark a conversation Done and it fades out until Google shows new activity in it. Set a reminder (1 hour, 3 hours, tomorrow, next Monday) and when it comes due you get a system notification, a message in Chat and a number on the toolbar icon. Show only pinned, due, not done or one tag, so busy lists stop burying what matters.
 - **⚡ Quick switcher**: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> jumps to any conversation by name, alias or #tag. <kbd>Shift</kbd> + <kbd>Enter</kbd> marks it done so you can sweep a list from the keyboard. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> marks every matching open conversation done at once (pinned ones and due reminders are skipped), with an Undo for ten seconds. The same button appears next to the filter pill.
 - **🪪 Alias in the open chat**: an alias you give a conversation also replaces its name above the messages and in the browser tab title. With names covered and no alias, the tab shows only Chat.
 - **🧵 Thread Manager**: Pin, tag, and alias any conversation from the sidebar, then find it again with instant search across pins, tags, and aliases.
@@ -141,6 +141,7 @@ This extension requests certain browser permissions to function. Google reviews 
 - **Single Purpose**: `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on Google Chat.`
 - **`storage` permission**: `Used to save user configuration and privacy preferences locally on their device.`
 - **`alarms` permission**: `Used to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct.`
+- **`notifications` permission**: `Used to show a system notification when a reminder you set comes due.`
 - **`sidePanel` permission**: `Used to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`
 - **Host permission `https://chat.google.com/*`**: `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`
 - **Data Collection Declaration**: Check **No, I am not collecting or using user data** (since all logic and settings are computed offline on the client side).

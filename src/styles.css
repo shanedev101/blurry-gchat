@@ -535,7 +535,8 @@ span[role='listitem'][data-gcp-hide] {
 }
 
 #gcp-sweep,
-#gcp-toast {
+#gcp-toast,
+#gcp-alarm {
   position: fixed;
   left: 16px;
   z-index: 999998;
@@ -560,7 +561,18 @@ span[role='listitem'][data-gcp-hide] {
   gap: 12px;
   align-items: center;
 }
+#gcp-alarm {
+  bottom: 160px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+}
+#gcp-alarm span {
+  flex: 1 0 100%;
+}
 #gcp-toast button,
+#gcp-alarm button,
 .gcp-sw-sweep {
   font: inherit;
   color: inherit;

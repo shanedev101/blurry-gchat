@@ -10,7 +10,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage", "sidePanel", "alarms"],
+  "permissions": ["storage", "sidePanel", "alarms", "notifications"],
   "host_permissions": ["https://chat.google.com/*"],
   "side_panel": {
     "default_path": "popup.html"

@@ -24,7 +24,7 @@ export const vi: Record<Key, string> = {
     'Bấm Xong: hàng mờ đi. Có tin nhắn mới thì tự mở lại. Lọc Chưa xong sẽ ẩn các cuộc đã xong. Bấm lần nữa để mở lại.',
   'guide.remind.when': 'Dùng khi: chưa trả lời được ngay nhưng cần nhớ quay lại.',
   'guide.remind.how':
-    'Bấm Nhắc, chọn Sau 1 giờ, Sau 3 giờ, Sáng mai hoặc Thứ Hai tới. Đến giờ, cuộc đó vào mục Cần quay lại trong panel và icon extension hiện số.',
+    'Bấm Nhắc, chọn Sau 1 giờ, Sau 3 giờ, Sáng mai hoặc Thứ Hai tới. Đến giờ nó kêu như báo thức: thông báo hệ thống và hộp nhắc trong Google Chat, lặp lại mỗi 5 phút (tối đa 6 lần) đến khi bạn bấm Mở, 10 phút nữa hoặc Tắt.',
   'guide.tag.when': 'Dùng khi: muốn gom cuộc trò chuyện theo việc hoặc theo khách.',
   'guide.tag.how':
     'Bấm Thẻ, gõ tên thẻ rồi Enter. Lọc theo thẻ ở panel, hoặc gõ #tênthẻ vào ô tìm. Bấm vào thẻ trên hàng để xoá thẻ.',
@@ -150,6 +150,13 @@ export const vi: Record<Key, string> = {
   'tip.remindOn': 'Đã hẹn nhắc. Bấm để đổi hoặc bỏ.',
   'tip.tag': 'Thẻ: gắn nhãn rồi lọc theo nhãn.',
   'tip.alias': 'Tên: hiện tên riêng của bạn thay cho tên thật của cuộc này.',
+  'notify.one': 'Đến giờ quay lại: {name}',
+  'notify.oneHidden': 'Đến giờ quay lại một cuộc trò chuyện',
+  'notify.many': 'Đến giờ quay lại {n} cuộc trò chuyện',
+  'notify.open': 'Mở',
+  'notify.show': 'Xem',
+  'notify.snooze': '10 phút nữa',
+  'notify.stop': 'Tắt',
   'tip.removeTag': 'Thẻ {tag}: bấm để gỡ.',
   'tip.editAlias': 'Tên riêng của bạn: {name}. Bấm để sửa.',
   'switch.placeholder': 'Nhảy tới một cuộc trò chuyện',
