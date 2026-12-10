@@ -13,3 +13,6 @@ coverage/
 Thumbs.db
 test-results/
 playwright-report/
+
+# Release videos are rebuilt from code
+studio/release/**/*.mp4

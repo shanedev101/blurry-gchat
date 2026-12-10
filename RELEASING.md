@@ -5,15 +5,16 @@ exists so every release goes through a reviewable branch + PR instead of
 landing straight on `main`, and so the CI-built zip can be verified against
 what's on `main` at any time.
 
+The release material for each version (store text, posts, images, video, checklist) is in `studio/release/vX.Y.Z/`.
+
 ---
 
 ## 1. Versioning
 
-Three places must always agree on the version number:
+Two places must always agree on the version number:
 
 - `package.json` → `version`
 - `manifest.json` → `version`
-- `popup.html` → the `.fver` footer span (e.g. `<span class="fver">v1.1.0</span>`)
 
 Bump rules (semver):
 

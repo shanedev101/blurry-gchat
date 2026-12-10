@@ -4,6 +4,8 @@ This kit contains all the exact copy, descriptions, and permission justification
 
 ---
 
+> The listing text for version 2.0.0, in English and Vietnamese, is in `studio/release/v2.0.0/en/store.md` and `vi/store.md`. Use those; this file keeps the permission justifications and asset notes.
+
 ## 📋 1. Basic Metadata
 
 | Field                 | Copy to Paste                                                                            |
@@ -14,66 +16,6 @@ This kit contains all the exact copy, descriptions, and permission justification
 | **Official Homepage** | _(Your GitHub repository link)_                                                          |
 
 > **Trademark note:** The store title chosen on 2026-12-09 is `Hushpane - Blur & Organize Google Chat`, which names Google Chat inside the product name. Google's brand rules prefer **"for Google Chat™"** and no Google mark in the name itself, so this may be rejected or flagged. If it is, fall back to `Hushpane - Blur & Organize Chat` and keep "for Google Chat" in the description. The brand and toolbar name stay `Hushpane` (`short_name`). Check the name for trademarks and the domain before submitting. See [studio/RENAME_RESEARCH.md](studio/RENAME_RESEARCH.md).
-
----
-
-## 📝 2. Detailed Store Description (English - Recommended for Global Reach)
-
-```text
-Hushpane is an open-source privacy extension that blurs or hides names, messages and photos in Google Chat, so people next to you or on a shared screen cannot read them.
-
-In a coffee shop, on a call or while recording a demo, you choose what stays visible.
-
-✨ KEY FEATURES:
-
-👤 Granular 3-State Controls (OFF / BLUR / HIDE)
-Independently manage privacy states across the Sidebar and Active Chat windows:
-- Names: Blurs or hides conversation list names and sender tags.
-- Messages: Obfuscates last message previews and live chat texts.
-- Avatars: Shields profile pictures, initials, and group icons.
-
-👁️ Hover to Reveal
-Need a quick peak? Simply hover your mouse cursor over any blurred or hidden element to temporarily un-obfuscate it instantly.
-
-🎥 Meeting mode
-One button covers everything and turns hover reveal off. Press it before you share your screen in Meet, Zoom or Teams, and press it again when you are done. Chrome does not tell extensions when you share from a meeting app, so Hushpane does not guess: you decide when to cover.
-
-🚪 Cover when you leave
-Optionally cover everything while the Google Chat window is not focused.
-
-🌐 Vietnamese and English
-
-😱 Panic Mode (Instant Blur)
-Trigger a full-screen obfuscation instantly with a rapid hotkey combination: [Cmd/Ctrl] + [Shift] + [P] when someone unexpectedly approaches your desk.
-
-✅ Done, remind and filter
-Mark a conversation Done and it fades out until Google shows new activity in it. Set a reminder and the number due shows on the toolbar icon. Show only pinned, due, not done or one tag.
-
-⚡ Quick switcher
-Cmd/Ctrl + Shift + K jumps to any conversation by name, alias or #tag. Cmd/Ctrl + Shift + Enter marks every matching open conversation done at once, with an Undo.
-
-🪪 Alias in the open chat
-An alias replaces the real name above the messages and in the tab title. With names covered, the tab title shows only Chat.
-
-🧵 Thread Manager
-Pin, tag, and alias any conversation right from the sidebar. Find it again instantly with search across pins, tags, and aliases - and reorder or collapse the panel's sections to match your workflow.
-
-💾 Backup & Restore
-Export your full configuration (privacy settings, panel layout, and thread data) to a JSON file, and import it on another machine in one click.
-
-🔌 Master Switch
-One toggle instantly disables every privacy effect (confirmation required) without losing your saved configuration.
-
-🔒 100% PRIVATE & SECURITY FIRST
-- Runs entirely locally inside your browser sandbox.
-- ZERO external server connections. Fonts are packaged in the extension.
-- ZERO data collection, tracking, or telemetry.
-- Open-source codebase under the Apache License 2.0.
-
-⌨️ KEYBOARD SHORTCUTS REFERENCE:
-- Cmd/Ctrl + Shift + L: Cycle Names Privacy states (Off -> Blur -> Hide)
-- Cmd/Ctrl + Shift + P: Toggle Panic Mode (Full screen blur)
-```
 
 ---
 
