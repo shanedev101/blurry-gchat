@@ -7,47 +7,50 @@
  * Selectors confirmed from live Google Chat DOM (2026-05-21):
  *
  * Names:    .Vb5pDe (jsname="VYJYmb")
- * Preview:  .rHUJK  — wraps ALL message preview content per listitem
+ * Preview:  .rHUJK  - wraps ALL message preview content per listitem
  * Avatars:  .k3H9bc (DM photo), .d8C7wd (Space photo), .SwwApf.qkl0pe (emoji)
  *
- * Hover reveal uses span[role="listitem"]:hover — confirmed in DOM.
+ * Each Google selector has a [data-gcp-el] fallback tagged by content.ts.
+ * The fallback activates automatically if Google renames their classes.
+ * Hover reveal uses span[role="listitem"]:hover - confirmed in DOM.
  */
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   NAMES — .Vb5pDe
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ---
+   NAMES - .Vb5pDe
+   Fallback: [data-gcp-el="name"] tagged by extension on sidebar list items
+   --- */
 
-body.gcp-names-blur .Vb5pDe {
+body.gcp-names-blur .Vb5pDe,
+body.gcp-names-blur [data-gcp-el='name'] {
   filter: blur(var(--gcp-blur));
   opacity: var(--gcp-opacity);
+}
+
+body.gcp-names-hide .Vb5pDe,
+body.gcp-names-hide [data-gcp-el='name'] {
+  visibility: hidden !important;
+}
+
+/* Hover reveal - names */
+body.gcp-names-blur.gcp-hover-reveal span[role='listitem']:hover .Vb5pDe,
+body.gcp-names-blur.gcp-hover-reveal span[role='listitem']:hover [data-gcp-el='name'] {
+  filter: blur(0) !important;
+  opacity: 1 !important;
   transition:
     filter 0.12s ease,
     opacity 0.12s ease;
 }
 
-body.gcp-names-hide .Vb5pDe {
-  visibility: hidden !important;
-}
-
-/* Hover reveal — names */
-body.gcp-names-blur.gcp-hover-reveal span[role='listitem']:hover .Vb5pDe {
-  filter: blur(0) !important;
-  opacity: 1 !important;
-}
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   CHAT VIEW — MESSAGE CONTENT
-   Primary:  [jsname="bgckF"]           ← stable Google component name
-   Fallback: .DTp27d                    ← current class (may change)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ---
+   CHAT VIEW - MESSAGE CONTENT
+   Primary:  [jsname="bgckF"]  - stable Google component name
+   Fallback: .DTp27d           - current class (may change)
+   --- */
 
 body.gcp-chat-blur [jsname='bgckF'],
 body.gcp-chat-blur .DTp27d {
   filter: blur(var(--gcp-blur));
   opacity: var(--gcp-opacity);
-  transition:
-    filter 0.12s ease,
-    opacity 0.12s ease;
 }
 
 body.gcp-chat-hide [jsname='bgckF'],
@@ -59,158 +62,164 @@ body.gcp-chat-blur.gcp-hover-reveal [jsname='bgckF']:hover,
 body.gcp-chat-blur.gcp-hover-reveal .DTp27d:hover {
   filter: blur(0) !important;
   opacity: 1 !important;
-}
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   CHAT NAMES
-   Primary:  [data-gcp-el="name"]       ← Google tracking attr, very stable
-   Fallback: .njhDLd                    ← current class (may change)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-body.gcp-chat-names-blur [data-gcp-el='name'],
-body.gcp-chat-names-blur .njhDLd {
-  filter: blur(var(--gcp-blur));
-  opacity: var(--gcp-opacity);
   transition:
     filter 0.12s ease,
     opacity 0.12s ease;
 }
 
-body.gcp-chat-names-hide [data-gcp-el='name'],
-body.gcp-chat-names-hide .njhDLd {
+/* ---
+   CHAT NAMES
+   .njhDLd - sender name in open chat (may change with Google updates)
+   --- */
+
+body.gcp-chat-names-blur :is(.njhDLd, [data-gcp-el='chat-title']) {
+  filter: blur(var(--gcp-blur));
+  opacity: var(--gcp-opacity);
+}
+
+body.gcp-chat-names-hide :is(.njhDLd, [data-gcp-el='chat-title']) {
   visibility: hidden !important;
 }
 
-body.gcp-chat-names-blur.gcp-hover-reveal [data-gcp-el='name']:hover,
-body.gcp-chat-names-blur.gcp-hover-reveal .njhDLd:hover {
+body.gcp-chat-names-blur.gcp-hover-reveal :is(.njhDLd, [data-gcp-el='chat-title']):hover {
+  filter: blur(0) !important;
+  opacity: 1 !important;
+  transition:
+    filter 0.12s ease,
+    opacity 0.12s ease;
+}
+
+/* ---
+   SYSTEM LINES AND SUGGESTED REPLIES (live DOM, 2026-12-10)
+   [jsname="Ne3sFf"] .PAn4gd - "A was invited by B"; date headings have no such parent.
+   .umD8Td - welcome line with your name. [jsname="vqSOlc"] - suggested replies.
+   --- */
+
+body.gcp-chat-names-blur :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td),
+body.gcp-chat-blur :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td, [jsname='vqSOlc']) {
+  filter: blur(var(--gcp-blur));
+  opacity: var(--gcp-opacity);
+}
+
+body.gcp-chat-names-hide :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td),
+body.gcp-chat-hide :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td, [jsname='vqSOlc']) {
+  visibility: hidden !important;
+}
+
+body.gcp-chat-names-blur.gcp-hover-reveal :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td):hover,
+body.gcp-chat-blur.gcp-hover-reveal
+  :is([jsname='Ne3sFf'] .PAn4gd, .umD8Td, [jsname='vqSOlc']):hover {
   filter: blur(0) !important;
   opacity: 1 !important;
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   CHAT AVATARS
-   Primary:  img[data-gcp-el="avatar"]  ← Google tracking attr, very stable
-   Fallback: .hy2WD                     ← current class (may change)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-body.gcp-chat-avatars-blur img[data-gcp-el='avatar'],
-body.gcp-chat-avatars-blur .hy2WD {
-  filter: blur(var(--gcp-blur)) !important;
-  opacity: var(--gcp-opacity);
-  transition:
-    filter 0.12s ease,
-    opacity 0.12s ease;
+/* The open chat's title shows the alias in place of the real name. */
+[data-gcp-alias] {
+  font-size: 0 !important;
+}
+[data-gcp-alias]::after {
+  content: attr(data-gcp-alias);
+  font-size: var(--gcp-fs, 16px);
+  color: var(--gcp-color, inherit);
 }
 
-body.gcp-chat-avatars-hide img[data-gcp-el='avatar'],
-body.gcp-chat-avatars-hide .hy2WD {
+/* ---
+   CHAT AVATARS
+   .hy2WD - avatar in open chat (may change with Google updates)
+   --- */
+
+body.gcp-chat-avatars-blur :is(.hy2WD, header .E2XEef) {
+  filter: blur(var(--gcp-blur)) !important;
+  opacity: var(--gcp-opacity);
+}
+
+body.gcp-chat-avatars-hide :is(.hy2WD, header .E2XEef) {
   opacity: 0 !important;
   pointer-events: none;
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   MESSAGE PREVIEWS — .rHUJK
-   Blurs the entire preview block:
-   thread labels + sender + message text
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* ---
+   MESSAGE PREVIEWS - .rHUJK
+   Fallback: [data-gcp-el="preview"] tagged by extension on sidebar list items
+   Blurs the entire preview block: thread labels + sender + message text
+   --- */
 
-body.gcp-preview-blur .rHUJK {
+body.gcp-preview-blur .rHUJK,
+body.gcp-preview-blur [data-gcp-el='preview'] {
   filter: blur(var(--gcp-blur));
   opacity: var(--gcp-opacity);
-  transition:
-    filter 0.12s ease,
-    opacity 0.12s ease;
 }
 
-body.gcp-preview-hide .rHUJK {
+body.gcp-preview-hide .rHUJK,
+body.gcp-preview-hide [data-gcp-el='preview'] {
   visibility: hidden !important;
 }
 
-/* Hover reveal — previews */
-body.gcp-preview-blur.gcp-hover-reveal span[role='listitem']:hover .rHUJK {
+/* Hover reveal - previews */
+body.gcp-preview-blur.gcp-hover-reveal span[role='listitem']:hover .rHUJK,
+body.gcp-preview-blur.gcp-hover-reveal span[role='listitem']:hover [data-gcp-el='preview'] {
   filter: blur(0) !important;
   opacity: 1 !important;
-}
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   AVATARS
-   .k3H9bc  → DM person photo container
-   .d8C7wd  → Space/group photo container
-   .SwwApf.qkl0pe → Space emoji avatar
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-body.gcp-avatars-blur .k3H9bc,
-body.gcp-avatars-blur .d8C7wd,
-body.gcp-avatars-blur .SwwApf.qkl0pe {
-  filter: blur(var(--gcp-blur)) !important;
-  opacity: var(--gcp-opacity);
   transition:
     filter 0.12s ease,
     opacity 0.12s ease;
+}
+
+/* ---
+   AVATARS
+   .k3H9bc        - DM person photo container
+   .d8C7wd        - Space/group photo container
+   .SwwApf.qkl0pe - Space emoji avatar
+   Fallback: [data-gcp-el="avatar"] tagged by extension on sidebar list items
+   --- */
+
+body.gcp-avatars-blur .k3H9bc,
+body.gcp-avatars-blur .d8C7wd,
+body.gcp-avatars-blur .SwwApf.qkl0pe,
+body.gcp-avatars-blur [data-gcp-el='avatar'] {
+  filter: blur(var(--gcp-blur)) !important;
+  opacity: var(--gcp-opacity);
 }
 
 body.gcp-avatars-hide .k3H9bc,
 body.gcp-avatars-hide .d8C7wd,
-body.gcp-avatars-hide .SwwApf.qkl0pe {
+body.gcp-avatars-hide .SwwApf.qkl0pe,
+body.gcp-avatars-hide [data-gcp-el='avatar'] {
   opacity: 0 !important;
   pointer-events: none;
 }
 
-/* Hover reveal — avatars */
+/* Hover reveal - avatars */
 body.gcp-avatars-blur.gcp-hover-reveal span[role='listitem']:hover .k3H9bc,
 body.gcp-avatars-blur.gcp-hover-reveal span[role='listitem']:hover .d8C7wd,
-body.gcp-avatars-blur.gcp-hover-reveal span[role='listitem']:hover .SwwApf.qkl0pe {
+body.gcp-avatars-blur.gcp-hover-reveal span[role='listitem']:hover .SwwApf.qkl0pe,
+body.gcp-avatars-blur.gcp-hover-reveal span[role='listitem']:hover [data-gcp-el='avatar'] {
   filter: blur(0) !important;
   opacity: 1 !important;
+  transition:
+    filter 0.12s ease,
+    opacity 0.12s ease;
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   SIDEBAR AUTO COLLAPSE
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-body.gcp-sidebar-collapse nav div[role='list'],
-body.gcp-sidebar-collapse [data-view-type='0'] div[role='list'] {
-  width: 72px;
-  overflow: hidden;
-  transition: width 0.18s ease;
-}
-
-body.gcp-sidebar-collapse nav div[role='list']:hover,
-body.gcp-sidebar-collapse [data-view-type='0'] div[role='list']:hover {
-  width: 340px;
-}
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   FOCUS MODE
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-body.gcp-focus [role='navigation'],
-body.gcp-focus nav {
-  opacity: 0.3;
-  transition: opacity 0.2s ease;
-}
-
-body.gcp-focus [role='navigation']:hover,
-body.gcp-focus nav:hover {
-  opacity: 1;
-}
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+/* ---
    PANIC MODE
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   Apply blur only to direct children of body to avoid creating a GPU stacking
+   context for every element in the DOM (which body.gcp-panic * would do).
+   Filter on a parent visually blurs all its descendants, so > * is sufficient.
+   --- */
 
-body.gcp-panic * {
-  filter: blur(18px) !important;
-  transition: filter 0.1s ease;
-}
-
-body.gcp-panic:hover * {
+body.gcp-panic > * {
   filter: blur(18px) !important;
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+/* Exclude the status indicator so it stays readable during panic */
+body.gcp-panic #gcp-indicator {
+  filter: none !important;
+}
+
+/* ---
    FLOATING STATUS INDICATOR
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   --- */
 
 #gcp-indicator {
   position: fixed;
@@ -218,22 +227,456 @@ body.gcp-panic:hover * {
   right: 16px;
   z-index: 999999;
   padding: 6px 12px;
-  background: rgba(0, 0, 0, 0.9);
-  color: #00ff88;
+  background: #131b23;
+  color: #9fb3c4;
   font-size: 11px;
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  letter-spacing: 0.06em;
+  font-family: system-ui, sans-serif;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease;
-  border: 1px solid rgba(0, 255, 136, 0.2);
+  border: 1px solid #4d6781;
 }
 
 #gcp-indicator.panic {
-  color: #ff4444;
-  border-color: rgba(255, 68, 68, 0.25);
+  color: #ff9da3;
+  border-color: #ff9da3;
 }
 
 #gcp-indicator.show {
   opacity: 1;
+}
+
+/* ---
+   UNFLOW IN-PAGE DECORATION (hover toolbar / alias / badges)
+   All glyphs live here as CSS `content` so the content-script JS stays pure
+   ASCII (the build escapes JS, not CSS).
+   --- */
+
+.gcp-item {
+  position: relative;
+}
+
+.gcp-tb {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: #131b23;
+  border: 1px solid #4d6781;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 5;
+}
+.gcp-item:hover .gcp-tb {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Icon-only rail rows show no name, so there is no room or reason for a toolbar. */
+.gcp-item:not(:has([data-gcp-el='name'])) > .gcp-tb {
+  display: none;
+}
+.gcp-item.gcp-narrow > .gcp-tb {
+  display: none;
+}
+.gcp-tb-btn {
+  font-family: system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: transparent;
+  color: #d7dadf;
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    color 0.1s,
+    background 0.1s,
+    border-color 0.1s;
+}
+.gcp-tb-btn:hover {
+  background: #2e4256;
+  color: #fff;
+  border-color: #9fb3c4;
+}
+.gcp-tb-btn.gcp-active {
+  background: #2e4256;
+  color: #9fb3c4;
+  border-color: #9fb3c4;
+}
+
+.gcp-edit {
+  /* Overlay the row, vertically centered, so editing happens where the name is
+     (not floating in the top-right corner). */
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 7;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #e8eaed;
+  background: #131b23;
+  border: 1px solid #9fb3c4;
+  border-radius: 6px;
+  outline: none;
+}
+
+.gcp-badges {
+  /* Overlay inside the row's bounds: appending a flow element would add height
+     and get clipped by Google's fixed-height list rows. */
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 3px;
+  max-width: 70%;
+  z-index: 4;
+  pointer-events: none;
+}
+.gcp-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #2e4256;
+  color: #9fb3c4;
+  border: 1px solid #4d6781;
+}
+.gcp-badge-pin {
+  background: rgba(255, 170, 0, 0.16);
+  color: #ffaa00;
+  border-color: rgba(255, 170, 0, 0.35);
+}
+/* Tag chips are clickable to remove; the rest of the badge row stays inert. */
+.gcp-badge-tag {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.gcp-badge-tag:hover {
+  filter: brightness(0.92);
+}
+.gcp-badge-tag:hover::after {
+  content: '\00d7';
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+/* Alias chip shown before the conversation title (the title itself is left
+   untouched). Width-capped with an ellipsis so a long alias never overflows.
+   Clickable to edit/clear the alias. */
+.gcp-alias-chip {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  /* Solid high-contrast fill (a translucent tint washes out on Google's white
+     list background); dark text on bright green reads clearly on any theme. */
+  background: #2e4256;
+  color: #f1f3f5;
+  border: 1px solid #9fb3c4;
+  flex-shrink: 0;
+}
+
+/* ---
+   COVER UNTIL READY
+   Applies from the first paint, before content.js has read the settings. Whole
+   sidebar rows are covered so renamed classes do not leak.
+   --- */
+
+html:not([data-gcp-ready])
+  :is(
+    .Vb5pDe,
+    .rHUJK,
+    [jsname='bgckF'],
+    .DTp27d,
+    .njhDLd,
+    bdi,
+    .hy2WD,
+    .k3H9bc,
+    .d8C7wd,
+    .SwwApf.qkl0pe,
+    span[role='listitem'],
+    nav [role='listitem']
+  ) {
+  filter: blur(8px) !important;
+}
+
+/* ---
+   WARNING WHEN SOMETHING CANNOT BE COVERED
+   --- */
+
+#gcp-warning {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 999999;
+  max-width: 340px;
+  padding: 10px 14px;
+  background: #1f1300;
+  color: #ffd27a;
+  border: 1px solid #ffaa00;
+  border-radius: 8px;
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+/* ---
+   HANDLED, DUE AND FILTERED ROWS
+   --- */
+
+span[role='listitem'][data-gcp-hide] {
+  display: none !important;
+}
+
+.gcp-done .Vb5pDe,
+.gcp-done .rHUJK,
+.gcp-done [data-gcp-el='name'],
+.gcp-done [data-gcp-el='preview'] {
+  text-decoration: line-through;
+  text-decoration-color: #9fb3c4;
+}
+
+.gcp-done {
+  opacity: 0.55;
+}
+
+.gcp-due {
+  box-shadow: inset 3px 0 0 #9fb3c4;
+}
+
+.gcp-badge-done {
+  background: #1f6b45;
+  color: #f1f3f5;
+  border-color: #1f6b45;
+}
+
+.gcp-badge-due {
+  background: #a1262d;
+  color: #f1f3f5;
+  border-color: #a1262d;
+}
+
+/* Overlays the row (Google clips anything that sticks out of a row). */
+.gcp-remind {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  background: #131b23;
+  border: 1px solid #4d6781;
+  border-radius: 8px;
+}
+
+.gcp-remind button {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #f1f3f5;
+  font:
+    12px/16px system-ui,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gcp-remind button:hover,
+.gcp-remind button:focus-visible {
+  background: #2e4256;
+}
+
+#gcp-focus {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 999998;
+  max-width: 340px;
+  padding: 8px 12px;
+  background: #131b23;
+  color: #f1f3f5;
+  border: 1px solid #9fb3c4;
+  border-radius: 8px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+#gcp-sweep,
+#gcp-toast,
+#gcp-alarm {
+  position: fixed;
+  left: 16px;
+  z-index: 999998;
+  max-width: 340px;
+  padding: 8px 12px;
+  background: #2e4256;
+  color: #f1f3f5;
+  border: 1px solid #9fb3c4;
+  border-radius: 8px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  text-align: left;
+}
+#gcp-sweep {
+  bottom: 64px;
+  cursor: pointer;
+}
+#gcp-toast {
+  bottom: 112px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#gcp-alarm {
+  bottom: 160px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+}
+#gcp-alarm span {
+  flex: 1 0 100%;
+}
+#gcp-toast button,
+#gcp-alarm button,
+.gcp-sw-sweep {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #9fb3c4;
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.gcp-sw-sweep {
+  margin: 8px 12px 0;
+}
+.gcp-sw-sweep[hidden] {
+  display: none;
+}
+
+#gcp-warning {
+  bottom: 64px;
+}
+
+/* ---
+   QUICK SWITCHER
+   --- */
+
+#gcp-switcher {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12vh;
+  background: rgba(19, 27, 35, 0.55);
+  font:
+    14px/20px system-ui,
+    sans-serif;
+}
+
+.gcp-sw-box {
+  width: min(480px, calc(100vw - 32px));
+  padding: 12px;
+  background: #131b23;
+  color: #f1f3f5;
+  border: 1px solid #4d6781;
+  border-radius: 12px;
+}
+
+.gcp-sw-box input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  background: #131b23;
+  color: #f1f3f5;
+  border: 1px solid #6f8aa3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.gcp-sw-list {
+  margin-top: 8px;
+}
+
+.gcp-sw-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gcp-sw-row[aria-selected='true'],
+.gcp-sw-row:hover {
+  background: #2e4256;
+}
+
+.gcp-sw-done .gcp-sw-name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.gcp-sw-flags,
+.gcp-sw-hint,
+.gcp-sw-empty {
+  color: #9fb3c4;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.gcp-sw-hint,
+.gcp-sw-empty {
+  margin: 8px 12px 0;
+}
+
+body.gcp-names-blur .gcp-sw-name:not(.gcp-sw-alias) {
+  filter: blur(var(--gcp-blur));
+}
+
+body.gcp-names-hide .gcp-sw-name:not(.gcp-sw-alias) {
+  visibility: hidden;
 }

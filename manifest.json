@@ -1,17 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "Blurry GChat",
-  "version": "1.0.0",
-  "description": "Privacy shield for GChat — blur names, previews, avatars, and more.",
+  "name": "Hushpane - Blur & Organize Google Chat",
+  "short_name": "Hushpane",
+  "version": "2.0.0",
+  "description": "__MSG_appDescription__",
+  "default_locale": "en",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage", "tabCapture"],
+  "permissions": ["storage", "sidePanel", "alarms", "notifications"],
   "host_permissions": ["https://chat.google.com/*"],
+  "side_panel": {
+    "default_path": "popup.html"
+  },
   "action": {
-    "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -25,16 +29,19 @@
     {
       "matches": ["https://chat.google.com/*"],
       "css": ["styles.css"],
-      "js": ["content.js"]
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["meet-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["meet-relay.js"],
+      "run_at": "document_start"
     }
-  ],
-  "commands": {
-    "toggle-privacy": {
-      "suggested_key": {
-        "default": "Ctrl+Shift+L",
-        "mac": "Command+Shift+L"
-      },
-      "description": "Cycle names privacy mode"
-    }
-  }
+  ]
 }

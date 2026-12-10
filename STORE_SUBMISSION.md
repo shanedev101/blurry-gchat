@@ -1,59 +1,21 @@
-# 🚀 Blurry GChat - Chrome Web Store Submission Kit
+# 🚀 Hushpane - Chrome Web Store Submission Kit
 
 This kit contains all the exact copy, descriptions, and permission justifications you need to copy-paste directly into the [Chrome Web Store Developer Console](https://chrome.google.com/webstore/devconsole).
 
 ---
 
+> The listing text for version 2.0.0, in English and Vietnamese, is in `studio/release/v2.0.0/en/store.md` and `vi/store.md`. Use those; this file keeps the permission justifications and asset notes.
+
 ## 📋 1. Basic Metadata
 
-| Field                 | Copy to Paste                                                         |
-| :-------------------- | :-------------------------------------------------------------------- |
-| **Product Name**      | `Blurry GChat`                                                        |
-| **Short Description** | `Privacy shield for GChat — blur names, previews, avatars, and more.` |
-| **Category**          | `Productivity` (or `Developer Tools` / `Social & Communication`)      |
-| **Official Homepage** | _(Your GitHub repository link)_                                       |
+| Field                 | Copy to Paste                                                                            |
+| :-------------------- | :--------------------------------------------------------------------------------------- |
+| **Product Name**      | `Hushpane - Blur & Organize Google Chat`                                                 |
+| **Short Description** | `Blur & hide for Google Chat - protect names, previews & avatars from shoulder-surfing.` |
+| **Category**          | `Productivity` (or `Developer Tools` / `Social & Communication`)                         |
+| **Official Homepage** | _(Your GitHub repository link)_                                                          |
 
----
-
-## 📝 2. Detailed Store Description (English - Recommended for Global Reach)
-
-```text
-Shield your screen space and conversations dynamically! Blurry GChat is a premium, open-source privacy extension designed to protect sensitive workspace details on Google Chat from shoulder-surfing, accidental screen-sharing leaks, and video recordings.
-
-Whether you are working in a bustling coffee shop, sharing your window on a Zoom call, or recording a software demo, Blurry GChat gives you granular, independent control over what is visible.
-
-✨ KEY FEATURES:
-
-👤 Granular 3-State Controls (OFF / BLUR / HIDE)
-Independently manage privacy states across the Sidebar and Active Chat windows:
-- Names: Blurs or hides conversation list names and sender tags.
-- Messages: Obfuscates last message previews and live chat texts.
-- Avatars: Shields profile pictures, initials, and group icons.
-
-👁️ Hover to Reveal
-Need a quick peak? Simply hover your mouse cursor over any blurred or hidden element to temporarily un-obfuscate it instantly.
-
-📡 Screen Share Guard (Auto-Protect)
-Total peace of mind! The extension automatically applies maximum blur protection the moment your browser detects active tab capturing/sharing. Once screen sharing ends, your custom layout settings are instantly restored.
-
-😱 Panic Mode (Instant Blur)
-Trigger a full-screen obfuscation instantly with a rapid hotkey combination: [Cmd/Ctrl] + [Shift] + [P] when someone unexpectedly approaches your desk.
-
-📱 Clean Layout Enhancements
-- Auto-Collapse Sidebar: Shrinks the chat navigation into a ultra-minimal status strip that auto-expands on hover.
-- Focus Mode: Dims navigation lists to draw all your focus exclusively onto the active chat thread.
-
-🔒 100% PRIVATE & SECURITY FIRST
-- Runs entirely locally inside your browser sandbox.
-- ZERO external server connections.
-- ZERO data collection, tracking, or telemetry.
-- Permissive open-source MIT licensed codebase.
-
-⌨️ KEYBOARD SHORTCUTS REFERENCE:
-- Cmd/Ctrl + Shift + L: Cycle Names Privacy states (Off -> Blur -> Hide)
-- Cmd/Ctrl + Shift + P: Toggle Panic Mode (Full screen blur)
-- Cmd/Ctrl + Shift + F: Toggle Focus Mode
-```
+> **Trademark note:** The store title chosen on 2026-12-09 is `Hushpane - Blur & Organize Google Chat`, which names Google Chat inside the product name. Google's brand rules prefer **"for Google Chat™"** and no Google mark in the name itself, so this may be rejected or flagged. If it is, fall back to `Hushpane - Blur & Organize Chat` and keep "for Google Chat" in the description. The brand and toolbar name stay `Hushpane` (`short_name`). Check the name for trademarks and the domain before submitting. See [studio/RENAME_RESEARCH.md](studio/RENAME_RESEARCH.md).
 
 ---
 
@@ -61,25 +23,25 @@ Trigger a full-screen obfuscation instantly with a rapid hotkey combination: [Cm
 
 When filling out the **Privacy Practices** tab in the console, copy and paste these exact explanations:
 
-| Field                        | Copy to Paste                                                                                                                                 |
-| :--------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Single Purpose**           | `To provide granular privacy controls including blurring and hiding sensitive elements like names and messages on GChat.`                     |
-| **Permission: `storage`**    | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`           |
-| **Permission: `tabCapture`** | `Required to automatically detect active browser tab capturing and dynamically apply maximum blur protection during screen-sharing sessions.` |
+| Field                                            | Copy to Paste                                                                                                                                                                                        |
+| :----------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Single Purpose**                               | `To keep Google Chat private and manageable: blur or hide names and messages (also automatically while the user presents in Google Meet), and organize conversations with pins, tags and reminders.` |
+| **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                                                                  |
+| **Permission: `alarms`**                         | `Required to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct. It does not wake the browser for anything else.`                             |
+| **Permission: `notifications`**                  | `Required to show a system notification when a reminder you set comes due. No other notifications are sent.`                                                                                         |
+| **Content script: `https://meet.google.com/*`**  | `Used only to notice that the user started or stopped presenting their screen, so Google Chat can be covered meanwhile. Nothing in the meeting is read.`                                             |
+| **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                                                           |
+| **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; apart from noticing screen sharing on meet.google.com, the extension does not run on any other site.`   |
 
 ---
 
 ## 🎨 5. Graphical Assets Checklist
 
-Ensure your graphic design assets meet these exact requirements before uploading:
+All images are made from the code, so they can be rebuilt after a change: `npm run build`, then `node studio/brand/kit.mjs` (icons and SVG) and `node studio/brand/store.mjs` (store images). They live in `studio/brand/kit-v2.0/`.
 
-1. **Extension Icon**:
-   - File: `icons/icon128.png` (Included in your bundle).
-   - Size: `128x128` pixels.
-2. **Screenshots (Minimum 1, Recommended 2-4)**:
-   - Size: `1280x800` or `640x400` pixels.
-   - Format: PNG or JPEG.
-   - _Tip: Take a screenshot of Google Chat with names and messages beautifully blurred to demonstrate the extension._
-3. **Promotional Tile (Optional but recommended for premium store feel)**:
-   - Size: `440x280` pixels.
-   - _Tip: Design a neat card showing the Blurry GChat shield logo with dark modern glassmorphism styling._
+1. **Extension Icon**: `icons/icon128.png` (128x128). Smaller sizes `icon16.png`, `icon32.png` and `icon48.png` use a cut with a wider gap so the veil stays visible.
+2. **Screenshots** (1280x800, five per language): `studio/brand/kit-v2.0/store/<vi|en>/screenshot-1.png` to `screenshot-5.png`: cover, covering while presenting, alias in the title and tab, clearing many at once, and the filter. They show the real panel next to a made-up chat page that copies the real page structure, so no real name or message appears.
+3. **Small promo tile** (440x280): `store/<vi|en>/promo-tile.png`.
+4. **Marquee** (1400x560): `store/<vi|en>/marquee.png`.
+
+Upload the `en` set as the default listing and the `vi` set under the Vietnamese listing.

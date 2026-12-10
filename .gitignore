@@ -5,6 +5,14 @@ node_modules/
 dist/
 *.zip
 
+# Test coverage
+coverage/
+
 # OS Specific Files
 .DS_Store
 Thumbs.db
+test-results/
+playwright-report/
+
+# Release videos are rebuilt from code
+studio/release/**/*.mp4
