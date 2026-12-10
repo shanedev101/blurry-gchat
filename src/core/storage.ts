@@ -37,6 +37,7 @@ export const DEFAULT_SETTINGS: GCPSettings = {
   hoverReveal: true,
   meeting: false,
   coverOnLeave: false,
+  autoCover: true,
   focus: '',
   panic: false,
   blurIntensity: 3,

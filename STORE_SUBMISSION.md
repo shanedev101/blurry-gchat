@@ -29,6 +29,7 @@ When filling out the **Privacy Practices** tab in the console, copy and paste th
 | **Permission: `storage`**                        | `Required to save, load, and persist user preferences for privacy modes, blur intensity, and custom layout configurations locally.`                                      |
 | **Permission: `alarms`**                         | `Required to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct. It does not wake the browser for anything else.` |
 | **Permission: `notifications`**                  | `Required to show a system notification when a reminder you set comes due. No other notifications are sent.`                                                             |
+| **Content script: `https://meet.google.com/*`** | `Used only to notice that the user started or stopped presenting their screen, so Google Chat can be covered meanwhile. Nothing in the meeting is read.` |
 | **Permission: `sidePanel`**                      | `Required to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`                                                               |
 | **Host permission: `https://chat.google.com/*`** | `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`                              |
 

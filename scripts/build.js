@@ -14,6 +14,8 @@ const getPath = (p) => resolve(rootDir, p);
 const IIFE_TARGETS = [
   { name: 'content', entry: 'src/content.ts', output: 'content.js' },
   { name: 'background', entry: 'src/background.ts', output: 'background.js' },
+  { name: 'meetHook', entry: 'src/meet/hook.ts', output: 'meet-hook.js' },
+  { name: 'meetRelay', entry: 'src/meet/relay.ts', output: 'meet-relay.js' },
 ];
 
 async function run() {
@@ -47,7 +49,7 @@ async function run() {
 
   // Step 3 - Force pure ASCII in all output JS files.
   // Avoids Chrome Web Store rejections caused by non-ASCII characters in JS.
-  const jsFiles = ['popup.js', 'content.js', 'background.js'];
+  const jsFiles = ['popup.js', ...IIFE_TARGETS.map((target) => target.output)];
   for (const file of jsFiles) {
     const filePath = getPath(`dist/${file}`);
     if (fs.existsSync(filePath)) {

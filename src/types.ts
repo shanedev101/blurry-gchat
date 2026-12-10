@@ -27,6 +27,8 @@ export interface GCPSettings {
   meeting: boolean;
   /** Cover everything while the Chat window is not focused. */
   coverOnLeave: boolean;
+  /** Switch meeting mode on by itself while presenting in Google Meet. */
+  autoCover: boolean;
   /** Conversation list filter: '' (all), 'pinned', 'due', 'open' or 'tag:<name>'. */
   focus: string;
   panic: boolean;

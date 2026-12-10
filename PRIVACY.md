@@ -27,7 +27,7 @@ To function, the Extension requests the `storage` permission.
 
 ## 3. Network Connectivity
 
-The Extension **does not make any network requests**. Its fonts and all other files are packaged inside it. It only reads and styles the page in your Google Chat tab (`https://chat.google.com/*`), as set by its host permission.
+The Extension **does not make any network requests**. Its fonts and all other files are packaged inside it. It only reads and styles the page in your Google Chat tab (`https://chat.google.com/*`), as set by its host permission. On Google Meet (`https://meet.google.com/*`) it only notices that you started or stopped presenting your screen, so that Chat can be covered meanwhile. It reads nothing from the meeting, and you can switch this off in the panel.
 
 **Backup files:** when you choose Export, the file is saved on your device. It contains your settings and the conversation names, aliases and tags you saved, so keep it as private as the conversations themselves.
 

@@ -16,7 +16,7 @@
   - 💬 **Messages**: Obfuscates sidebar last message previews and live chat texts.
   - 📷 **Avatars**: Shields profile pictures, group icons, and initials.
 - **👁️ Hover Reveal**: Temporarily un-blurs hidden/obscured components simply by hovering your cursor over them.
-- **🎥 Meeting mode**: One button covers everything and turns hover reveal off. Press it before you share your screen in Meet, Zoom or Teams.
+- **🎥 Screen sharing cover**: Chat covers itself while you present in Google Meet and uncovers when you stop. For Zoom, Teams and other apps, one button does the same. Viewers see what you see.
 - **🚪 Cover when you leave**: Optionally covers everything while the Chat window is not focused.
 - **🌐 Vietnamese and English**: Follows your browser language, with a switch in the panel.
 - **😱 Panic Mode**: Instant overall full-window blur trigger with a rapid keyboard shortcut.
@@ -142,6 +142,7 @@ This extension requests certain browser permissions to function. Google reviews 
 - **`storage` permission**: `Used to save user configuration and privacy preferences locally on their device.`
 - **`alarms` permission**: `Used to check once a minute whether a reminder you set has come due, so the number on the toolbar icon is correct.`
 - **`notifications` permission**: `Used to show a system notification when a reminder you set comes due.`
+- **Content script on `https://meet.google.com/*`**: `Used only to notice that the user started or stopped presenting their screen, so Google Chat can be covered meanwhile. Nothing in the meeting is read.`
 - **`sidePanel` permission**: `Used to render the extension's privacy controls in Chrome's native side panel alongside Google Chat.`
 - **Host permission `https://chat.google.com/*`**: `Required so the extension can read and apply blur/hide styling to the Google Chat page DOM; the extension does not run on any other site.`
 - **Data Collection Declaration**: Check **No, I am not collecting or using user data** (since all logic and settings are computed offline on the client side).

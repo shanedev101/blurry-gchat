@@ -10,7 +10,7 @@ test('meeting mode covers everything and blocks hover reveal', async ({
 
   const panel = await context.newPage();
   await panel.goto(`chrome-extension://${extensionId}/popup.html`);
-  await panel.getByRole('button', { name: 'Bật chế độ họp' }).click();
+  await panel.getByRole('button', { name: 'Che để chia sẻ màn hình' }).click();
 
   await expect.poll(() => filterOf(chat, '.DTp27d')).toBe('blur(3px)');
   await chat.bringToFront();
@@ -18,7 +18,7 @@ test('meeting mode covers everything and blocks hover reveal', async ({
   await expect.poll(() => filterOf(chat, '.Vb5pDe')).toBe('blur(3px)');
 
   await panel.bringToFront();
-  await panel.getByRole('button', { name: 'Tắt chế độ họp' }).click();
+  await panel.getByRole('button', { name: 'Thôi che' }).click();
   await expect.poll(() => filterOf(chat, '.DTp27d')).toBe('none');
 });
 

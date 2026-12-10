@@ -1,7 +1,8 @@
 /**
  * Service worker. Opens the side panel from the toolbar icon, shows how many reminders are
  * due on that icon, and rings each one like an alarm: a system notification and a box in
- * Chat that come back until the user opens, snoozes or turns it off.
+ * Chat that come back until the user opens, snoozes or turns it off. Also covers Chat while
+ * the user presents in Google Meet.
  */
 
 import {
@@ -12,6 +13,7 @@ import {
   type RemindAction,
   type Rings,
 } from './features/remindNotice';
+import { resetSharing, setSharing } from './features/autoCover';
 import { setRemind } from './features/threads';
 import { dueCount } from './features/triage';
 import { getSettings, getThreads, STORAGE_KEYS } from './core/storage';
@@ -124,10 +126,22 @@ chrome.notifications.onButtonClicked.addListener((id, button) => {
 chrome.notifications.onClosed.addListener((id, byUser) => {
   if (id === NOTICE_ID && byUser) enqueue(() => answer('stop'));
 });
-chrome.runtime.onMessage.addListener((message: { type?: string; action?: RemindAction }) => {
-  const { type, action } = message ?? {};
+interface Incoming {
+  type?: string;
+  action?: RemindAction;
+  sharing?: boolean;
+}
+chrome.runtime.onMessage.addListener((message: Incoming, sender) => {
+  const { type, action, sharing } = message ?? {};
   if (type === 'GCP_REMIND_ACTION' && action) enqueue(() => answer(action));
+  const tabId = sender.tab?.id;
+  if (type === 'GCP_SHARING' && tabId != null) enqueue(() => setSharing(tabId, Boolean(sharing)));
 });
+
+// --- COVERING WHILE PRESENTING ---
+
+chrome.tabs.onRemoved.addListener((tabId) => enqueue(() => setSharing(tabId, false)));
+chrome.runtime.onStartup.addListener(() => enqueue(resetSharing));
 
 chrome.alarms.create('gcp-reminders', { periodInMinutes: 1 });
 chrome.alarms.onAlarm.addListener(scheduleCheck);
